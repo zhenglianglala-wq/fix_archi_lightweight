@@ -1,0 +1,73 @@
+{
+  "before": {
+    "x3": 306582,
+    "parent": 3206328,
+    "crm": 3238362,
+    "parent_sha": "e89eca6a25c49755adf4dd0f8fa545e367fe426aca75927bd58500fe226c5dcf",
+    "idle": true
+  },
+  "after": {
+    "x3": 306582,
+    "parent": 3206328,
+    "crm": 3238362,
+    "parent_sha": "e89eca6a25c49755adf4dd0f8fa545e367fe426aca75927bd58500fe226c5dcf",
+    "idle": true
+  },
+  "backup": "/home/sxzx409/roof_correction/lightweight/early_cascade_native_20261215/queue_before_bonai.sh.bak",
+  "prior_sha": "4ca14d5635377ebd6669397bddb8825e442b0539b6ec0c88f611423bc3b792ed",
+  "launcher": "/home/sxzx409/roof_correction/lightweight/early_cascade_native_20261215/code/queue_gpu1.sh",
+  "dispatcher_sha": "87a299446b1d3e594c1a5a83c3319801ce471d9267e1bdaa99cd39d9fff1a6ca",
+  "target": "/home/sxzx409/roof_correction/lightweight/early_cascade_bonai_1024_20261215/code/queue_gpu1.sh",
+  "target_sha": "4ca14d5635377ebd6669397bddb8825e442b0539b6ec0c88f611423bc3b792ed",
+  "order": [
+    "x4",
+    "x2",
+    "x1",
+    "x5"
+  ],
+  "splits": {
+    "train": {
+      "bonai": {
+        "pool": 2412,
+        "episodes": 2412,
+        "batch": [
+          4,
+          3,
+          1024,
+          1024
+        ]
+      }
+    },
+    "calib": {
+      "bonai": {
+        "pool": 288,
+        "episodes": 1440,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ]
+      }
+    },
+    "audit": {
+      "bonai": {
+        "pool": 288,
+        "episodes": 1440,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "x4": 14863582,
+    "x2": 15931467,
+    "x1": 11607583,
+    "x5": 11808840
+  },
+  "when": 1797343371.460538
+}

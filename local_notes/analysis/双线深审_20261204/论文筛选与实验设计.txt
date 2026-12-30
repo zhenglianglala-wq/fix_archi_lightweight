@@ -1,0 +1,128 @@
+论文筛选与单模块实验设计（2026-12-04）
+
+检索范围：2023—2026，模型压缩、遥感标注纠错、特征细化、DINO语义匹配。使用arXiv、会议/期刊官网与作者仓库；部分CVF页面直接打开失败，改从arXiv全文或正式收录条目核验。没有同一共享退化/划分/保持协议的外部SOTA证据，不比较跨论文绝对分数。
+R1—R8为优先方法来源，R9—R16为专项/任务基线。作者列表以下列第一作者为检索标识；完整元数据见原文，不编造DOI、引用次数和未确认会议信息。
+
+[R1] Chonghua Lv et al. Generalizable Knowledge Distillation from Vision Foundation Models for Semantic Segmentation. CVPR2026.
+原文：https://arxiv.org/abs/2603.02554
+全文：https://arxiv.org/html/2603.02554v1
+作者代码：https://github.com/Younger-hua/GKD
+已核：分阶段解耦表征迁移和任务学习，采用query式选择性特征蒸馏；不是本项目DINOv3+BONAI实验证明。
+适配：冻结教师中间特征→学生RGB stride8/16；推理仅学生。先与同预算无蒸馏比较，不让审核/官方test参与教师适配。教师硬输出不是独立真值。
+优先级：轻量线高；先修监督契约。
+
+[R2] Claudia Cuttano et al. INSID3: Training-Free In-Context Segmentation with DINOv3. CVPR2026.
+原文：https://arxiv.org/abs/2603.28480
+全文：https://arxiv.org/html/2603.28480v1
+代码：https://github.com/visinf/INSID3
+已核：位置偏置去除、特征聚类与种子聚合；离线低语义/噪声图特征SVD构造投影。
+适配：仅在现有DINO原型匹配前加入去偏，先做平移一致性/空白位置响应诊断。ViT-S维数384，不能照抄大模型秩500；秩与层固定于训练/校准，不能用审核挑。
+优先级：精度线高，诊断先行。
+
+[R3] Loick Chambon et al. NAF: Zero-Shot Feature Upsampling via Neighborhood Attention Filtering. CVPR2026；初稿2025-11。
+原文：https://arxiv.org/abs/2511.18452
+全文：https://arxiv.org/html/2511.18452v1
+代码：https://github.com/valeoai/NAF
+已核：高分影像引导跨尺度邻域注意力，可跨VFM使用预训练上采样器；正文直接包含DINOv3测试。
+适配：只替换DINO s16向s4/8的一处插值；先等待现有H1对照。需要测遥感域错贴内部纹理、额外时延/显存，不能移用论文FPS。
+优先级：精度线中高；先证实空间细节损失。
+
+[R4] Stephanie Fu et al. FeatUp: A Model-Agnostic Framework for Features at Any Resolution. ICLR2024.
+原文：https://arxiv.org/abs/2403.10516
+已核：图像引导的一次前向上采样与逐图隐式拟合两类方案，多视图一致性训练。
+适配：参照一次前向分支。逐图优化不适合轻量低延迟主线；旧模型专属权重不能假定直接适配DINOv3。
+优先级：特征上采样对照来源。
+
+[R5] Mike Ranzinger et al. FeatSharp: Your Vision Model Features, Sharper. ICML2025.
+原文：https://openreview.net/pdf?id=lioemOcq3H
+作者代码：https://github.com/NVlabs/FeatSharp
+已核：基础视觉特征上采样，组合低分特征与更高分视图中的信息。
+适配：先统计额外编码成本；若需多视图编码，不能按单次插值成本报告。作者仓库许可证为NVIDIA Source Code License-NC，部署复用前按实际用途核对。
+优先级：精度备选，不和NAF同时叠加。
+
+[R6] Wenze Liu et al. Learning to Upsample by Learning to Sample (DySample). ICCV2023.
+原文：https://arxiv.org/abs/2308.15085
+代码：https://github.com/tiny-smart/dysample
+已核：预测采样偏移实现轻量动态上采样，用标准PyTorch采样算子。
+适配：只换解码器一个固定插值点，保持输出头/监督不变；判断偏移和边界是否净改善，尤其保留窄屋顶和相邻间隙。
+优先级：双线中高，工程成本较低。
+
+[R7] Linwei Chen et al. Frequency-aware Feature Fusion for Dense Image Prediction (FreqFusion). TPAMI2024.
+原文：https://arxiv.org/abs/2408.12879
+全文：https://arxiv.org/html/2408.12879v1
+代码：https://github.com/Linwei-Chen/FreqFusion
+已核：自适应低通、偏移重采样、高通三个部分联合改善内部一致性与边界。
+适配：仅一个跨尺度融合点；各子项不能当成单一机制。屋顶纹理/阴影是关键反例，不把所有高频都作为正边界。
+优先级：双线中，需先有真实错误区域证据。
+
+[R8] Xiaowen Ma et al. TinyViM: Frequency Decoupling for Tiny Hybrid Vision Mamba. ICCV2025（预印本2024）。
+原文：https://arxiv.org/abs/2411.17473
+正式PDF：https://openaccess.thecvf.com/content/ICCV2025/papers/Ma_TinyViM_Frequency_Decoupling_for_Tiny_Hybrid_Vision_Mamba_ICCV_2025_paper.pdf
+代码：https://github.com/xwmaxwma/TinyViM
+已核：Laplace频率解耦，低频SSM、高频卷积，阶段通道分配渐变。
+适配：先单stage验证，或作为另列完整轻量骨干基线；结构变化需匹配预训练与预算。分类吞吐不等于1024纠错时延。
+优先级：轻量线中，排在已有基线修正后。
+
+[R9] Junda Xu et al. Revisiting the Necessity of Full Accuracy: Weakly Supervised Object-Level Offset Correction for Misaligned Building Labels (OMAF). CVPR2026.
+正式PDF：https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Revisiting_the_Necessity_of_Full_Accuracy_Weakly_Supervised_Object-Level_Offset_CVPR_2026_paper.pdf
+代码：https://github.com/dayunyan/OMAF-Building-Alignment
+已核：多尺度自对齐、少量人工偏移先验、实例偏移回归，重点错位。
+适配：只借鉴对象级位移，对公开训练屋顶施加已知合成偏移监督，不引入人工留出。整体平移不能生成整栋漏标，也不能自动修复所有形状错误。
+优先级：偏移专项对照。
+
+[R10] Kai Li et al. DragOSM: Extract Building Roofs and Footprints from Aerial Images by Aligning Historical Labels. 2025预印本。
+原文：https://arxiv.org/abs/2509.17951
+作者代码：https://github.com/likaiucas/DragOSM
+已核：对历史标签偏移作交互式拖动/去噪对齐，显式区分屋顶与footprint。
+适配：位移专项外部基线，不把标签对齐当完整发现模型；额外输入、预训练和多步成本单列。
+优先级：偏移专项对照。
+
+[R11] Kai Li et al. ObliCity: A Benchmark and Baseline for Roof-to-Ground Projection Displacement Correction. 2026预印本（2026-07-28）。
+原文：https://arxiv.org/abs/2607.25210
+已核：将roof-to-footprint offset vector作为独立任务，DragRoof用ODE式几何偏移与结束token。
+适配：几何建模参考；本项目输出仍为roof，不将模型改成roof→ground任务。论文宣称代码将发布，本轮未检验其完整训练可复现性。
+优先级：低于同口径纠错对照。
+
+[R12] Yibing Xiong et al. IUR-Net: A Multi-Stage Framework for Label Refinement Tasks in Noisy Remote Sensing Samples. Remote Sensing2025,17(13),2125.
+原文：https://www.mdpi.com/2072-4292/17/13/2125
+DOI：https://doi.org/10.3390/rs17132125
+已核：识错—更新—细化及多尺度错误定位，提供WHU-LR与EVLAB-LR任务数据。
+适配：较相关的纠错任务对照。数据、噪声机制、参考语义及输入质量不同，文中绝对成绩不直接与BONAI排名；代码可获取/运行程度未验证。
+优先级：外部基线高于继续堆新骨干。
+
+[R13] Chenying Liu et al. AIO2: Online Correction of Object Labels for Deep Learning with Incomplete Annotation in Remote Sensing Image Segmentation. TGRS2024.
+原文：https://arxiv.org/abs/2403.01641
+DOI：https://doi.org/10.1109/TGRS.2024.3373908
+作者代码：https://github.com/zhu-xlab/AIO2
+已核：自适应启动在线对象级纠标，mean teacher用于稳定及伪标签；建筑footprint不完整标注训练场景。
+适配：对象级漏标纠正比较/训练期洗标签研究；不能把它的训练框架直接当作本项目输入纠错同协议结果。
+优先级：相关方法基线。
+
+[R14] Mengyu Wang et al. SegRefiner: Towards Model-Agnostic Segmentation Refinement with Discrete Diffusion Process. NeurIPS2023.
+正式来源：https://papers.neurips.cc/paper_files/paper/2023/hash/fc0cc55dca3d791c4a0bb2d8ddeefe4f-Abstract-Conference.html
+原文：https://arxiv.org/abs/2312.12425
+代码：https://github.com/MengyuWang826/SegRefiner
+已核：条件离散扩散多步细化，局部与全局配合。项目旧文件名CVPR2024不宜直接作为正式会议信息。
+适配：通用细化基线；多步延迟与跨域监督需单列，不能把BIG细化成绩当BONAI纠错SOTA。
+优先级：外部对照，轻量推理链低。
+
+[R15] Yuqi Lin et al. SAMRefiner: Taming Segment Anything Model for Universal Mask Refinement. ICLR2025.
+原文：https://arxiv.org/abs/2502.06756
+代码：https://github.com/linyq2117/SAMRefiner
+已核：由初始粗掩膜挖掘距离点、弹性框、软掩膜提示，语义多目标split-then-merge。
+适配：已有目标细化对照；从已有掩膜生成提示不自动提供整栋漏标发现能力。若先由RGB新建候选再提示，需单独计入发现模型及成本。
+优先级：离线对照，非轻量主线首选。
+
+[R16] Dianmo Sheng et al. UNICL-SAM: Uncertainty-Driven In-Context Segmentation with Part Prototype Discovery. CVPR2025.
+正式PDF：https://openaccess.thecvf.com/content/CVPR2025/papers/Sheng_UNICL-SAM_Uncertainty-Driven_In-Context_Segmentation_with_Part_Prototype_Discovery_CVPR_2025_paper.pdf
+代码：https://github.com/ImmortalSdm/UNICL-SAM
+已核：不确定性优化支持表示、发现分部原型，在SAM框架内做in-context分割。
+适配：参考支持过滤，不照搬SAM-H。现有O3先做正确支持/污染支持/跨图支持/空支持诊断；大体系收益不能证明当前K个可学习槽位已学到屋顶风格。
+优先级：已有O3机制核验来源。
+
+最先执行的三个研究问题
+1. 概率监督契约修正本身能否改善修改质量？旧/新公式同预算对照，暂不叠论文模块。
+2. 在单轮且达到保持约束的轻量学生上，只加训练期教师特征是否提升RGB及纠错，推理成本保持不变？
+3. 精度线真实失败是DINO原型匹配偏置，还是stride16细节不足？分别用平移一致性诊断、边界/屋顶内部/阴影响应图定位，再选R2或R3，不能同时加。
+
+实验共同要求：既有地理分组、公开roof监督、校准选参、审核只验收；不动官方test和人工高层留出。保存逐图来源及修好/改坏、被删屋顶恢复率、原标注保持、边界指标、面积比、3090实际延迟。当前文献候选均未在本轮训练验证。

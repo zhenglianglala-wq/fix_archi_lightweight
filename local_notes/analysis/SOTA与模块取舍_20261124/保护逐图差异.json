@@ -1,0 +1,443 @@
+{
+  "rows": 1440,
+  "comparisons_vs_B": {
+    "A": {
+      "different_final_counters": 49,
+      "max_abs_case_iou_difference_pp": 0.7869136137049093,
+      "worst_case": {
+        "ordinal": 321,
+        "source": {
+          "image": "images/trainval/images/chengdu_google__L18_107584_206672__0_0.png",
+          "group": "L18_107584_206672",
+          "image_id": 29,
+          "crop_xywh": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "mode": "partial",
+          "seed": 20398325,
+          "events": [
+            {
+              "instance": 1,
+              "action": "partial",
+              "axis": 0,
+              "cut": 734
+            },
+            {
+              "instance": 2,
+              "action": "partial",
+              "axis": 1,
+              "cut": 552
+            },
+            {
+              "instance": 3,
+              "action": "partial",
+              "axis": 0,
+              "cut": 908
+            },
+            {
+              "instance": 4,
+              "action": "partial",
+              "axis": 0,
+              "cut": 58
+            },
+            {
+              "instance": 6,
+              "action": "partial",
+              "axis": 0,
+              "cut": 213
+            },
+            {
+              "instance": 8,
+              "action": "partial",
+              "axis": 0,
+              "cut": 897
+            },
+            {
+              "instance": 9,
+              "action": "partial",
+              "axis": 1,
+              "cut": 1001
+            },
+            {
+              "instance": 12,
+              "action": "partial",
+              "axis": 1,
+              "cut": 969
+            },
+            {
+              "instance": 13,
+              "action": "partial",
+              "axis": 0,
+              "cut": 614
+            },
+            {
+              "instance": 15,
+              "action": "partial",
+              "axis": 0,
+              "cut": 435
+            },
+            {
+              "instance": 16,
+              "action": "partial",
+              "axis": 1,
+              "cut": 932
+            },
+            {
+              "instance": 17,
+              "action": "partial",
+              "axis": 1,
+              "cut": 908
+            },
+            {
+              "instance": 19,
+              "action": "partial",
+              "axis": 1,
+              "cut": 885
+            },
+            {
+              "instance": 20,
+              "action": "partial",
+              "axis": 1,
+              "cut": 896
+            },
+            {
+              "instance": 22,
+              "action": "partial",
+              "axis": 0,
+              "cut": 1009
+            },
+            {
+              "instance": 23,
+              "action": "partial",
+              "axis": 0,
+              "cut": 601
+            },
+            {
+              "instance": 24,
+              "action": "partial",
+              "axis": 0,
+              "cut": 938
+            },
+            {
+              "instance": 29,
+              "action": "partial",
+              "axis": 0,
+              "cut": 921
+            },
+            {
+              "instance": 32,
+              "action": "partial",
+              "axis": 0,
+              "cut": 801
+            },
+            {
+              "instance": 34,
+              "action": "partial",
+              "axis": 1,
+              "cut": 703
+            },
+            {
+              "instance": 35,
+              "action": "partial",
+              "axis": 0,
+              "cut": 910
+            },
+            {
+              "instance": 36,
+              "action": "partial",
+              "axis": 0,
+              "cut": 642
+            },
+            {
+              "instance": 37,
+              "action": "partial",
+              "axis": 1,
+              "cut": 651
+            },
+            {
+              "instance": 38,
+              "action": "partial",
+              "axis": 1,
+              "cut": 628
+            },
+            {
+              "instance": 39,
+              "action": "partial",
+              "axis": 0,
+              "cut": 976
+            },
+            {
+              "instance": 40,
+              "action": "partial",
+              "axis": 0,
+              "cut": 980
+            },
+            {
+              "instance": 41,
+              "action": "partial",
+              "axis": 1,
+              "cut": 51
+            },
+            {
+              "instance": 42,
+              "action": "partial",
+              "axis": 1,
+              "cut": 10
+            },
+            {
+              "instance": 43,
+              "action": "partial",
+              "axis": 1,
+              "cut": 15
+            },
+            {
+              "instance": 44,
+              "action": "partial",
+              "axis": 1,
+              "cut": 692
+            },
+            {
+              "instance": 47,
+              "action": "partial",
+              "axis": 1,
+              "cut": 540
+            },
+            {
+              "instance": 48,
+              "action": "partial",
+              "axis": 1,
+              "cut": 489
+            }
+          ],
+          "flip_x": false,
+          "flip_y": false
+        },
+        "route_iou": 0.8050728723495139,
+        "B_iou": 0.812942008486563
+      }
+    },
+    "C_0": {
+      "different_final_counters": 46,
+      "max_abs_case_iou_difference_pp": 0.7869136137049093,
+      "worst_case": {
+        "ordinal": 321,
+        "source": {
+          "image": "images/trainval/images/chengdu_google__L18_107584_206672__0_0.png",
+          "group": "L18_107584_206672",
+          "image_id": 29,
+          "crop_xywh": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "mode": "partial",
+          "seed": 20398325,
+          "events": [
+            {
+              "instance": 1,
+              "action": "partial",
+              "axis": 0,
+              "cut": 734
+            },
+            {
+              "instance": 2,
+              "action": "partial",
+              "axis": 1,
+              "cut": 552
+            },
+            {
+              "instance": 3,
+              "action": "partial",
+              "axis": 0,
+              "cut": 908
+            },
+            {
+              "instance": 4,
+              "action": "partial",
+              "axis": 0,
+              "cut": 58
+            },
+            {
+              "instance": 6,
+              "action": "partial",
+              "axis": 0,
+              "cut": 213
+            },
+            {
+              "instance": 8,
+              "action": "partial",
+              "axis": 0,
+              "cut": 897
+            },
+            {
+              "instance": 9,
+              "action": "partial",
+              "axis": 1,
+              "cut": 1001
+            },
+            {
+              "instance": 12,
+              "action": "partial",
+              "axis": 1,
+              "cut": 969
+            },
+            {
+              "instance": 13,
+              "action": "partial",
+              "axis": 0,
+              "cut": 614
+            },
+            {
+              "instance": 15,
+              "action": "partial",
+              "axis": 0,
+              "cut": 435
+            },
+            {
+              "instance": 16,
+              "action": "partial",
+              "axis": 1,
+              "cut": 932
+            },
+            {
+              "instance": 17,
+              "action": "partial",
+              "axis": 1,
+              "cut": 908
+            },
+            {
+              "instance": 19,
+              "action": "partial",
+              "axis": 1,
+              "cut": 885
+            },
+            {
+              "instance": 20,
+              "action": "partial",
+              "axis": 1,
+              "cut": 896
+            },
+            {
+              "instance": 22,
+              "action": "partial",
+              "axis": 0,
+              "cut": 1009
+            },
+            {
+              "instance": 23,
+              "action": "partial",
+              "axis": 0,
+              "cut": 601
+            },
+            {
+              "instance": 24,
+              "action": "partial",
+              "axis": 0,
+              "cut": 938
+            },
+            {
+              "instance": 29,
+              "action": "partial",
+              "axis": 0,
+              "cut": 921
+            },
+            {
+              "instance": 32,
+              "action": "partial",
+              "axis": 0,
+              "cut": 801
+            },
+            {
+              "instance": 34,
+              "action": "partial",
+              "axis": 1,
+              "cut": 703
+            },
+            {
+              "instance": 35,
+              "action": "partial",
+              "axis": 0,
+              "cut": 910
+            },
+            {
+              "instance": 36,
+              "action": "partial",
+              "axis": 0,
+              "cut": 642
+            },
+            {
+              "instance": 37,
+              "action": "partial",
+              "axis": 1,
+              "cut": 651
+            },
+            {
+              "instance": 38,
+              "action": "partial",
+              "axis": 1,
+              "cut": 628
+            },
+            {
+              "instance": 39,
+              "action": "partial",
+              "axis": 0,
+              "cut": 976
+            },
+            {
+              "instance": 40,
+              "action": "partial",
+              "axis": 0,
+              "cut": 980
+            },
+            {
+              "instance": 41,
+              "action": "partial",
+              "axis": 1,
+              "cut": 51
+            },
+            {
+              "instance": 42,
+              "action": "partial",
+              "axis": 1,
+              "cut": 10
+            },
+            {
+              "instance": 43,
+              "action": "partial",
+              "axis": 1,
+              "cut": 15
+            },
+            {
+              "instance": 44,
+              "action": "partial",
+              "axis": 1,
+              "cut": 692
+            },
+            {
+              "instance": 47,
+              "action": "partial",
+              "axis": 1,
+              "cut": 540
+            },
+            {
+              "instance": 48,
+              "action": "partial",
+              "axis": 1,
+              "cut": 489
+            }
+          ],
+          "flip_x": false,
+          "flip_y": false
+        },
+        "route_iou": 0.8050728723495139,
+        "B_iou": 0.812942008486563
+      }
+    }
+  },
+  "scope": "Final counters/IoU, not prediction-mask equality",
+  "source_sha256": "bd3dba65b07922e61aaff3e70fdc3ff31c33549c68a7f290f8e81a1ffd23e2ee"
+}

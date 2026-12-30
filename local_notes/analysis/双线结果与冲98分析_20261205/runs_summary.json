@@ -1,0 +1,1422 @@
+[
+ {
+  "line": "acc",
+  "run": "e1_overlock_dino",
+  "params_M": 66.39,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 273.28,
+  "lat_r2": 239.98,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.814988,
+   "final": 0.814929,
+   "clean": 0.992413,
+   "rgb": 0.616057,
+   "bf1": 0.767067,
+   "rep": 16816184,
+   "dmg": 3340237,
+   "prec": 0.834284,
+   "clean_r1": 0.992595,
+   "clean_dmg": 460196,
+   "modes": {
+    "shift": 0.783321,
+    "partial": 0.841891,
+    "missing": 0.825214,
+    "mixed": 0.809289
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.812443,
+   "final": 0.812586,
+   "clean": 0.964013,
+   "rgb": 0.570219,
+   "bf1": 0.764163,
+   "rep": 25068497,
+   "dmg": 14577005,
+   "prec": 0.632316,
+   "clean_r1": 0.963607,
+   "clean_dmg": 2069195,
+   "modes": {
+    "shift": 0.776325,
+    "partial": 0.838741,
+    "missing": 0.825481,
+    "mixed": 0.809796
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.800451,
+   "final": 0.800027,
+   "clean": 0.98727,
+   "rgb": 0.570219,
+   "bf1": 0.766105,
+   "rep": 13890639,
+   "dmg": 4415776,
+   "prec": 0.758785,
+   "clean_r1": 0.987804,
+   "clean_dmg": 714843,
+   "modes": {
+    "shift": 0.775712,
+    "partial": 0.825632,
+    "missing": 0.800929,
+    "mixed": 0.797835
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.816842,
+   "final": 0.816842,
+   "clean": 0.970633,
+   "rgb": 0.577897,
+   "bf1": 0.771617,
+   "rep": 24426658,
+   "dmg": 12644473,
+   "prec": 0.658913,
+   "clean_r1": 0.970633,
+   "clean_dmg": 1678731,
+   "modes": {
+    "shift": 0.779197,
+    "partial": 0.844374,
+    "missing": 0.829979,
+    "mixed": 0.813817
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "acc",
+  "run": "e2_o1_birth",
+  "params_M": 66.4,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.75,
+   "margin": 0.03
+  },
+  "lat_r1": 164.27,
+  "lat_r2": 224.04,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.797181,
+   "final": 0.798005,
+   "clean": 0.99108,
+   "rgb": 0.604786,
+   "bf1": 0.757057,
+   "rep": 11465192,
+   "dmg": 2529716,
+   "prec": 0.81924,
+   "clean_r1": 0.99148,
+   "clean_dmg": 542998,
+   "modes": {
+    "shift": 0.76939,
+    "partial": 0.813739,
+    "missing": 0.81052,
+    "mixed": 0.798371
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.772939,
+   "final": 0.798071,
+   "clean": 0.949264,
+   "rgb": 0.552563,
+   "bf1": 0.75661,
+   "rep": 19678715,
+   "dmg": 12537216,
+   "prec": 0.610838,
+   "clean_r1": 0.865272,
+   "clean_dmg": 2954734,
+   "modes": {
+    "shift": 0.762923,
+    "partial": 0.819736,
+    "missing": 0.809967,
+    "mixed": 0.799657
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.787436,
+   "final": 0.787825,
+   "clean": 0.987738,
+   "rgb": 0.552563,
+   "bf1": 0.757959,
+   "rep": 9654016,
+   "dmg": 3132971,
+   "prec": 0.754988,
+   "clean_r1": 0.988574,
+   "clean_dmg": 689418,
+   "modes": {
+    "shift": 0.765482,
+    "partial": 0.801564,
+    "missing": 0.793372,
+    "mixed": 0.79088
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.778604,
+   "final": 0.778604,
+   "clean": 0.87073,
+   "rgb": 0.559967,
+   "bf1": 0.7215,
+   "rep": 31918461,
+   "dmg": 33769886,
+   "prec": 0.485908,
+   "clean_r1": 0.87073,
+   "clean_dmg": 8208071,
+   "modes": {
+    "shift": 0.746521,
+    "partial": 0.797241,
+    "missing": 0.790027,
+    "mixed": 0.780627
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "acc",
+  "run": "e3_o2_center",
+  "params_M": 66.59,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 166.17,
+  "lat_r2": 226.43,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.805777,
+   "final": 0.806131,
+   "clean": 0.9916,
+   "rgb": 0.593317,
+   "bf1": 0.761929,
+   "rep": 14776923,
+   "dmg": 3312396,
+   "prec": 0.816887,
+   "clean_r1": 0.991946,
+   "clean_dmg": 509366,
+   "modes": {
+    "shift": 0.781624,
+    "partial": 0.820451,
+    "missing": 0.818145,
+    "mixed": 0.804305
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.798936,
+   "final": 0.795598,
+   "clean": 0.982178,
+   "rgb": 0.551565,
+   "bf1": 0.760696,
+   "rep": 13911949,
+   "dmg": 6063146,
+   "prec": 0.696465,
+   "clean_r1": 0.930262,
+   "clean_dmg": 1005776,
+   "modes": {
+    "shift": 0.769736,
+    "partial": 0.814656,
+    "missing": 0.802239,
+    "mixed": 0.795763
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.794553,
+   "final": 0.794805,
+   "clean": 0.990039,
+   "rgb": 0.551565,
+   "bf1": 0.763609,
+   "rep": 12288355,
+   "dmg": 3787927,
+   "prec": 0.764378,
+   "clean_r1": 0.990305,
+   "clean_dmg": 557713,
+   "modes": {
+    "shift": 0.777129,
+    "partial": 0.809313,
+    "missing": 0.797732,
+    "mixed": 0.795048
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.802073,
+   "final": 0.802073,
+   "clean": 0.933779,
+   "rgb": 0.557189,
+   "bf1": 0.750406,
+   "rep": 28495868,
+   "dmg": 21479654,
+   "prec": 0.570197,
+   "clean_r1": 0.933779,
+   "clean_dmg": 3907705,
+   "modes": {
+    "shift": 0.773667,
+    "partial": 0.816871,
+    "missing": 0.814037,
+    "mixed": 0.803717
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "acc",
+  "run": "e4_o3_proto",
+  "params_M": 66.65,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 173.74,
+  "lat_r2": 234.49,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.81927,
+   "final": 0.818939,
+   "clean": 0.990853,
+   "rgb": 0.617962,
+   "bf1": 0.767388,
+   "rep": 18761420,
+   "dmg": 3890752,
+   "prec": 0.828239,
+   "clean_r1": 0.990497,
+   "clean_dmg": 554469,
+   "modes": {
+    "shift": 0.794762,
+    "partial": 0.833504,
+    "missing": 0.834234,
+    "mixed": 0.813257
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.807941,
+   "final": 0.803681,
+   "clean": 0.968037,
+   "rgb": 0.57353,
+   "bf1": 0.7256,
+   "rep": 20285953,
+   "dmg": 11444837,
+   "prec": 0.639314,
+   "clean_r1": 0.917607,
+   "clean_dmg": 1831523,
+   "modes": {
+    "shift": 0.782207,
+    "partial": 0.828251,
+    "missing": 0.80542,
+    "mixed": 0.798847
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.805435,
+   "final": 0.804656,
+   "clean": 0.989692,
+   "rgb": 0.57353,
+   "bf1": 0.765782,
+   "rep": 15244951,
+   "dmg": 4302531,
+   "prec": 0.779893,
+   "clean_r1": 0.989518,
+   "clean_dmg": 576609,
+   "modes": {
+    "shift": 0.786205,
+    "partial": 0.818609,
+    "missing": 0.812786,
+    "mixed": 0.801025
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.81147,
+   "final": 0.81147,
+   "clean": 0.920483,
+   "rgb": 0.580851,
+   "bf1": 0.744382,
+   "rep": 33933502,
+   "dmg": 25161602,
+   "prec": 0.574219,
+   "clean_r1": 0.920483,
+   "clean_dmg": 4769038,
+   "modes": {
+    "shift": 0.790665,
+    "partial": 0.831772,
+    "missing": 0.817162,
+    "mixed": 0.806282
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "acc",
+  "run": "e5_h1_detail",
+  "params_M": 66.7,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.75,
+   "margin": 0.03
+  },
+  "lat_r1": 180.59,
+  "lat_r2": 248.99,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.819597,
+   "final": 0.819548,
+   "clean": 0.991889,
+   "rgb": 0.623631,
+   "bf1": 0.76877,
+   "rep": 18509106,
+   "dmg": 3783735,
+   "prec": 0.830271,
+   "clean_r1": 0.991829,
+   "clean_dmg": 492095,
+   "modes": {
+    "shift": 0.794597,
+    "partial": 0.83874,
+    "missing": 0.834669,
+    "mixed": 0.810184
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.80145,
+   "final": 0.803607,
+   "clean": 0.970961,
+   "rgb": 0.571948,
+   "bf1": 0.726688,
+   "rep": 23099777,
+   "dmg": 14779084,
+   "prec": 0.609833,
+   "clean_r1": 0.925071,
+   "clean_dmg": 1659868,
+   "modes": {
+    "shift": 0.783053,
+    "partial": 0.824816,
+    "missing": 0.812353,
+    "mixed": 0.794207
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.80585,
+   "final": 0.805659,
+   "clean": 0.991489,
+   "rgb": 0.571948,
+   "bf1": 0.768317,
+   "rep": 15090374,
+   "dmg": 4202077,
+   "prec": 0.782191,
+   "clean_r1": 0.991354,
+   "clean_dmg": 476522,
+   "modes": {
+    "shift": 0.785871,
+    "partial": 0.824435,
+    "missing": 0.813369,
+    "mixed": 0.798963
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.80644,
+   "final": 0.80644,
+   "clean": 0.928185,
+   "rgb": 0.57706,
+   "bf1": 0.752012,
+   "rep": 36164522,
+   "dmg": 28947462,
+   "prec": 0.55542,
+   "clean_r1": 0.928185,
+   "clean_dmg": 4267758,
+   "modes": {
+    "shift": 0.784282,
+    "partial": 0.826502,
+    "missing": 0.813543,
+    "mixed": 0.801433
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "acc",
+  "run": "e6_o4_accept",
+  "params_M": 66.7,
+  "clean_met_calib": false,
+  "rule": {
+   "add_minimum": 0.65,
+   "birth_minimum": 0.55,
+   "erase_minimum": 0.75,
+   "margin": 0.03
+  },
+  "lat_r1": 187.23,
+  "lat_r2": 260.65,
+  "calibrate_gated": {
+   "init": 0.760127,
+   "r1": 0.831197,
+   "final": 0.831209,
+   "clean": 0.982969,
+   "rgb": 0.615536,
+   "bf1": 0.76945,
+   "rep": 25233448,
+   "dmg": 8498388,
+   "prec": 0.74806,
+   "clean_r1": 0.983452,
+   "clean_dmg": 1043309,
+   "modes": {
+    "shift": 0.796996,
+    "partial": 0.851453,
+    "missing": 0.853195,
+    "mixed": 0.823192
+   },
+   "modes_init": {
+    "shift": 0.75262,
+    "partial": 0.766248,
+    "missing": 0.759557,
+    "mixed": 0.762082
+   }
+  },
+  "audit_nogate": {
+   "init": 0.7565,
+   "r1": 0.795352,
+   "final": 0.797015,
+   "clean": 0.967657,
+   "rgb": 0.566505,
+   "bf1": 0.720437,
+   "rep": 19849216,
+   "dmg": 12968067,
+   "prec": 0.60484,
+   "clean_r1": 0.916341,
+   "clean_dmg": 1855698,
+   "modes": {
+    "shift": 0.773489,
+    "partial": 0.816759,
+    "missing": 0.806354,
+    "mixed": 0.791458
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_gated": {
+   "init": 0.7565,
+   "r1": 0.815071,
+   "final": 0.813731,
+   "clean": 0.975637,
+   "rgb": 0.566505,
+   "bf1": 0.763966,
+   "rep": 21254896,
+   "dmg": 9574961,
+   "prec": 0.689426,
+   "clean_r1": 0.977311,
+   "clean_dmg": 1385607,
+   "modes": {
+    "shift": 0.785482,
+    "partial": 0.833071,
+    "missing": 0.828211,
+    "mixed": 0.80816
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.7565,
+   "r1": 0.799241,
+   "final": 0.799241,
+   "clean": 0.919706,
+   "rgb": 0.573538,
+   "bf1": 0.757408,
+   "rep": 31797635,
+   "dmg": 26734225,
+   "prec": 0.543253,
+   "clean_r1": 0.919706,
+   "clean_dmg": 4837918,
+   "modes": {
+    "shift": 0.771843,
+    "partial": 0.81714,
+    "missing": 0.812242,
+    "mixed": 0.795741
+   },
+   "modes_init": {
+    "shift": 0.752166,
+    "partial": 0.762008,
+    "missing": 0.750652,
+    "mixed": 0.761174
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v0_vmamba_heavy_3ds_ref",
+  "params_M": 42.27,
+  "clean_met_calib": null,
+  "rule": {
+   "add_minimum": 0.45,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 72.18,
+  "lat_r2": 116.2,
+  "audit_nogate": {
+   "init": 0.846801,
+   "r1": 0.841341,
+   "final": 0.84218,
+   "clean": 0.980571,
+   "rgb": 0.570442,
+   "bf1": 0.828487,
+   "rep": 6595950,
+   "dmg": 8977989,
+   "prec": 0.423525,
+   "clean_r1": 0.979471,
+   "clean_dmg": 1099171,
+   "modes": {
+    "shift": 0.822127,
+    "partial": 0.864341,
+    "missing": 0.840794,
+    "mixed": 0.841459
+   },
+   "modes_init": {
+    "shift": 0.831769,
+    "partial": 0.85672,
+    "missing": 0.846695,
+    "mixed": 0.852021
+   }
+  },
+  "audit_gated": {
+   "init": 0.846801,
+   "r1": 0.848256,
+   "final": 0.848253,
+   "clean": 0.986151,
+   "rgb": 0.570442,
+   "bf1": 0.834567,
+   "rep": 5938812,
+   "dmg": 6552238,
+   "prec": 0.475445,
+   "clean_r1": 0.986165,
+   "clean_dmg": 779366,
+   "modes": {
+    "shift": 0.825951,
+    "partial": 0.872733,
+    "missing": 0.847189,
+    "mixed": 0.847139
+   },
+   "modes_init": {
+    "shift": 0.831769,
+    "partial": 0.85672,
+    "missing": 0.846695,
+    "mixed": 0.852021
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v1_lite_neck",
+  "params_M": 29.68,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 47.33,
+  "lat_r2": 63.31,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.805672,
+   "final": 0.806015,
+   "clean": 0.99359,
+   "rgb": 0.61509,
+   "bf1": 0.761261,
+   "rep": 14868730,
+   "dmg": 3411419,
+   "prec": 0.813381,
+   "clean_r1": 0.993784,
+   "clean_dmg": 389030,
+   "modes": {
+    "shift": 0.776762,
+    "partial": 0.818089,
+    "missing": 0.821778,
+    "mixed": 0.80743
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.804531,
+   "final": 0.804934,
+   "clean": 0.98082,
+   "rgb": 0.572394,
+   "bf1": 0.756529,
+   "rep": 19348908,
+   "dmg": 9043292,
+   "prec": 0.681487,
+   "clean_r1": 0.978999,
+   "clean_dmg": 1085619,
+   "modes": {
+    "shift": 0.77095,
+    "partial": 0.824628,
+    "missing": 0.817398,
+    "mixed": 0.806758
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.794596,
+   "final": 0.794524,
+   "clean": 0.990514,
+   "rgb": 0.572394,
+   "bf1": 0.75855,
+   "rep": 12887958,
+   "dmg": 4115599,
+   "prec": 0.757957,
+   "clean_r1": 0.990751,
+   "clean_dmg": 531809,
+   "modes": {
+    "shift": 0.763742,
+    "partial": 0.809164,
+    "missing": 0.806019,
+    "mixed": 0.79917
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.805919,
+   "final": 0.805919,
+   "clean": 0.983741,
+   "rgb": 0.576136,
+   "bf1": 0.764601,
+   "rep": 18366101,
+   "dmg": 7646256,
+   "prec": 0.706053,
+   "clean_r1": 0.983741,
+   "clean_dmg": 917761,
+   "modes": {
+    "shift": 0.76801,
+    "partial": 0.825892,
+    "missing": 0.820563,
+    "mixed": 0.80921
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v2_lite_vmamba",
+  "params_M": 15.47,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.6,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 33.59,
+  "lat_r2": 49.66,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.815867,
+   "final": 0.816303,
+   "clean": 0.990398,
+   "rgb": 0.599638,
+   "bf1": 0.770383,
+   "rep": 20134903,
+   "dmg": 6550379,
+   "prec": 0.754532,
+   "clean_r1": 0.990596,
+   "clean_dmg": 584565,
+   "modes": {
+    "shift": 0.788568,
+    "partial": 0.834293,
+    "missing": 0.827425,
+    "mixed": 0.814925
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.80735,
+   "final": 0.807282,
+   "clean": 0.982645,
+   "rgb": 0.558237,
+   "bf1": 0.75556,
+   "rep": 20959975,
+   "dmg": 10072511,
+   "prec": 0.67542,
+   "clean_r1": 0.983323,
+   "clean_dmg": 979704,
+   "modes": {
+    "shift": 0.781183,
+    "partial": 0.827234,
+    "missing": 0.811494,
+    "mixed": 0.809215
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.804878,
+   "final": 0.804897,
+   "clean": 0.989564,
+   "rgb": 0.558237,
+   "bf1": 0.765766,
+   "rep": 17439118,
+   "dmg": 6593892,
+   "prec": 0.725632,
+   "clean_r1": 0.989788,
+   "clean_dmg": 585315,
+   "modes": {
+    "shift": 0.776608,
+    "partial": 0.824954,
+    "missing": 0.810304,
+    "mixed": 0.807721
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.809588,
+   "final": 0.809588,
+   "clean": 0.985251,
+   "rgb": 0.566492,
+   "bf1": 0.767847,
+   "rep": 19886161,
+   "dmg": 8255848,
+   "prec": 0.706636,
+   "clean_r1": 0.985251,
+   "clean_dmg": 830898,
+   "modes": {
+    "shift": 0.779478,
+    "partial": 0.832102,
+    "missing": 0.81523,
+    "mixed": 0.811543
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v3_dual_shift",
+  "params_M": 15.51,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.45,
+   "erase_minimum": 0.75,
+   "margin": 0.08
+  },
+  "lat_r1": 50.83,
+  "lat_r2": 76.46,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.824564,
+   "final": 0.824768,
+   "clean": 0.990102,
+   "rgb": 0.598972,
+   "bf1": 0.772848,
+   "rep": 22928743,
+   "dmg": 7287943,
+   "prec": 0.758811,
+   "clean_r1": 0.990218,
+   "clean_dmg": 602672,
+   "modes": {
+    "shift": 0.789998,
+    "partial": 0.852731,
+    "missing": 0.83982,
+    "mixed": 0.816523
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.813042,
+   "final": 0.81302,
+   "clean": 0.979343,
+   "rgb": 0.558582,
+   "bf1": 0.759837,
+   "rep": 23021995,
+   "dmg": 10829453,
+   "prec": 0.680089,
+   "clean_r1": 0.978981,
+   "clean_dmg": 1170093,
+   "modes": {
+    "shift": 0.779225,
+    "partial": 0.841177,
+    "missing": 0.821876,
+    "mixed": 0.809802
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.812552,
+   "final": 0.812525,
+   "clean": 0.982787,
+   "rgb": 0.558582,
+   "bf1": 0.766979,
+   "rep": 20456313,
+   "dmg": 8144208,
+   "prec": 0.715243,
+   "clean_r1": 0.983072,
+   "clean_dmg": 972308,
+   "modes": {
+    "shift": 0.77426,
+    "partial": 0.842867,
+    "missing": 0.822509,
+    "mixed": 0.810464
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.815072,
+   "final": 0.815072,
+   "clean": 0.980323,
+   "rgb": 0.564925,
+   "bf1": 0.769931,
+   "rep": 22036269,
+   "dmg": 9185182,
+   "prec": 0.705805,
+   "clean_r1": 0.980323,
+   "clean_dmg": 1114048,
+   "modes": {
+    "shift": 0.778548,
+    "partial": 0.844786,
+    "missing": 0.824631,
+    "mixed": 0.812322
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v4_plus_o1",
+  "params_M": 15.51,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 54.95,
+  "lat_r2": 85.27,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.775615,
+   "final": 0.775856,
+   "clean": 0.993656,
+   "rgb": 0.578294,
+   "bf1": 0.765591,
+   "rep": 5881654,
+   "dmg": 1242914,
+   "prec": 0.825545,
+   "clean_r1": 0.993711,
+   "clean_dmg": 383793,
+   "modes": {
+    "shift": 0.77246,
+    "partial": 0.773207,
+    "missing": 0.778637,
+    "mixed": 0.779119
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.77743,
+   "final": 0.787567,
+   "clean": 0.970934,
+   "rgb": 0.530115,
+   "bf1": 0.738543,
+   "rep": 14373072,
+   "dmg": 8066863,
+   "prec": 0.640513,
+   "clean_r1": 0.902345,
+   "clean_dmg": 1660746,
+   "modes": {
+    "shift": 0.761866,
+    "partial": 0.796308,
+    "missing": 0.798882,
+    "mixed": 0.793214
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.770364,
+   "final": 0.770556,
+   "clean": 0.994639,
+   "rgb": 0.530115,
+   "bf1": 0.764874,
+   "rep": 5141011,
+   "dmg": 1017611,
+   "prec": 0.834766,
+   "clean_r1": 0.994715,
+   "clean_dmg": 298484,
+   "modes": {
+    "shift": 0.762419,
+    "partial": 0.770412,
+    "missing": 0.771489,
+    "mixed": 0.777905
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.784463,
+   "final": 0.784463,
+   "clean": 0.912203,
+   "rgb": 0.537554,
+   "bf1": 0.740716,
+   "rep": 27776066,
+   "dmg": 25875018,
+   "prec": 0.517717,
+   "clean_r1": 0.912203,
+   "clean_dmg": 5327618,
+   "modes": {
+    "shift": 0.745777,
+    "partial": 0.804778,
+    "missing": 0.801117,
+    "mixed": 0.786182
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v5_plus_o2fg",
+  "params_M": 15.51,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.45,
+   "margin": 0.03
+  },
+  "lat_r1": 56.54,
+  "lat_r2": 87.13,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.783576,
+   "final": 0.784113,
+   "clean": 0.994279,
+   "rgb": 0.576538,
+   "bf1": 0.765194,
+   "rep": 7829712,
+   "dmg": 1395078,
+   "prec": 0.848769,
+   "clean_r1": 0.994464,
+   "clean_dmg": 346591,
+   "modes": {
+    "shift": 0.768861,
+    "partial": 0.791625,
+    "missing": 0.790055,
+    "mixed": 0.785911
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.795639,
+   "final": 0.776592,
+   "clean": 0.984073,
+   "rgb": 0.533407,
+   "bf1": 0.747497,
+   "rep": 9516274,
+   "dmg": 5299673,
+   "prec": 0.642299,
+   "clean_r1": 0.927749,
+   "clean_dmg": 898642,
+   "modes": {
+    "shift": 0.755541,
+    "partial": 0.792621,
+    "missing": 0.776778,
+    "mixed": 0.78143
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.77594,
+   "final": 0.776198,
+   "clean": 0.992293,
+   "rgb": 0.533407,
+   "bf1": 0.76348,
+   "rep": 6792978,
+   "dmg": 1710776,
+   "prec": 0.798821,
+   "clean_r1": 0.992819,
+   "clean_dmg": 430575,
+   "modes": {
+    "shift": 0.757195,
+    "partial": 0.786674,
+    "missing": 0.779189,
+    "mixed": 0.781735
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.802575,
+   "final": 0.802575,
+   "clean": 0.936128,
+   "rgb": 0.542743,
+   "bf1": 0.757954,
+   "rep": 24477154,
+   "dmg": 16214421,
+   "prec": 0.601529,
+   "clean_r1": 0.936128,
+   "clean_dmg": 3779791,
+   "modes": {
+    "shift": 0.75542,
+    "partial": 0.831309,
+    "missing": 0.817414,
+    "mixed": 0.806157
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ },
+ {
+  "line": "light",
+  "run": "v6_plus_o3",
+  "params_M": 15.51,
+  "clean_met_calib": true,
+  "rule": {
+   "add_minimum": 0.75,
+   "erase_minimum": 0.6,
+   "margin": 0.03
+  },
+  "lat_r1": 57.07,
+  "lat_r2": 88.06,
+  "calibrate_gated": {
+   "init": 0.757879,
+   "r1": 0.807876,
+   "final": 0.808529,
+   "clean": 0.992883,
+   "rgb": 0.602926,
+   "bf1": 0.76767,
+   "rep": 15391984,
+   "dmg": 2980507,
+   "prec": 0.837773,
+   "clean_r1": 0.992361,
+   "clean_dmg": 431736,
+   "modes": {
+    "shift": 0.784881,
+    "partial": 0.82063,
+    "missing": 0.822152,
+    "mixed": 0.806452
+   },
+   "modes_init": {
+    "shift": 0.757001,
+    "partial": 0.75658,
+    "missing": 0.756095,
+    "mixed": 0.76184
+   }
+  },
+  "audit_nogate": {
+   "init": 0.752916,
+   "r1": 0.793814,
+   "final": 0.793963,
+   "clean": 0.978654,
+   "rgb": 0.561639,
+   "bf1": 0.717549,
+   "rep": 19085472,
+   "dmg": 12000432,
+   "prec": 0.613959,
+   "clean_r1": 0.924309,
+   "clean_dmg": 1210954,
+   "modes": {
+    "shift": 0.767176,
+    "partial": 0.814034,
+    "missing": 0.799823,
+    "mixed": 0.794819
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_gated": {
+   "init": 0.752916,
+   "r1": 0.795532,
+   "final": 0.795665,
+   "clean": 0.991913,
+   "rgb": 0.561639,
+   "bf1": 0.766373,
+   "rep": 12524632,
+   "dmg": 3063623,
+   "prec": 0.803466,
+   "clean_r1": 0.991545,
+   "clean_dmg": 452181,
+   "modes": {
+    "shift": 0.771884,
+    "partial": 0.808616,
+    "missing": 0.804372,
+    "mixed": 0.797789
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  },
+  "audit_r1_nogate_tta4": {
+   "init": 0.752916,
+   "r1": 0.801319,
+   "final": 0.801319,
+   "clean": 0.929537,
+   "rgb": 0.568778,
+   "bf1": 0.749095,
+   "rep": 33811633,
+   "dmg": 27430844,
+   "prec": 0.552094,
+   "clean_r1": 0.929537,
+   "clean_dmg": 4190144,
+   "modes": {
+    "shift": 0.77415,
+    "partial": 0.825358,
+    "missing": 0.809175,
+    "mixed": 0.796593
+   },
+   "modes_init": {
+    "shift": 0.74952,
+    "partial": 0.753151,
+    "missing": 0.748142,
+    "mixed": 0.760853
+   }
+  }
+ }
+]

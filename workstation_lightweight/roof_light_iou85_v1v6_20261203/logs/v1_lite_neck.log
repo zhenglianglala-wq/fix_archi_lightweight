@@ -1,0 +1,45 @@
+/run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture/convery/architecture_correction/env/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/mamba2/ssd_combined.py:764: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, zxbcdt, conv1d_weight, conv1d_bias, dt_bias, A, D, chunk_size, initial_states=None, seq_idx=None, dt_limit=(0.0, float("inf")), return_final_states=False, activation="silu",
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/mamba2/ssd_combined.py:842: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Model v1_lite_neck initialized: 29.675M params | multi_ds=True ===
+[stage1_proposal 1/30] n=4824 loss=0.9008 corrupted=0.8436 clean=0.9898 rgb=0.5072 score=0.9167 (406.5s)
+[stage1_proposal 2/30] n=4824 loss=0.6080 corrupted=0.8500 clean=0.9951 rgb=0.5616 score=0.9226 (403.3s)
+[stage1_proposal 3/30] n=4824 loss=0.5255 corrupted=0.8561 clean=0.9875 rgb=0.5685 score=0.9218 (426.9s)
+[stage1_proposal 4/30] n=4824 loss=0.4870 corrupted=0.8605 clean=0.9848 rgb=0.5902 score=0.9227 (404.0s)
+[stage1_proposal 5/30] n=4824 loss=0.4587 corrupted=0.8604 clean=0.9888 rgb=0.6020 score=0.9246 (411.5s)
+[stage1_proposal 6/30] n=4824 loss=0.4418 corrupted=0.8615 clean=0.9802 rgb=0.6019 score=0.9208 (417.2s)
+[stage1_proposal 7/30] n=4824 loss=0.4277 corrupted=0.8616 clean=0.9778 rgb=0.6122 score=0.9197 (399.4s)
+[stage1_proposal 8/30] n=4824 loss=0.4190 corrupted=0.8607 clean=0.9919 rgb=0.6150 score=0.9263 (426.4s)
+[stage1_proposal 9/30] n=4824 loss=0.4095 corrupted=0.8629 clean=0.9830 rgb=0.6145 score=0.9230 (407.3s)
+[stage1_proposal 10/30] n=4824 loss=0.4050 corrupted=0.8636 clean=0.9808 rgb=0.6115 score=0.9222 (401.3s)
+[stage1_proposal 11/30] n=4824 loss=0.3983 corrupted=0.8611 clean=0.9863 rgb=0.6078 score=0.9237 (434.6s)
+[stage1_proposal] 连续 3 轮未提升 (best=0.9263)，触发早停。
+[stage2_accept 1/6] n=4824 loss=0.0078 corrupted=0.8578 clean=0.9945 rgb=0.6150 score=0.9261 (205.2s)
+[stage2_accept 2/6] n=4824 loss=0.0066 corrupted=0.8577 clean=0.9945 rgb=0.6150 score=0.9261 (220.2s)
+[stage2_accept 3/6] n=4824 loss=0.0063 corrupted=0.8573 clean=0.9948 rgb=0.6150 score=0.9260 (248.3s)
+[stage2_accept 4/6] n=4824 loss=0.0061 corrupted=0.8580 clean=0.9944 rgb=0.6150 score=0.9262 (239.8s)
+[stage2_accept] 连续 3 轮未提升 (best=0.9261)，触发早停。
+/run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture/convery/architecture_correction/env/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/mamba2/ssd_combined.py:764: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, zxbcdt, conv1d_weight, conv1d_bias, dt_bias, A, D, chunk_size, initial_states=None, seq_idx=None, dt_limit=(0.0, float("inf")), return_final_states=False, activation="silu",
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/mamba2/ssd_combined.py:842: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Model v1_lite_neck initialized: 29.675M params | multi_ds=False ===

@@ -1,0 +1,31 @@
+flowchart TD
+  RGB["彩色影像 RGB"] --> POLICY["冻结纠错器：U-Net / ResNet18<br/>4通道输入：RGB＋当前屋顶概率<br/>best ep12"]
+  INIT["已有标注：初始屋顶概率 p0"] --> CURRENT["本轮当前概率 pt"]
+  CURRENT --> POLICY
+  POLICY --> ACTION["逐像素保留／补标／删标<br/>argmax选择动作"]
+  ACTION --> CAND["候选 ct：pt±0.6，截断到0～1"]
+  CURRENT --> CAND
+  POLICY -.-> AUX["停止头、像素价值头、全局价值头<br/>现固定四轮不使用，旧forward仍计算"]
+  RGB --> CHECK["冻结校验器：独立U-Net / ResNet18<br/>6通道：RGB＋pt＋ct＋实际历史"]
+  CURRENT --> CHECK
+  CAND --> CHECK
+  HIST["上一轮实际概率修改<br/>ht＝pt－p前一轮；首轮为0"] --> CHECK
+  CHECK --> FEATURE["解码特征：16通道"]
+  FEATURE --> Q["两张正确性分数<br/>当前q和候选q；用于保护／解除"]
+  FEATURE --> HEAD["修改接受头：31,590参数<br/>22通道输入；补／删分别三分类<br/>预测修复／损坏／中性"]
+  CURRENT --> HEAD
+  CAND --> HEAD
+  HIST --> HEAD
+  HEAD --> ACCEPT["补／删修复分数≥0.7<br/>修复分数－损坏分数≥0.1<br/>拒绝则保留本轮当前值"]
+  CAND --> ACCEPT
+  ACCEPT --> GUARD["C_0暂时保护与受控解除<br/>屋顶进入0.99、背景0.995<br/>另存锁定、锚点和保护年龄"]
+  Q --> GUARD
+  CURRENT --> GUARD
+  GUARD --> NEXT["实际执行后的概率 p下一轮"]
+  NEXT --> HISTORY["记录实际概率差；拒绝／拦截不算执行"]
+  HISTORY --> HIST
+  NEXT --> CURRENT
+  NEXT --> FINAL["固定执行4轮；末轮以0.5得到屋顶掩膜"]
+  GT["公开屋顶参考：仅训练／离线评价"] -.-> LOSS["完整实际轨迹生成后<br/>产生修复／损坏／中性监督和指标"]
+  HEAD -.-> LOSS
+  FINAL -.-> LOSS

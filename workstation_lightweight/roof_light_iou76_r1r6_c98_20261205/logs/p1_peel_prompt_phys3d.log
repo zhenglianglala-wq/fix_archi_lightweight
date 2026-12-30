@@ -1,0 +1,40 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [PureLite-P1] Warm-started from /home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/runs/r6_champion_3ds_train/best.pt: {'loaded': 454, 'skipped': 21, 'total_target': 560}
+[purelite_p1 stage1_proposal 1/22] n=8024 sz=512 loss=0.8171 corrupted=0.7856 clean=0.9828 rgb=0.5873 score=0.8349 (525.6s)
+[purelite_p1 stage1_proposal 2/22] n=8024 sz=512 loss=0.6911 corrupted=0.7881 clean=0.9892 rgb=0.5888 score=0.8384 (513.2s)
+[purelite_p1 stage1_proposal 3/22] n=8024 sz=512 loss=0.6639 corrupted=0.7888 clean=0.9844 rgb=0.5975 score=0.8377 (550.9s)
+Traceback (most recent call last):
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 592, in <module>
+    validation_crops_per_image=1,
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 496, in main
+    )
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 355, in _run_stage
+    excluded_groups=config['excluded_groups'],
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+    data = self._next_data()
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1344, in _next_data
+    return self._process_data(data)
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1370, in _process_data
+    data.reraise()
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/_utils.py", line 706, in reraise
+    raise exception
+AttributeError: Caught AttributeError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 309, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 52, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataset.py", line 350, in __getitem__
+    return self.datasets[dataset_idx][sample_idx]
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 225, in __getitem__
+    shift_pack_c = compute_shift_gt_s4(inst_c, events_c, prior_c, stride=4) if self.return_shift_target else None
+AttributeError: 'Phys3DAndTeacherBONAIDataset' object has no attribute 'return_shift_target'. Did you mean: 'return_center_target'?
+

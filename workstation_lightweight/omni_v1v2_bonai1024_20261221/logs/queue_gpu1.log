@@ -1,0 +1,7 @@
+>>> [GPU1 Omni-V1V2 Queue] BONAI native_full_v1 cache ready! (2026年 12月 29日 星期二 16:17:44 CST)
+>>> [SMOKE] Running GPU1 BF16 smoke check for m1 & m2 (2026年 12月 29日 星期二 16:17:44 CST)
+>>> [SMOKE PASS] m1 (2026年 12月 29日 星期二 16:17:52 CST)
+>>> [SMOKE PASS] m2 (2026年 12月 29日 星期二 16:17:57 CST)
+>>> [START m1_rigid_sofa_posneg_cascade] bs_1024=4 (2026年 12月 29日 星期二 16:17:57 CST)
+>>> [DONE m1_rigid_sofa_posneg_cascade] (2026年 12月 30日 星期三 08:20:36 CST)
+>>> [START m2_geco_ode_decoupled_cascade] bs_1024=4 (2026年 12月 30日 星期三 08:20:36 CST)

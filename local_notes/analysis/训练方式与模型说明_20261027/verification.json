@@ -1,0 +1,17 @@
+{
+  "pair_replayed_from_actual_training_log": true,
+  "same_image_and_target_asserted": true,
+  "training_step": 1,
+  "patch_index": 52,
+  "changed_valid_pixels": 2966,
+  "static_HTML_checks": {
+    "tables": 2,
+    "scroll_containers": 2,
+    "all_figure_files_exist": true,
+    "nowrap_and_minimum_width_set": true
+  },
+  "figure_visual_inspection": "paired_training.png inspected with Chinese labels and same-target comparison",
+  "browser_preview": "Unavailable: browser tool rejects local file protocol. No alternate browser or proxy attempted. No claim of browser-rendered verification.",
+  "training_or_model_changes": false,
+  "original_experiments_unchanged": true
+}

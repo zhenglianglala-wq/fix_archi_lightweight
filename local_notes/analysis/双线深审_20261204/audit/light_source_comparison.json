@@ -1,0 +1,37 @@
+{
+  "model.py": {
+    "local_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+    "remote_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+    "equal": true
+  },
+  "modules.py": {
+    "local_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+    "remote_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+    "equal": true
+  },
+  "losses.py": {
+    "local_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+    "remote_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+    "equal": true
+  },
+  "lite_vmamba.py": {
+    "local_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+    "remote_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+    "equal": true
+  },
+  "train_lite.py": {
+    "local_sha256": "a396d45b9f227cfe3bdb83552e3f8e9078a88b9f735d849dc7a89e318d00412a",
+    "remote_sha256": "a396d45b9f227cfe3bdb83552e3f8e9078a88b9f735d849dc7a89e318d00412a",
+    "equal": true
+  },
+  "mild_corrupt.py": {
+    "local_sha256": "9d3d1bd22e28c639e62378b31424dacca945decc1ad3444e568c149aa1296cf7",
+    "remote_sha256": "e559699d00e1c017810e4b2c2a1d2d2a8dd8ef0a87344c4eec8e4517edddd567",
+    "equal": false
+  },
+  "multi_dataset.py": {
+    "local_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+    "remote_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+    "equal": true
+  }
+}

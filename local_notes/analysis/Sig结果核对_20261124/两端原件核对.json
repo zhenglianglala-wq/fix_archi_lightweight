@@ -1,0 +1,14 @@
+{
+  "metrics_and_per_case_sha256_matches": 10,
+  "rows": 5840,
+  "counter_verification_location": "local",
+  "raw_prediction_recomputation": false,
+  "sig_thread": "t_01M86EMFRHJGVCZRAYBVG9JNTG",
+  "worker": "w_01M86EMFRHD5ZPRVRN6913DPH3",
+  "machine": "sxzx409-Z790-D-DDR4",
+  "gpu_count": 2,
+  "gpu": "RTX 3090 24576MiB",
+  "pi_version": "1.6.0",
+  "worker_outcome": "reported:done",
+  "source_report": "工作站回报原文.txt"
+}

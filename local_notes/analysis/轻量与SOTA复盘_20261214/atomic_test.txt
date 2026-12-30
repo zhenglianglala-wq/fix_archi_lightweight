@@ -1,0 +1,4 @@
+1024 original 'numpy.ndarray' object has no attribute 'to'
+1024 patched 7-field CPU type check passed, no model or CUDA run
+512 original 'numpy.ndarray' object has no attribute 'to'
+512 patched 7-field CPU type check passed, no model or CUDA run

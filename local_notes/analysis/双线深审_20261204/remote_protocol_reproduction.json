@@ -1,0 +1,116 @@
+{
+  "reports": [
+    {
+      "line": "lightweight",
+      "run": "v0_vmamba_heavy_3ds_ref",
+      "input_iou": 0.846801,
+      "output_iou": 0.848253,
+      "clean_iou": 0.986151,
+      "audit_clean_pass": false,
+      "calibration_clean_pass": null,
+      "whu_present": true,
+      "inria_present": true,
+      "report_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744"
+    },
+    {
+      "line": "lightweight",
+      "run": "v1_lite_neck",
+      "input_iou": 0.752916,
+      "output_iou": 0.794524,
+      "clean_iou": 0.990514,
+      "audit_clean_pass": true,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "8b13d76cada2668b67a7da324237701222e5ffe8ee462d421e720a2e7896a5ae",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    },
+    {
+      "line": "lightweight",
+      "run": "v2_lite_vmamba",
+      "input_iou": 0.752916,
+      "output_iou": 0.804897,
+      "clean_iou": 0.989564,
+      "audit_clean_pass": false,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "280b77685718cc7c6aec614125abfd86500da4caf5e61195308f81b0355d5d7e",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    },
+    {
+      "line": "accuracy",
+      "run": "e1_overlock_dino",
+      "input_iou": 0.7565,
+      "output_iou": 0.800027,
+      "clean_iou": 0.98727,
+      "audit_clean_pass": false,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "33792e7f943885a031d8bfb9aaff4b0a3a66dc141c131bb724e89e92a73ad04d",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    },
+    {
+      "line": "accuracy",
+      "run": "e2_o1_birth",
+      "input_iou": 0.7565,
+      "output_iou": 0.787825,
+      "clean_iou": 0.987738,
+      "audit_clean_pass": false,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "6b54947330f0ac7307cc10602e8e0e8eb3bf43671500fb2b52b608caaa26bbb6",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    },
+    {
+      "line": "accuracy",
+      "run": "e3_o2_center",
+      "input_iou": 0.7565,
+      "output_iou": 0.794805,
+      "clean_iou": 0.990039,
+      "audit_clean_pass": true,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "1569b5d0d04320af60ebd6050c9c1cf2d928039661ad73c95f9d46991bf01cf9",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    },
+    {
+      "line": "accuracy",
+      "run": "e4_o3_proto",
+      "input_iou": 0.7565,
+      "output_iou": 0.804656,
+      "clean_iou": 0.989692,
+      "audit_clean_pass": false,
+      "calibration_clean_pass": true,
+      "whu_present": false,
+      "inria_present": false,
+      "report_sha256": "bb88e769538d0f6d40c57c599eaf80d001465c1685d8ef6a99e5b90d519bbfc5",
+      "partition_digest": "2b26e28b7d97e840c13c2ede520e72d19726baa530a5eba9ddb4f57ed0039554",
+      "calibration_groups": 24,
+      "audit_groups": 25
+    }
+  ],
+  "corrupt_functions": {
+    "lightweight": {
+      "source": "remote_evidence/lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/mild_corrupt.py",
+      "sha256": "4d3de5623b8cabb83c7a336d8490719699dafcb95a6665c3c61869bc830daae8"
+    },
+    "accuracy": {
+      "source": "remote_evidence/accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/mild_corrupt.py",
+      "sha256": "8dc5c65baacde59ad017e9cc3a87628b8e71ff658d26be256a825911180e5386"
+    }
+  }
+}

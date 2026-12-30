@@ -1,0 +1,128 @@
+{
+  "searched_on": "2026-11-08",
+  "workflow": "multi-source-search",
+  "primary_sources": [
+    "arXiv原文",
+    "CVF会议官网",
+    "作者GitHub/项目页",
+    "cleanlab官方文档"
+  ],
+  "tool_failure": "Hugging Face paper_search returned UNAVAILABLE; academic-search MCP not exposed; used arXiv/CVF primary pages and GitHub connector.",
+  "deduplication": "按完整标题与arXiv ID合并重复来源；列6篇不同论文",
+  "task_scope": "用户定义厂区非目标；运动场草地误标需识别/忽略/排除。既有人工数据继续仅作留出测试。",
+  "papers": [
+    {
+      "id": "lad2023segmentationerrors",
+      "title": "Estimating label quality and errors in semantic segmentation data via any model",
+      "authors": [
+        "Vedang Lad",
+        "Jonas Mueller"
+      ],
+      "year": 2023,
+      "venue": "ICML Workshop on Data-centric Machine Learning Research (workshop, not main conference)",
+      "paper": "https://arxiv.org/abs/2307.05080",
+      "implementation": "https://docs.cleanlab.ai/stable/tutorials/segmentation.html",
+      "method": "根据样本外分割类别概率计算像素质量与图像softmin质量分数，定位/排序疑似错标。",
+      "application_inference": "可作为训练前图像/区域质检基线；本项目应按地理组产生样本外概率。",
+      "limits": "当前校验器两通道是当前/候选正确性，不是互斥语义类别概率，不能直接作为cleanlab pred_probs；方法不能保证纠错器与参考冲突时模型一定正确。"
+    },
+    {
+      "id": "penquitt2025makingerrors",
+      "title": "Learning to Detect Label Errors by Making Them: A Method for Segmentation and Object Detection Datasets",
+      "authors": [
+        "Sarina Penquitt",
+        "Tobias Riedlinger",
+        "Timo Heller",
+        "Markus Reischl",
+        "Matthias Rottmann"
+      ],
+      "year": 2025,
+      "venue": "arXiv preprint; no confirmed main-conference acceptance in checked sources",
+      "paper": "https://arxiv.org/abs/2508.17930",
+      "implementation": "https://github.com/spenquitt/Learning_to_detect_label_errors_in_segmentation_and_object_detection_datasets",
+      "method": "人为注入漏标/类别错误/额外对象等错误，使用复合输入将错标检测建模为实例分割。",
+      "application_inference": "与本项目合成错误训练校验器思路直接相关，可研究区域级错误检测目标，而非仅两张正确性分数相减。",
+      "limits": "原实现使用实例分割/Detectron2，不是可直接插入现有U-Net的现成轻量头；真实错误与合成错误分布差异仍需验证。"
+    },
+    {
+      "id": "rottmann2023labelerrors",
+      "title": "Automated Detection of Label Errors in Semantic Segmentation Datasets via Deep Learning and Uncertainty Quantification",
+      "authors": [
+        "Matthias Rottmann",
+        "Marco Reese"
+      ],
+      "year": 2023,
+      "venue": "WACV 2023",
+      "pages": "3214-3223",
+      "paper": "https://openaccess.thecvf.com/content/WACV2023/html/Rottmann_Automated_Detection_of_Label_Errors_in_Semantic_Segmentation_Datasets_via_WACV_2023_paper.html",
+      "arxiv": "https://arxiv.org/abs/2207.06104",
+      "implementation": null,
+      "method": "把预测连通区域与区域级不确定性结合，检测分割标注中的错误。",
+      "application_inference": "支持将质检从像素升级为连通区域级决策，以便局部忽略或整图跳过。",
+      "limits": "不能只按像素低置信或模型与标签不一致就判定标签错误；本次未核实独立作者代码入口。"
+    },
+    {
+      "id": "li2025segearthov",
+      "title": "SegEarth-OV: Towards Training-Free Open-Vocabulary Segmentation for Remote Sensing Images",
+      "authors": [
+        "Kaiyu Li",
+        "Ruixun Liu",
+        "Xiangyong Cao",
+        "Xueru Bai",
+        "Feng Zhou",
+        "Deyu Meng",
+        "Zhi Wang"
+      ],
+      "year": 2025,
+      "venue": "CVPR 2025",
+      "pages": "10545-10556",
+      "paper": "https://arxiv.org/abs/2410.01768",
+      "official_pdf": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_SegEarth-OV_Towards_Training-Free_Open-Vocabulary_Segmentation_for_Remote_Sensing_Images_CVPR_2025_paper.pdf",
+      "implementation": "https://github.com/likyoo/SegEarth-OV",
+      "method": "遥感开放词汇分割，CLIP特征、SimFeatUp与全局偏差消减。",
+      "application_inference": "可尝试提供草地/跑道/屋顶等独立语义证据，再与已有屋顶标注比较；此组合是本项目建议，不是论文已验证的运动场错标清洗实验。",
+      "limits": "并非标注查错论文；目标类别及厂区非目标口径需对齐。training-free包含使用已训练SimFeatUp，其训练依赖无标注图像，不是不存在预训练。"
+    },
+    {
+      "id": "liu2022adele",
+      "title": "Adaptive Early-Learning Correction for Segmentation from Noisy Annotations",
+      "authors": [
+        "Sheng Liu",
+        "Kangning Liu",
+        "Weicheng Zhu",
+        "Yiqiu Shen",
+        "Carlos Fernandez-Granda"
+      ],
+      "year": 2022,
+      "venue": "CVPR 2022",
+      "pages": "2606-2616",
+      "paper": "https://arxiv.org/abs/2110.03740",
+      "implementation": "https://github.com/Kangningthu/ADELE",
+      "method": "按语义类别监测早期学习到噪声记忆的转换，自适应纠正标签，并用跨尺度一致性约束。",
+      "application_inference": "为训练中何时开始自动纠标提供参考，而非直接解释当前冻结纠错器的推理轮间震荡。",
+      "limits": "论文实验为医学分割和VOC等任务，不是本项目屋顶上的实证。"
+    },
+    {
+      "id": "liu2024aio2",
+      "title": "AIO2: Online Correction of Object Labels for Deep Learning with Incomplete Annotation in Remote Sensing Image Segmentation",
+      "authors": [
+        "Chenying Liu",
+        "Conrad M Albrecht",
+        "Yi Wang",
+        "Qingyu Li",
+        "Xiao Xiang Zhu"
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "volume": "62",
+      "doi": "10.1109/TGRS.2024.3373908",
+      "paper": "https://arxiv.org/abs/2403.01641",
+      "implementation": "https://github.com/zhu-xlab/AIO2",
+      "method": "EMA mean teacher、自动纠正触发ACT与对象级在线纠正O2C，应对不完整标注。",
+      "application_inference": "与遥感建筑任务相关，可借鉴对象级纠正和触发机制。",
+      "limits": "主要处理建筑地基漏标，不等同屋顶纠错或草地误标为屋顶；EMA teacher与学生有关联，不应称为完全独立语义裁判。"
+    }
+  ],
+  "recommendation": "先以独立遥感语义证据+图像/区域标注质量评分做单模块质检；自动改标仅作候选版本。专用查错器可参考2025合成错误学习论文。",
+  "work_performed": "仅检索与出处/仓库核验；未安装这些论文代码、下载权重或启动训练。"
+}

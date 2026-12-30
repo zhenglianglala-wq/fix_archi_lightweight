@@ -1,0 +1,714 @@
+
+PAGE 1
+Align and Segment: Unsupervised Learning for
+Building Segmentation From Misaligned Labels
+Venkanna Babu Guthula1 , Oswin Krause1 , Dimitri Gominski1 ,
+Hui Zhang1 , Johan Mottelson2 , Ankit Kariryaa1 , Nico Lang1 , and
+Christian Igel1
+1 University of Copenhagen, Copenhagen, Denmark
+2 Royal Danish Academy, Copenhagen, Denmark
+{vegu, igel}@di.ku.dk
+Abstract.Supervisedlearningforimagesegmentationtypicallyrequires
+spatially aligned image and label sets. When images and labels origi-
+nate from different sources, the pairing may be misaligned, which can
+significantly deteriorate the performance of the learned models. This is
+especially common in remote sensing, when aerial or satellite images are
+co-registered with labels from another source (e.g., OpenStreetMap). In
+this work, we propose a novel approach for training on misaligned la-
+bels, where we simultaneously learn the label alignment. Our align and
+segment (AnS) approach builds on the spatial transformer module to
+transform the misaligned labels using an affine transformation to pro-
+vide a better learning target for a canonical semantic segmentation net-
+work. We prevent shortcut learning of misaligned labels in these semantic
+segmentation networks through a self-supervised regularization loss and
+show that it is complementary to data augmentation, especially for sys-
+tematically misaligned training data. A decisive characteristic of our AnS
+approach is that it learnswithout requiring any “golden” labels. We exper-
+imentallyshowonbothsyntheticandreal-worlddatafromdifferentcities
+that our approach enables high-quality building segmentation and pre-
+cise label-image alignment at the same time. Code and derived datasets
+are available athttps://github.com/venkanna37/align-and-segment.
+Keywords:Segmentation·Label noise·Registration·Unsupervised
+learning·Remote sensing
+1 Introduction
+Labelnoiseisaubiquitousproblemincomputervision.Insemanticsegmentation
+such noise can either be caused by imprecise annotations or by misalignments
+when data from different sources are combined. When training a segmentation
+network on such noisy labels, it is prone to predict the noisy or misaligned labels
+given enough capacity. The network’s performance can sharply deteriorate if the
+noise is too high [20]. This issue is even worse when the model is trained on
+systematic label noise, for example, on biased misalignments.
+
+PAGE 2
+2 Guthula et al.
+Google Open Buildings
+OpenStreetMap Buildings
+Google and OpenStreetMap Buildings
+0.02
+0.04
+0.06
+0.08
+0.10
+0.12
+0.14
+Frobenius norm
+Fig.1: Misalignment of building footprints with independent imagery.Data
+e.g. from Google Open Buildings [24] or OpenStreetMap (OSM) [21] neither align with
+independent satellite imagery nor with each other. The right figure shows our estimated
+misalignment of OSM data, highlighting the locally systematic label noise. The arrows
+indicate estimated translations, with color representing the displacement magnitude.
+In remote sensing, where images (e.g., satellite or drone imagery) and labels
+(e.g., crowd-sourced or field-collected) often originate from different sources,
+label noise is particularly common, especially spatial misalignment of images
+and label masks. For example, overlaying OpenStreetMap (OSM) [21] building
+footprints against other public building maps revealslarge and systematiclocal
+transformations of several pixels (Fig. 1). This bottleneck has led to an under-
+utilization of large swaths of hand-curated data such as OSM for training deep
+learning models at scale and in regions where high-quality building data are
+scarce.
+At first glance, jointly modeling label alignment and segmentation may ap-
+pear to be a straightforward solution. However, such a disentanglement is non-
+trivial and a naive implementation in two sub-networks is prone to fail, due
+to the ability of segmentation networks to simply learn the misaligned labels.
+An alternative popular approach is to view the problem as a multimodal im-
+age alignment task and to estimate the transformation between the image and
+the label maps using feature maps learned for the different modalities [8,9,28].
+However, these approaches usually assume that the observed misalignments in
+the dataset are small and unbiased. In remote sensing these assumptions often
+do not hold, as can be seen in Fig. 1, where large and biased misalignments of
+images can be introduced by erroneous orthorectification (i.e., projecting images
+onto terrain) and other satellite image preprocessing steps as well as errors made
+in the land registry offices.
+In this work, we propose a learning-based approach for dealing with mis-
+aligned labels in segmentation without requiring any “golden” (clean, ground-
+truth) labels. Our solution involves several components of regularization, in-
+
+PAGE 3
+Align and Segment 3
+cluding a new loss that allows two sub-networks to learn label alignment and
+segmentation respectively. We focus on the segmentation of building footprints
+from high-resolution satellite imagery, an essential resource for applications such
+as urban planning as well as disease and disaster risk assessment in informal set-
+tlements [1].Especially forthe latter, curateddata israre, asbenchmarkdatasets
+overwhelmingly focus on urban areas in Europe and the USA [2,19]. While open
+label maps, such as OSM polygons, exist for these regions, they require exten-
+sive alignment and correction by human experts for reliable training [11], which
+limits the scalability of this valuable label source.
+The main contribution of this work is a method for unsupervised learning
+of multi-modal alignment between image modalities and segmentation maps,
+without the need foranygolden labels and without assuming unbiased transfor-
+mations between the modalities. We summarize our contributions as follows:
+1. We proposeAlign and Segment (AnS)as a methodology that can be com-
+bined with any existing semantic segmentation network to directly learn
+from misaligned labelswithout using any golden labels. For this, we propose
+a combination of a self-consistency loss and data augmentations to directly
+mitigate the learning of misaligned segmentation maps and biased transfor-
+mations.
+2. We empirically show that AnS applied to building footprint alignment gen-
+eralizes across different cities and can learn alignment and segmentation for
+a large range of noise levels and diverse label characteristics, such as building
+sizes and densities.
+3. We compared our method with multiple baselines of supervised and unsu-
+pervised methods, and evaluated on real-world and synthetic datasets.
+2 Related work
+Label noiseis a common issue in computer vision, and has become topical
+in the context of deep learning where models are trained on databases of in-
+creasing scale but decreasing curation efforts. For image classification, popular
+research directions include noise-robust loss functions [30], tailored regulariza-
+tion [16] and label correction [13]. Extending these ideas to semantic segmenta-
+tion is straight-forward [29,31], but under the unrealistic assumption that label
+noise is independent and identically distributed among pixels [26]. Accordingly,
+recent work has tackled label noise in semantic segmentation specifically, with
+noise modeling [26] or by exploiting the phenomenon of noise robustness in early
+learning stages [15].
+Misaligned supervisiontasks are recurrent in remote-sensing and medical
+imaging. A common approach is to solve the misalignment problem indepen-
+dently of the segmentation problem, by first aligning the noisy segmentation and
+image [3,8,9,28]. Most approaches require at least a small amount of high-quality
+annotations [7,28,32]. Closest to our work is [3], which introduces a consistency
+loss that applies pairs of random transformations to the misaligned labels and
+penalizes the network predictions when they are inconsistent with respect to the
+
+PAGE 4
+4 Guthula et al.
+Encoder
+Decoder
+affine 
+transformation
+frozen parameters
+updated parameters
+segment
+align
+Fig.2: Illustration of our Align and Segment (AnS) methodology.To directly
+learn semantic segmentation from misaligned labels, we introduce TNet, a lightweight
+module that learns to correct misaligned label maps while learning segmentation. This
+model-agnostic approach can be integrated in a plug-and-play manner with any seg-
+mentation network (SNet), as TNet directly operates on semantic segmentation maps.
+applied transformations. However, without additional labels, the neural network
+can predict any biased set of predictions as long as they are relatively consistent
+with each other (e.g., all predictions may be erroneously shifted by the same
+constant offset). Our approach improves on this, as we predict transformations
+based on pairs of segmentation maps, which allows us to enforce absolute con-
+sistency with respect to a known random transformation. In [9], a multi-round
+procedure is proposed where, in each round, a model is trained to predict ran-
+dom transformations applied to the misaligned segmentation maps. This model
+is used to align the segmentation maps, which are then used to re-train the
+model in the next round. This method cannot work in the presence of biased
+transformations as the network is trained to predict an unbiased distribution of
+transformations. Although several studies also consider learning the segmenta-
+tion map [7,9,14], none of them have attempted to jointly learn alignment and
+segmentation with the amount of shifts commonly found in remote sensing data.
+However, small translation and rotation errors were addressed by [7,9,32].
+3 Methodology
+We assume in the following that images and segmentation masks are defined in
+homogeneous coordinates and w.l.o.g. consider single channel images and binary
+segmentation problems, that is, we consider images as continuous functions of
+the formI:P 2 →R.
+
+PAGE 5
+Align and Segment 5
+3.1 Model architecture
+In our framework, the inputs are given by an input imageIx and a corresponding
+misaligned segmentation maskIy′. We assume thatIy′ is related to the aligned
+(unknown) segmentation maskIy by an affine transformationAθ∗ of the form
+Aθ =
+
+
+cos(α)−sin(α)t x
+sin(α) cos(α)t y
+0 0 1
+
+ , (1)
+whereθ= (α, t x, ty)are the three degrees of freedom of the transformation.
+With this, we haveIy′ =I y ◦ Aθ∗. To predict this transformation, we employ a
+pair of networks, a TNet to predict the transformation between the image and
+the misaligned label mask, and an SNet to predict the semantic segmentation
+map from the image, see Fig. 2.
+SNet.The segmentation network is a canonical deep neural network for semantic
+segmentation, mapping input imagesIx :P 2 →Rto probabilistic segmentation
+masksI ˆy:P 2 →[0,1].
+TNet.For the transformation network, our approach is inspired by the Spatial
+Transformer Network (STN, [12]) architecture introduced for classification3, see
+the lower part of Fig. 2. In our AnS approach, the TNet takes as input the
+misaligned segmentation maskIy′ and the segmentation maskIˆy, predicted by
+the SNet. GivenI y′ andI ˆy, the TNet predicts the parameters of the affine
+transformationA ˆθ. This predicted affine matrix is applied toIy′ to yield the
+realigned segmentation maskIˆya =I y′ ◦ Aˆθ =I y ◦ Aθ∗ ◦ Aˆθ.
+To constrain the possible transformations, we apply an activation function
+a(x) =ctanh(x)to the network outputs. The scaling factorclimits the maxi-
+mum alignment we can predict with the TNet, and can be based on the expected
+misalignment. The architecture can be trained via the cross entropy-loss
+LCE =CE(I y′ ◦ Aˆθ, Iˆy) =CE(I ˆya , Iˆy). (2)
+In practice, when dealing with rasterized rectangular images, the transformation
+Aˆθ leads to non-overlapping areas at the borders, which are excluded from the
+loss computation.
+3.2 Handling transformation bias
+The naive approach of minimizingLCE fails, as the label mapIˆypredicted by
+the SNet can itself be translated with respect toIx. Counterintuitively, this is
+the expected outcome. At the start of optimization, the TNet cannot predict
+the correctA ˆθ ≈A −1θ∗ , and will likely predict a transformation close to the
+identity. Thus, at the start of optimization, we haveIˆy≈I y′ and thus, the loss
+3 The name STN isnotrelated to transformer networks based on attention [25].
+
+PAGE 6
+6 Guthula et al.
+of the SNet is given by comparing its prediction to the unaligned annotations.
+As a result, in the presence of bias in the label alignments, the SNet is driven
+towards predictions that are transformed to compensate for the misalignment.
+Since the cross-entropy can be potentially minimized to zero for the transformed
+maps, this is a stable solution, and thus the TNet will not learn the underlying
+translation.
+Wethereforedevelopedtwocountermeasures:first,aconsistencylossisadded
+as an additional regularizer, which enables the TNet to move away from this
+unwanted local optimum. Second, data augmentations make it more difficult for
+the SNet to learn the biases in the dataset.
+Consistency loss.To compute the consistency loss, we draw a random trans-
+formationA θ2 and apply it to the misaligned label mapIy′ to obtainI y′ ◦ Aθ2
+similar to AutoCorrect [3]. Then we apply the TNet again to the input pair
+(Iy′ ◦ Aθ2 , Iy′)and predictA ˆθ2, which should ideally fulfillAˆθ2 ≈ A−1θ2 . Since inthis case, we know the optimal output of the TNet, we can measure both the
+cross-entropy of the re-aligned label-maps as well as the distance betweenAˆθ2
+andA −1θ2 . Most importantly, this prediction is independent of the segmentationmap predicted by the SNet, allowing the TNet to move away from the unwanted
+local optimum. Moreover, it provides a learning signal early during training when
+the SNet has not developed a proper segmentation map yet.
+The deviation of the predictedAˆθ2 and the optimalA−1θ2 is measured by themean squared error (MSE) between the transformation matrix elements and the
+intersection over union (IoU) between the rasterizedIy′2 ◦ Aˆθ2 andI y′:
+LCon =λMSE(A −1θ2 ,A ˆθ2 ) +IoU(Iy′, Iy′ ◦(A θ2 ◦ Aˆθ2 )) (3)
+TheIoUlossemphasizestheoverlappingregionsbetweenthetwobuildingmasks,
+providing strong gradients when there is some overlap, while the MSE loss com-
+plements it by ensuring gradient flow even when there is little or no overlap
+between the two masks given to the TNet. As for the cross-entropy loss, non-
+overlapping regions are not considered in the IoU computation.
+Augmentation.Even with the above loss functions, there is a risk that the
+segmentation model remains misaligned, as the required changes in the model
+parameters can be too large and the optimisation can get trapped in a local
+optimum. To overcome this issue, we applied strong augmentations both to the
+input image and misaligned mask to counteract the bias in the dataset. We do
+this by applying simple geometric augmentations such as vertical and horizontal
+flips, and rotations (90◦,180 ◦ and270 ◦) to the image pairs. For example, a hori-
+zontal flip of an image pair with an existing misalignment of 50 pixel translation
+on thex-axis changes to -50 pixel translation on thex-axis on the flipped image.
+In expectation, this removes the translation bias in the dataset.
+
+PAGE 7
+Align and Segment 7
+Evaluation.We evaluate the performance using two variants of Intersection
+over Union (IoU) using ‘golden’ semantic reference mapsIy that are aligned with
+the input imageIx. Firstly, IoUseg measures the performance of the segmentation
+network by comparingIˆyandI y:
+IoUseg =IoU(I ˆy, Iy) (4)
+Secondly, IoUalign measures the performance of the alignment network. It trans-
+forms the reference mask with a known transformationA−1θ and measures how
+well the TNet can learn the inverse transformation:
+IoUalign =IoU(I y, Iy ◦ A−1θ ◦ Aˆθ) (5)
+Errors in IoUalign indicate erroneous estimates of the transformation parameters
+given a perfect segmentation.
+Lastly, since there is a risk of the segmentation model learning misaligned
+labels directly, we are interested in evaluating if the modules learn the expected
+behavior, i.e. separating the alignment and segmentation. Therefore, we also
+report IoUlearn computed by comparingIˆya andI ˆy:
+IoUlearn =IoU(I y′ ◦ Aˆθ, Iˆy) =IoU(I ˆya , Iˆy) (6)
+A high IoUlearn but low IoUseg and/or low IoUalign indicates that the segmenta-
+tion model learned to predict the misaligned labels and that the disentanglement
+of alignment and segmentation failed.
+4 Dataset preparation
+We studied building segmentation in remote sensing imagery from various cities
+across the world (see Tab. 1). To quantitatively study both random and sys-
+tematic misalignment, we considered labeled data from Las Vegas, Paris, and
+Khartoum. We created two datasets per city from SpaceNet 2 [6], which con-
+tains WorldView-3 satellite imagery with 30 cm ground sampling distance and
+respective building footprints. The first is the biased dataset,Dbias, where all
+masksaresystematicallytranslatedby50pixelsalongthex-direction.Asdemon-
+strated in Fig. 1, label misalignment in geospatial applications is dominated by
+systematic noise. Learning from systematically misaligned data is particularly
+difficult, as a segmentation model can simply learn this misalignment, and, as a
+result, the input and the output map remain (geospatially) misaligned. The sec-
+ond dataset,Duni, was generated using randomly sampled affine transformations.
+If not further specified, we sampled transformations within the range[−50,50]
+pixels fort x andt y and[−4.5,4.5]degrees ofα. This dataset spans a wide range
+of misalignment levels, from minimal to large geometric deviations. Correcting
+misalignment fromD uni is also challenging when the model is not sensitive to
+small misalignments. Fig. 3 shows example images from both datasets.
+The synthetic data was generated for the first three cities in the table. The
+original image size is650×650pixels, which we split into patches of320×320
+
+PAGE 8
+8 Guthula et al.
+Table 1: Dataset overview.Our synthetic datasets were constructed from the labels
+from the SpaceNet 2 dataset [6]. The first real-world dataset uses actual misaligned
+data from OpenStreetMap and imagery from the SpaceNet 5 dataset [6]. The second
+one, ReBO data [14] supplies both real misaligned and golden labels. Distributions of
+building sizes are given in the supplementary materials.
+Cities Source Buildings Mean (m 2) Max (m2) Patches Golden Real
+Las Vegas SpaceNet 2 108,943 206 28,702 13,280✓ ✗
+Paris SpaceNet 2 16,478 121 14,775 2,111✓ ✗
+Khartoum SpaceNet 2 25,113 240 17,841 3,077✓ ✗
+San Juan SpaceNet 5 & OSM 284,042 218 113,909 6,726✗ ✓
+41 cities ReBO 179,265 354 54,808 5473✓ ✓
+pixels (more details about the data generation are provided in the supplementary
+material). After applying the systematic bias and uniformly sampled transfor-
+mations to all image pairs, we split all pairs from each city, including real-world
+data, into training, validation, and test sets randomly, with80%,10%and10%,
+respectively (see Tab. 1).
+To demonstrate that our method works on OpenStreetMap [21] building
+data, we collected WorldView-3 imagery from a fourth city, San Juan, through
+the SpaceNet 5 [6] dataset. These data were released without building footprints,
+and we downloaded corresponding footprints from OpenStreetMap and prepared
+them for alignment and segmentation with our methodology.
+Inaddition,weevaluatedourmethodonReBOdata[14],D ReBO,areal-world
+dataset that includes real misaligned and golden labels. The dataset consists of
+imagery and polygon labels for each building, including footprints, roof, and
+OSM polygons. The OSM polygons are real-world labels, and the remaining two
+are manually corrected labels delineating building footprints and roofs, respec-
+tively. The imagery consists of both off- and near-nadir images. We use only
+roof labels as golden labels in our experiments because footprint labels fuse with
+facade pixels in off-nadir images. While the other datasets were generated for
+individual cities,DReBO comprises patches from 41 cities worldwide. The dataset
+was released with a training and test split. We used the training set for both
+training and validation and reported final results on the test set. The spatial
+resolution is 50 cm, and each patch in the data has a size of512×512pixels.
+See Tab. 1 for more details about this dataset.
+5 Experiments
+In our experiments, the TNet used the ViT-Small [5] architecture and the SNet
+was based on a U-Net [22], where the encoder was replaced by ConvNeXt-
+Tiny [17]. In all our experiments, we used ConvNeXt-Tiny with DINOv3 [23]
+pretrained weights and froze the encoder. We also experimented with alterna-
+tive encoders in SNet (see supplementary materials).
+
+PAGE 9
+Align and Segment 9
+We conducted five sets of experiments:
+1.Regularization, augmentation, and end-to-end training.We evalu-
+ated the effects of the transformation bias mitigation strategies. We either
+trained withL CE orL CE +L Con, and either enabled or disabled the large-
+scale image augmentations, resulting in four different settings. The consis-
+tency loss (3) does depend on the SNet output. This suggests to pretrain the
+TNet before training the SNet training, and we evaluated such a two-stage
+process. All of these experiments were conducted on the Las-Vegas dataset,
+the two-stage learning was additionally evaluated onDReBO.
+2.Robustness.To test the robustness of our method against the magnitude
+of transformations, we varied the magnitude of the applied transformations
+inD uni andD bias between 10–100 pixels on the Las-Vegas dataset. For each
+setting, we re-trained the model and evaluated IoU (see Sec. 6).
+3.Baseline comparison.We compared our method with five baseline models.
+These include, two supervised methods, such as MapRepair (MR) [32], and
+Alignment Correction Network (ACN) [7], and three unsupervised methods,
+such as Map Alignment (MA) [9], AutoCorrect (AC) [3], and Spatial Cor-
+rection (SC) [27]. We tried our best to implement these methods for a fair
+comparison; e.g., we used our TNet architecture in both MR and AC. While
+some of these baselines were trained to fit only the training set, we used
+standard data splits such as train, validation, and test sets for all our exper-
+iments. SC and MA correct labels by training a model in multiple rounds. SC
+uses golden labels from the validation dataset and is consequently not a fully
+unsupervised method. Both MA and our method do not need any golden la-
+bels. A crucial hyperparameter of prior work is the number ofroundsafter
+which the model corrects the labels.
+4.Real-world dataset.WeperformedanexperimentontheD ReBO dataset[14]
+that provides real misalignments and golden labels for 41 cities. While they
+released the patches with the size of512×512pixels, we predicted a sin-
+gle affine transformation for each patch. We used this dataset to train and
+compare our method with all the baselines.
+5.Qualitative analysis.Our method was applied to a real-world dataset with
+building footprints from OpenStreetMap paired with WorldView-3 imagery.
+Details of the training process.In all experiments and for all models, we used the
+AdamW [18] optimizer with a learning rate of0.00001for training. The model
+was trained for 300 epochs with a batch size of 48. After training, we selected
+the best model with the weights of the epoch with highest IoUlearn score on
+the validation set. Since golden labelsIy are unavailable in real-world scenarios,
+IoUalign and IoUseg were used only for monitoring and reporting purposes and
+not for model selection.
+Additional hyperparameters.We setc= 0.35for scaling thetanhactivation,
+which constrains the translations between[−112,112]pixels along both axes
+and the rotation range to be within[−20.06,20.06]degrees around the image
+
+PAGE 10
+10 Guthula et al.
+Table 2: Regularization and augmentations.We study the effect of the regular-
+ization lossL Con and augmentations. The results show the performance on Las Vegas
+with the frozen ConvNeXt-Tiny encoder with DINOv3 weights. Both components lead
+to complementary improvements, with largest improvements onDbias.
+Duni Dbias
+LCE LCon Aug. IoUseg IoUalign IoUlearn IoUseg IoUalign IoUlearn
+✓- - 0.71 0.77 0.72 0.39 0.41 0.79
+✓ ✓- 0.74 0.79 0.72 0.41 0.43 0.78
+✓-✓0.66 0.69 0.79 0.72 0.76 0.82
+✓ ✓ ✓0.79 0.84 0.79 0.78 0.88 0.82
+center. We further setλ= 100to scale the two loss terms in Eq. (3) to a similar
+order of magnitude. In the experiments using augmentation, all five geometric
+augmentations were applied with an equal probability of 50% to each batch. All
+experiments were carried out on AMD MI250X (64GB) GPUs.
+6 Results
+Regularization, augmentation, and end-to-end training.The results for this ex-
+periment are given in Tab. 2. The results show that both of our regularization
+techniques improved IoUseg and IoUalign forD uni andD bias compared to the
+baseline of only usingL CE. Again, the effect was more pronounced forDbias,
+where a sharp decay in both IoUseg and IoUalign could be observed in the base-
+line, while IoUlearn did not vary at all, showing that the SNet was still able to
+predict the misaligned segmentation maps correctly. In our experiments, adding
+the augmentations when dealing with the biasedDbias gave the largest improve-
+ment, whereas adding only the augmentation toDuni decreased the accuracy.
+We compared our end-to-end learning approach with sequential training. We
+first trained the TNet alone withL Con, then froze it and trained the whole
+architecture withL CE. This strategy failed to produce the desired results. On
+Duni,D bias, andD ReBO, the two-stage training only achieved an IoUseg of 0.48,
+0.44, and 0.38, respectively, and an IoUalign of 0.31, 0.42, and 0.27, respectively
+(cf. Tab. 3). Learning the whole system with pretrained and frozen TNet seems
+to make it difficult to provide guiding transformations in early stages of SNet
+learning. The reason is the TNet pretraining was based on misaligned but oth-
+erwise (almost) perfect masks (we added pixel noise) and the SNet produces
+very noisy masks in the beginning. There might be even better ways to combine
+TNet and SNet optimization than our simultaneous training, but we leave this
+question to future work.
+Baseline comparison on synthetic and real datasets.The results of our perfor-
+mance comparison are summarized in Tab. 3. Our method outperformed all
+
+PAGE 11
+Align and Segment 11
+Table 3: Comparison to baseline methods.For each city, the baseline methods
+MapRepair (MR) [32], Alignment Correction Network (ACN) [7], Spatial Correction
+(SC)[27],MapAlignment(MA)[9],andAutoCorrect(AC)[3]arecomparedtoourAnS
+method trained on bothDuni andD bias and evaluated on the respective test set. For
+every city, the first row indicates the IoU metrics of theinitial overlapof the misaligned
+labels without any correction. The results on the test set ofDReBO are added next to
+Las Vegas city as additional two columns. (*Denotes supervised baselines.)
+Duni Dbias
+City Method IoU seg IoUalign IoUseg IoUalign
+Las Vegas Initial overlap 0.53 0.53 0.46 0.46
+MR [32]* – 0.77 – 0.77
+ACN [7]* 0.94 – 0.93
+SC [27] 0.66 – 0.47 –
+MA [9] 0.55 0.70 0.49 0.47
+AC [3] – 0.65 – 0.46
+AnS (ours) 0.79 0.84 0.78 0.88
+Paris Initial overlap 0.47 0.47 0.40 0.40
+MR [32]* – 0.57 – 0.68
+ACN [7]* 0.88 – 0.87 –
+SC [27] 0.48 – 0.40 –
+MA [9] 0.49 0.51 0.42 0.37
+AC [3] – 0.54 – 0.36
+AnS (ours) 0.56 0.67 0.52 0.65
+Khartoum Initial overlap 0.58 0.58 0.50 0.50
+MR [32]* – 0.71 – 0.75
+ACN [7]* 0.91 – 0.90 –
+SC [27] 0.60 – 0.47 –
+MA [9] 0.60 0.61 0.53 0.46
+AC [3] – 0.54 – 0.43
+AnS (ours) 0.66 0.77 0.63 0.71
+DReBO
+IoUseg IoUalign
+0.54 0.54
+– 0.76
+0.87 –
+0.49 –
+0.55 0.57
+– 0.60
+0.62 0.74
+unsupervised baselines (SC, MA, AC) in both IoUseg and IoUalign, on both syn-
+thetic and real datasets. As expected, both supervised methods (MR, ACN)
+performed well compared to the unsupervised baselines and our method. Still,
+our method is competitive with MR, outperforming onDuni andD bias in Las
+Vegas, and onD uni in Paris and Khartoum. Note that ACN uses misaligned
+labels as an input, which means that it required misaligned labels during in-
+ference, while no other models require misaligned labels for segmentation. The
+model performed best on Las-Vegas (which could be an artifact of selecting our
+architecture on this model), however, it also performed better for Khartoum and
+Paris, which showed a much smaller initial overlap under our transformations
+
+PAGE 12
+12 Guthula et al.
+Ix Ix, Iy′ Ix, Iy′ , Iˆy Ix, Iy′ , Iˆya
+Fig.3: Qualitative results learned on OpenStreetMap data.We show qual-
+itative examples correcting real-world misaligned labels from OpenStreetMap in San
+Juan using our method. The first column shows the RGB image (Ix). All other columns
+display the misaligned building mask (Iy′) on top ofIx for the reference. The predicted
+segmentation mask (Iˆy) and aligned mask (Iˆya) are shown in the third and fourth
+column, respectively. While the output of the semantic segmentation networkIˆyhas
+blurry edges and corners (3rd column), the corrected segmentation mapIˆya using the
+estimated affine transformation preserves topology and shapes (last column).
+than the other two cities. Note that for Paris, IoUalign was consistently large for
+our method, showing that the problem is likely a result of difficulties in predict-
+ing the segmentation and a small training dataset, while the transformations
+were still predicted correctly.
+Qualitative analysis on OpenStreetMap data.The results of the qualitative anal-
+ysis on the real application of our method are given in Fig. 3. Since we do not
+have golden labels here, we can only estimate the overlap between predicted
+segmentation map and aligned segmentation map, IoUlearn, and we obtained
+IoUlearn=0.70. Three randomly selected examples of the model predictions are
+given in Fig. 3, and more examples are given in the supplementary material.
+As can be seen, the predicted transformations correct the misalignment of the
+label map well. However, the produced label maps are blurry and often do not
+represent the actual shapes of the houses. This is likely due to the presence
+of label-errors as we have not included any robust loss components for missing
+house annotations.
+
+PAGE 13
+Align and Segment 13
+10 20 30 40 50 60 70 80 90 100
+0.2
+0.4
+0.6
+0.8
+1.0
+10 20 30 40 50 60 70 80 90 100
+0.2
+0.4
+0.6
+0.8
+1.0
+AnS (IoUalign) AnS (IoUseg) MA (IoUalign) MA (IoUseg) AC (IoUalign) SC (IoUseg) IO
+Random misalignment level Systematic misalignment level
+IoU
+Fig.4: Robustness to different noise levels.Sensitivity analysis of training the
+model with increasing noise-levels on the random misalignment datasetDuni and sys-
+tematic misalignment datasetDbias.
+Robustness.Fig. 4 shows the results of our robustness experiment with different
+noise levels. We plot IoUseg and IoUalign of our method and all unsupervised
+baselines, and the IoU of the misaligned transformations with the golden la-
+bels (initial overlap, IO) for comparison. Compared to the initial overlap, all
+baselines performed slightly better onD uni but did not improve over the ini-
+tial overlap onD bias. The high IoUseg from our method shows that our model
+is robust against the magnitude of the applied transformation until 100 pixels
+inD uni and about 70 pixels inDbias. Then the IoUseg starts to drop, which is
+reflected by a simultaneous drop in IoUalign.
+7 Discussion
+Our Align-and-Segment (AnS) framework has been designed to learn semantic
+segmentation models from systematically misaligned labels without requiring
+any access to golden labels. On all three cities in the artificial datasets as well
+as on the real-world data with and without golden labels, our approach demon-
+strated that jointly estimating label alignment and segmentation is not only
+feasible but can substantially improve segmentation performance.
+Standard segmentation networks readily overfit to misaligned labels. As our
+experiments show, simply adding a spatial transformer module, referred to as
+TNet, does not solve the problem, as it is easily bypassed by the segmentation
+network. However, our proposed loss term forces the TNet to learn and perform
+consistent transformations, and the TNet indeed learns to accurately estimate
+the underlying alignment transformations. As expected, random misalignments
+were easier to address than systematic misalignments. However, we showed that
+data augmentation in the form of rotating and flipping training images together
+withtheirmisalignedsegmentationmaskssignificantlyimprovestheperformance
+in this setting.
+We identified several issues with the baseline methods considered in our ex-
+periments. For example, SC and MA required significant training time due to
+
+PAGE 14
+14 Guthula et al.
+iterative label correction, incurring computational overhead. In our experiments,
+we trained these models for at least three rounds as recommended [9,27], which
+means the computational cost is three times higher than single-round approaches
+like AC and ours. MA assigns a single random transformation to the misaligned
+mask in each round, i.e., the same transformations are used across multiple
+epochs, whereas our approach samples a new transformation in each epoch. Re-
+sampling transformations every epoch reduces the risk of learning the misalign-
+ment. While AC also uses a similar sampling approach with a consistency loss,
+there is an important difference: In AC, the transformation network operates
+on two different modalities, RGB images and segmentation masks, whereas our
+TNet uses two segmentation masks as input.
+Limitations.A limitation of our work is the use of a generic decoder for the
+building footprint segmentation. We neither optimized the decoder for the task
+at hand nor used any post-processing. Specialized methods for building segmen-
+tation would surely improve the delineation of the building boundaries (e.g.,
+[10,11]).
+Furthermore, the segmentation is hampered by label noise beyond misalign-
+ments, and adding, for example, mechanisms for handling missing labels would
+improve the training. The current model is restricted to learning affine transfor-
+mations at the scale of the input patch, but the approach is general enough to
+allow for more complex transformations.
+8 Conclusion
+Global building footprint data are key for monitoring population densities and
+managing cities on a large scale. Consequently, several organizations now provide
+large-scale building-footprint datasets, including Google’s Open Buildings [24]
+and Microsoft building footprints [4], supplementing globally curated contribu-
+tions available through OpenStreetMap [21]. Such existing building data could
+be automatically combined with satellite imagery to construct training datasets
+to learn semantic segmentation models, which would allow to generate inexpen-
+sive high-quality building-footprint data with extensive coverage and high tem-
+poral resolution. However, progress is hampered by the misalignment between
+independent imagery and existing footprint data.
+In this work, we proposeAnS, a model-agnostic methodology that can be
+combined with any semantic segmentation model to directly learn the alignment
+and the segmentation from misaligned labels. We empirically evaluated our end-
+to-end approach and demonstrated that regularization and data augmentation
+are key to disentangle segmentation and alignment and to avoid undesired short-
+cut learning of misaligned labels. On synthetic data, we demonstrate that AnS
+is robust to high noise levels. Furthermore, we show that our approach can di-
+rectly learn from real-world misaligned data (e.g., labels from OpenStreetMap)
+without using any golden labels.
+
+PAGE 15
+Align and Segment 15
+Acknowledgements
+We acknowledge support through the projectRisk-assessment of Vector-borne
+Diseases Based on Deep Learning and Remote Sensingfunded by the Novo
+Nordisk Foundation (grant number NNF21OC0069116). AK and CI acknowl-
+edge additional support by theCenter for Remote Sensing and Deep Learning
+of Global Tree Resources (TreeSense)funded by the Danish National Research
+Foundation (grant number DNRF192). NL and CI acknowledge support by the
+Global Wetland Center(GWC) funded by the Novo Nordisk Foundation (grant
+number NNF23OC0081089). This work was supported in part by the Pioneer
+Centre for AI, DNRF grant number P1. We acknowledge the EuroHPC Joint
+Undertaking for awarding this project access to the EuroHPC supercomputer
+LUMI, hosted by CSC (Finland) and the LUMI consortium through a EuroHPC
+Regular Access call.
+References
+1. Bettencourt, L.M.A., Marchio, N.: Infrastructure deficits and informal settlements
+in sub-Saharan Africa. Nature645(8080), 399–406 (2025)
+2. Bradbury, K., Brigman, B., Collins, L., Johnson, T., Lin, S., Newell, R., Park, S.,
+Suresh, S., Wiesner, H., Xi, Y.: Aerial imagery object identification dataset for
+building and road detection, and building height estimation. figshare (2016)
+3. Chen, H., Xie, W., Vedaldi, A., Zisserman, A.: AutoCorrect: Deep inductive align-
+ment of noisy geometric annotations. In: British Machine Vision Conference (2019)
+4. Corporation, M.: Microsoft global ML building footprints.https :
+//planetarycomputer.microsoft.com/dataset/ms-buildings(2023), accessed:
+2025-11-15
+5. Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner,
+T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., Houlsby, N.:
+An image is worth 16x16 words: Transformers for image recognition at scale. In:
+International Conference on Learning Representations (ICLR) (2021)
+6. Etten,A.V.,Lindenbaum,D.,Bacastow,T.M.:SpaceNet:Aremotesensingdataset
+and challenge series (2019)
+7. Fobi, S., Conlon, T., Taneja, J., Modi, V.: Learning to segment from misaligned
+and partial labels. In: ACM Conference on Computing and Sustainable Societies
+(SIGCAS). p. 286–290 (2020)
+8. Girard, N., Charpiat, G., Tarabalka, Y.: Aligning and updating cadaster maps with
+aerial images by multi-task, multi-resolution deep learning. In: Asian Conference
+on Computer Vision (ACCV). pp. 675–690 (2019)
+9. Girard,N.,Charpiat,G.,Tarabalka,Y.:Noisysupervisionforcorrectingmisaligned
+cadaster maps without perfect ground truth data. In: International Geoscience and
+Remote Sensing Symposium (IGARSS). pp. 10103–10106 (2019)
+10. Girard, N., Smirnov, D., Solomon, J., Tarabalka, Y.: Polygonal building extraction
+by frame field learning. In: Computer Vision and Pattern Recognition (CVPR). pp.
+5891–5900 (2021)
+11. Guthula, V.B., Oehmcke, S., Chilaule, R., Zhang, H., Lang, N., Kariryaa, A., Mot-
+telson, J., Igel, C.: Drone imagery for roof detection, classification, and segmenta-
+tion to support mosquito-borne disease risk assessment: The Nacala-roof-material
+dataset. Science of Remote Sensing p. 100306 (2025)
+
+PAGE 16
+16 Guthula et al.
+12. Jaderberg, M., Simonyan, K., Zisserman, A., kavukcuoglu, k.: Spatial transformer
+networks. In: Advances in Neural Information Processing Systems (NeurIPS).
+vol. 28 (2015)
+13. Kun, Y., Jianxin, W.: Probabilistic end-to-end noise correction for learning with
+noisy labels. In: Computer Vision and Pattern Recognition (CVPR) (2019)
+14. Li, K., Weng, X., Deng, Y., Meng, Y., Pang, C., Xia, G.S., Zhao, X.: DragOSM:
+Extractbuildingroofsandfootprintsfromaerialimagesbyaligninghistoricallabels
+(2025)
+15. Liu, S., Liu, K., Zhu, W., Shen, Y., Fernandez-Granda, C.: Adaptive early-learning
+correction for segmentation from noisy annotations. In: Computer Vision and Pat-
+tern Recognition (CVPR). pp. 2606–2616 (2022)
+16. Liu, S., Niles-Weed, J., Razavian, N., Fernandez-Granda, C.: Early-learning regu-
+larization prevents memorization of noisy labels. In: Advances in Neural Informa-
+tion Processing Systems (NeurIPS). vol. 33 (2020)
+17. Liu, Z., Mao, H., Wu, C.Y., Feichtenhofer, C., Darrell, T., Xie, S.: A ConvNet for
+the2020s. In:ComputerVision andPattern Recognition(CVPR).pp. 11976–11986
+(2022)
+18. Loshchilov, I., Hutter, F.: Decoupled weight decay regularization. In: International
+Conference on Learning Representations (ICLR) (2019)
+19. Maggiori, E., Tarabalka, Y., Charpiat, G., Alliez, P.: Can semantic labeling meth-
+ods generalize to any city? the inria aerial image labeling benchmark. In: Inter-
+national Geoscience and Remote Sensing Symposium (IGARSS). pp. 3226–3229
+(2017)
+20. Maiti, A., Oude Elberink, S., Vosselman, G.: Effect of label noise in semantic
+segmentation of high resolution aerial images and height data. ISPRS Annals of
+the Photogrammetry, Remote Sensing and Spatial Information Sciences2, 275–282
+(2022)
+21. OpenStreetMap contributors: Planet dump retrieved fromhttps://planet.osm.
+org.https://www.openstreetmap.org(2017)
+22. Ronneberger, O., Fischer, P., Brox, T.: U-Net: Convolutional networks for biomed-
+ical image segmentation. In: Medical Image Computing and Computer Assisted
+Intervention (MICCAI). pp. 234–241. Springer (2015)
+23. Siméoni, O., Vo, H.V., Seitzer, M., Baldassarre, F., Oquab, M., Jose, C., Khalidov,
+V., Szafraniec, M., Yi, S., Ramamonjisoa, M., Massa, F., Haziza, D., Wehrstedt,
+L., Wang, J., Darcet, T., Moutakanni, T., Sentana, L., Roberts, C., Vedaldi, A.,
+Tolan, J., Brandt, J., Couprie, C., Mairal, J., Jégou, H., Labatut, P., Bojanowski,
+P.: DINOv3 (2025)
+24. Sirko, W., Kashubin, S., Ritter, M., Annkah, A., Bouchareb, Y.S.E., Dauphin,
+Y., Keysers, D., Neumann, M., Cisse, M., Quinn, J.: Continental-scale building
+detection from high resolution satellite imagery (2021)
+25. Vaswani,A.,Shazeer,N.,Parmar,N.,Uszkoreit,J.,Jones,L.,Gomez,A.N.,Kaiser,
+Ł., Polosukhin, I.: Attention is all you need. In: Advances in Neural Processing
+Systems (NeurIPS). vol. 30 (2017)
+26. Yao, J., Zhang, Y., Zheng, S., Goswami, M., Prasanna, P., Chen, C.: Learning to
+segment from noisy annotations: A spatial correction approach. In: International
+Conference on Learning Representations (ICLR) (2023)
+27. Yao, J., Zhang, Y., Zheng, S., Goswami, M., Prasanna, P., Chen, C.: Learning to
+segment from noisy annotations: A spatial correction approach. In: International
+Conference on Learning Representations (ICLR) (2023)
+
+PAGE 17
+Align and Segment 17
+28. Zampieri,A.,Charpiat,G.,Girard,N.,Tarabalka,Y.:Multimodalimagealignment
+through a multiscale chain of neural networks with application to remote sensing.
+In: European Conference on Computer Vision (ECCV) (2018)
+29. Zhang, M., Gao, J., Lyu, Z., Zhao, W., Wang, Q., Ding, W., Wang, S., Li, Z.,
+Cui, S.: Characterizing label errors: Confident learning for noisy-labeled image
+segmentation. In: Medical Image Computing and Computer Assisted Intervention
+(MICCAI). pp. 721–730 (2020)
+30. Zhang, Z., Sabuncu, M.R.: Generalized cross entropy loss for training deep neural
+networks with noisy labels. In: Advances in Neural Information Processing Systems
+(NeurIPS). pp. 8792–8802 (2018)
+31. Zhu, H., Shi, J., Wu, J.: Pick-and-Learn: Automatic quality evaluation for noisy-
+labeled image segmentation. In: Medical Image Computing and Computer Assisted
+Intervention (MICCAI). pp. 576–584 (2019)
+32. Zorzi, S., Bittner, K., Fraundorfer, F.: MapRepair: Deep cadastre maps alignment
+and temporal inconsistencies fix in satellite images. In: International Geoscience
+and Remote Sensing Symposium (IGARSS). pp. 1829–1832 (2020)

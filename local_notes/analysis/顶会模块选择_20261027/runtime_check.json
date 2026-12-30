@@ -1,0 +1,59 @@
+{
+  "device": "mps",
+  "steps": [
+    {
+      "step": 1,
+      "loss": 0.6964471340179443,
+      "head_grad": 0.40536800026893616,
+      "base_grad": 62.5484733581543
+    },
+    {
+      "step": 2,
+      "loss": 0.8235857486724854,
+      "head_grad": 0.2699268162250519,
+      "base_grad": 101.22555541992188
+    }
+  ],
+  "render_schedule": [
+    {
+      "size": [
+        32,
+        32
+      ],
+      "points": 1024,
+      "kind": "global_regular_seed"
+    },
+    {
+      "size": [
+        64,
+        64
+      ],
+      "points": 2048,
+      "kind": "uncertain_subdivision"
+    },
+    {
+      "size": [
+        128,
+        128
+      ],
+      "points": 2048,
+      "kind": "uncertain_subdivision"
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "points": 2048,
+      "kind": "uncertain_subdivision"
+    }
+  ],
+  "native_shape": [
+    2,
+    1,
+    256,
+    256
+  ],
+  "source": "public BONAI paired training bank",
+  "only_runtime_check": true
+}

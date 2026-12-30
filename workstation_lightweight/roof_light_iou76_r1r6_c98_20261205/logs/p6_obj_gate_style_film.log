@@ -1,0 +1,31 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [PureLite-P6] Warm-started from /home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/runs/p5_dual_fft_shift_align/best.pt: {'loaded': 677, 'skipped': 2, 'total_target': 688}
+[purelite_p6 stage1_proposal 1/18] n=8024 sz=512 loss=1.7265 corrupted=0.8028 clean=0.9701 rgb=0.6076 score=0.8349 (1317.5s)
+[purelite_p6 stage1_proposal 2/18] n=8024 sz=512 loss=1.6005 corrupted=0.8083 clean=0.9705 rgb=0.6061 score=0.8398 (1234.5s)
+[purelite_p6 stage1_proposal 3/18] n=8024 sz=512 loss=1.5823 corrupted=0.8097 clean=0.9595 rgb=0.6036 score=0.8162 (1252.6s)
+[purelite_p6 stage1_proposal 4/18] n=8024 sz=512 loss=1.5776 corrupted=0.8109 clean=0.9726 rgb=0.6062 score=0.8465 (1238.1s)
+[purelite_p6 stage1_proposal 5/18] n=8024 sz=512 loss=1.5333 corrupted=0.8079 clean=0.9677 rgb=0.6082 score=0.8332 (1257.8s)
+[purelite_p6 stage1_proposal 6/18] n=8024 sz=512 loss=1.5370 corrupted=0.8114 clean=0.9771 rgb=0.6117 score=0.8528 (1275.3s)
+[purelite_p6 stage1_proposal 7/18] n=8024 sz=512 loss=1.4998 corrupted=0.8002 clean=0.9795 rgb=0.6111 score=0.8450 (1263.1s)
+[purelite_p6 stage1_proposal 8/18] n=8024 sz=512 loss=1.4977 corrupted=0.8038 clean=0.9752 rgb=0.6120 score=0.8466 (1275.2s)
+[purelite_p6 stage1_proposal 9/18] n=8024 sz=512 loss=1.5038 corrupted=0.8038 clean=0.9818 rgb=0.6134 score=0.8483 (1237.8s)
+[purelite_p6 stage1_proposal 10/18] n=8024 sz=512 loss=1.4755 corrupted=0.8130 clean=0.9785 rgb=0.6180 score=0.8544 (1242.6s)
+[purelite_p6 stage1_proposal 11/18] n=8024 sz=512 loss=1.4784 corrupted=0.8099 clean=0.9748 rgb=0.6158 score=0.8508 (1247.5s)
+[purelite_p6 stage1_proposal 12/18] n=8024 sz=512 loss=1.4649 corrupted=0.8079 clean=0.9706 rgb=0.6170 score=0.8397 (1275.6s)
+[purelite_p6 stage1_proposal 13/18] n=8024 sz=512 loss=1.4403 corrupted=0.8076 clean=0.9786 rgb=0.6176 score=0.8504 (1247.5s)
+[purelite_p6 stage1_proposal 14/18] n=8024 sz=512 loss=1.4604 corrupted=0.8081 clean=0.9777 rgb=0.6156 score=0.8505 (1290.7s)
+[purelite_p6 stage1_proposal 15/18] n=8024 sz=512 loss=1.4557 corrupted=0.8069 clean=0.9782 rgb=0.6184 score=0.8498 (1302.2s)
+[purelite_p6 stage1_proposal] 连续 5 轮未提升，触发早停。
+[purelite_p6 stage2_accept 1/6] n=8024 sz=512 loss=0.0346 corrupted=0.8172 clean=0.9805 rgb=0.6180 score=0.8580 (604.7s)
+[purelite_p6 stage2_accept 2/6] n=8024 sz=512 loss=0.0336 corrupted=0.8202 clean=0.9769 rgb=0.6180 score=0.8594 (593.5s)
+[purelite_p6 stage2_accept 3/6] n=8024 sz=512 loss=0.0334 corrupted=0.8197 clean=0.9781 rgb=0.6180 score=0.8593 (587.1s)
+[purelite_p6 stage2_accept 4/6] n=8024 sz=512 loss=0.0330 corrupted=0.8192 clean=0.9789 rgb=0.6180 score=0.8591 (588.3s)
+[purelite_p6 stage2_accept 5/6] n=8024 sz=512 loss=0.0330 corrupted=0.8205 clean=0.9776 rgb=0.6180 score=0.8598 (592.7s)
+[purelite_p6 stage2_accept 6/6] n=8024 sz=512 loss=0.0322 corrupted=0.8197 clean=0.9788 rgb=0.6180 score=0.8595 (613.2s)
+=== PureLite-P6 3DS Audit === {"run_name": "p6_obj_gate_style_film", "params_m": 15.83, "bonai_init": 75.29, "bonai_gated": 81.08, "bonai_tta": 79.34, "bonai_clean": 97.62, "bonai_rgb": 57.12, "3ds_gated": 88.29, "r1_ms": 109.23, "oracle_99": {"iou_90": 21.93, "iou_95": 45.21, "iou_98": 73.63, "iou_99": 85.53}}

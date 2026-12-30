@@ -1,0 +1,19 @@
+============================================================
+[2026-12-03 21:54:03] GPU 0 OverLoCK-T + DINOv3-ViT-S/16 串行队列启动
+CUDA_VISIBLE_DEVICES=0
+WORK_ROOT=/home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203
+RUNS=e1_overlock_dino e2_o1_birth e3_o2_center e4_o3_proto e5_h1_detail e6_o4_accept
+============================================================
+[2026-12-03 21:54:03] [START] e1_overlock_dino -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e1_overlock_dino.log
+[2026-12-04 01:41:03] [DONE] e1_overlock_dino 完成 (exit=0)
+[2026-12-04 01:41:03] [START] e2_o1_birth -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e2_o1_birth.log
+[2026-12-04 04:44:40] [DONE] e2_o1_birth 完成 (exit=0)
+[2026-12-04 04:44:40] [START] e3_o2_center -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e3_o2_center.log
+[2026-12-04 08:08:47] [DONE] e3_o2_center 完成 (exit=0)
+[2026-12-04 08:08:47] [START] e4_o3_proto -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e4_o3_proto.log
+[2026-12-04 12:49:47] [DONE] e4_o3_proto 完成 (exit=0)
+[2026-12-04 12:49:47] [START] e5_h1_detail -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e5_h1_detail.log
+[2026-12-04 17:53:11] [DONE] e5_h1_detail 完成 (exit=0)
+[2026-12-04 17:53:11] [START] e6_o4_accept -> /home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/logs/e6_o4_accept.log
+[2026-12-04 22:10:25] [DONE] e6_o4_accept 完成 (exit=0)
+[2026-12-04 22:10:25] GPU 0 串行队列全部处理完毕。

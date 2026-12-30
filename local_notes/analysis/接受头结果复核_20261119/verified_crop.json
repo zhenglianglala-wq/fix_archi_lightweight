@@ -1,0 +1,53 @@
+{
+  "evidence": "已读取512校准原始JSON，重算六组验收checks一致；1024仅截图，未收到原始文件",
+  "functional_test_only": false,
+  "partition_role": "calibration",
+  "cases": 1440,
+  "head_sha256": "48aeec4889d5718a24e4d38ade9a12ddeae36780a53377c26299d34269df8190",
+  "selected": null,
+  "six_checks_recomputed_exactly": true,
+  "crop_routes": {
+    "head_0": {
+      "corrupted_macro": 0.710379882119836,
+      "clean": 0.9797614316011529,
+      "gain_vs_single": 0.047472570283737525,
+      "damage_reduction": 0.7393866080985281,
+      "changes_reduction": 0.5056106976208303,
+      "roof_lock_precision": 0.9867921552014075,
+      "roof_error_fraction_locked": 0.07013911137053772,
+      "background_error_fraction_locked": 0.05658130116412823,
+      "clean_pass": false
+    },
+    "head_3": {
+      "corrupted_macro": 0.675051391548785,
+      "clean": 0.9911592665621181,
+      "gain_vs_single": 0.012144079712686495,
+      "damage_reduction": 0.9070271987774238,
+      "changes_reduction": 0.6979700907569231,
+      "roof_lock_precision": 0.9876240205040339,
+      "roof_error_fraction_locked": 0.08668233593443686,
+      "background_error_fraction_locked": 0.04515612276085827,
+      "clean_pass": true
+    },
+    "head_5": {
+      "corrupted_macro": 0.6653600966923469,
+      "clean": 0.9944762256915705,
+      "gain_vs_single": 0.0024527848562483356,
+      "damage_reduction": 0.9261198053163916,
+      "changes_reduction": 0.7423699674440227,
+      "roof_lock_precision": 0.9870493920692389,
+      "roof_error_fraction_locked": 0.06653567241304442,
+      "background_error_fraction_locked": 0.04507395262168109,
+      "clean_pass": true
+    }
+  },
+  "shadow_single_macro": 0.6629073118360985,
+  "shadow_single_clean": 0.5517080752563973,
+  "limitations": [
+    "公开开发校准组，尚未审核或人工测试",
+    "512与1024不是独立地理证据",
+    "末轮接近首轮仅说明本轮实验退化受控，不等于迭代收益已充分证明",
+    "不能将保护质量未过直接解释为保护层是剩余唯一性能瓶颈"
+  ],
+  "next_proposal": "保留v1未通过记录，不降低验收线。冻结全部网络，固定head_3作为新预设候选，对照原保护/无保护/重校准保护；只在校准组进行真实闭环调整，未在审核或人工上选参。补训校验器会改变新头特征，须新实验并重新验证/训练头，不可当成仅修改保护阈值。"
+}

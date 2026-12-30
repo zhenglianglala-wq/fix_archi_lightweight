@@ -1,0 +1,44 @@
+[
+  {
+    "name": "PointRend_paper.html",
+    "url": "https://arxiv.org/html/1912.08193v2",
+    "bytes": 226183,
+    "sha256": "5ef416b018355e9db6d317f386ebd9e8f4a59179f0a382b9e1e57616f81f7a7e",
+    "status": "downloaded"
+  },
+  {
+    "name": "MaskTransfiner_paper.html",
+    "url": "https://arxiv.org/html/2111.13673v1",
+    "bytes": 285689,
+    "sha256": "7db3f01a7dbdea3c15aa2f121630bee499aecf1a660ecd92df029b98fb8db117",
+    "status": "downloaded"
+  },
+  {
+    "name": "FocalLoss_abstract.html",
+    "url": "https://arxiv.org/abs/1708.02002",
+    "bytes": 43389,
+    "sha256": "b7793143b3cd2c1ab00150f400c2f4cf9da890c8ebf2db17d77a3dabd8b7433c",
+    "status": "downloaded"
+  },
+  {
+    "name": "PointRend_README.txt",
+    "url": "https://raw.githubusercontent.com/facebookresearch/detectron2/main/projects/PointRend/README.md",
+    "bytes": 7467,
+    "sha256": "131ae50b45b568d794dc7d6660b20228ea817e7950d034024a48d5511fe936fe",
+    "status": "downloaded"
+  },
+  {
+    "name": "point_head_reference.py",
+    "url": "https://raw.githubusercontent.com/facebookresearch/detectron2/main/projects/PointRend/point_rend/point_head.py",
+    "bytes": 11930,
+    "sha256": "dba5285de7349da62bd89d87761089a9fd1598ddd7f13c5819f6478cdab1f4d0",
+    "status": "downloaded"
+  },
+  {
+    "name": "point_features_reference.py",
+    "url": "https://raw.githubusercontent.com/facebookresearch/detectron2/main/projects/PointRend/point_rend/point_features.py",
+    "bytes": 11707,
+    "sha256": "81f16bc695110dd45575bb64d8b1d84efbed4d13ab1acb44d2b0d00e88f2daae",
+    "status": "downloaded"
+  }
+]

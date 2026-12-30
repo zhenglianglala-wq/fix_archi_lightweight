@@ -1,0 +1,18 @@
+flowchart TD
+  IN["RGB＋当前屋顶概率"] --> POLICY["原冻结纠错器不变"]
+  POLICY --> CAND["原候选动作和±0.6更新不变"]
+  CAND --> JOINT["原冻结校验器<br/>RGB＋当前＋候选＋实际历史"]
+  JOINT --> PYRAMID["同一次前向暴露多尺度特征<br/>原最后16通道特征仍保留"]
+  MASK["当前／候选概率及实际历史<br/>仅由输入和已执行动作产生"] --> EMBED["待训练的多尺度标注嵌入"]
+  PYRAMID --> DIFF["新接受头内部：<br/>多尺度特征与标注嵌入作差、对齐、融合"]
+  EMBED --> DIFF
+  DIFF --> HEAD["新接受头输出<br/>补／删的修复、损坏、中性分数"]
+  HEAD --> ACCEPT["沿用同一接受规则候选网格和校准流程"]
+  JOINT --> QUALITY["原正确性输出保持不变"]
+  ACCEPT --> GUARD["原C_0保护／解除保持不变"]
+  QUALITY --> GUARD
+  GUARD --> OUT["实际执行结果和历史<br/>仍固定4轮"]
+  OUT --> IN
+  OUT --> MASK
+  OUT --> FINAL["最终屋顶掩膜"]
+  NOTE["只替换接受头；不同时换候选、骨干、保护或轮数<br/>训练公开训练组；校准选参后锁定审核<br/>这是待验证设计，尚无新精度结果"]

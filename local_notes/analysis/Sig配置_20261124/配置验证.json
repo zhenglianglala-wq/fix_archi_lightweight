@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-24",
+  "sig_thread_id": "t_01M86D8J12MNVVH21TBA2YVMSH",
+  "worker_id": "w_01M86E9C98A1N1JSCD0N1YTP05",
+  "secret_transport": "RSA-OAEP-SHA256 ciphertext via authenticated Sig; plaintext key never sent in prompts",
+  "remote_report": {
+    "host": "sxzx409-Z790-D-DDR4",
+    "configured": true,
+    "default_model": "zai-coding-cn/glm-5.3",
+    "pi_path": "/home/sxzx409/.local/bin/pi",
+    "pi_version": "1.6.0",
+    "files_changed": [
+      "auth.json"
+    ],
+    "backup_directory": "/home/sxzx409/.pi/agent/.sig-backup-zhipu-20261124-91d1b6f2",
+    "auth_mode": "0o600",
+    "models_unchanged": true,
+    "settings_unchanged": true,
+    "smoke_exit": 0,
+    "smoke_ok": true,
+    "smoke_error": null,
+    "temporary_private_key_deleted": true
+  }
+}

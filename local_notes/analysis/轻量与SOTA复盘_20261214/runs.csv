@@ -1,0 +1,55 @@
+﻿folder,model,report,rows,stages,best_reported,hours_history,params,sha256
+local_M4,w2_e1_m4_aspp,True,0,{},,,20804694,92acea62018e5bdd5835e6b1c212acc82a361d1f18c8f1d4f43b8920f4f4fa09
+local_M4,w2_e3_m4_multiscale_1024ft,True,0,{},,,18573910,90b117e1fbfdd8d0ffc697fd690ba6974c676c8b318a38e571066af8f9fc7000
+local_M4,w2_e4_m4_full_combo,True,0,{},,,20804694,b7ca74bd4a428c9663ded870513e963499596f35c7ee76a3fb23d8fbd98e88e9
+local_M4,w2_e5_m4_tversky_ms_1024ft,True,0,{},,,18573910,a6f548498f50f4eba3b7b85b2bd4707154fa50d379cd2f19efe0461c75a9b7bd
+local_M4,w2_e6_m4_tversky_mildedge_1024ft,True,0,{},,,18573910,fc7933f0b31f292c0166e3c40a9a156a574c78a222df7098a984df98393a7ede
+roof_backbone2025_20261202,b1_overlock_t_w2e2,True,0,{},,,41912989,1e0e1d3af4f250f8aabe4608fdc634089d726f81db36b1842eab31016ec27666
+roof_backbone2025_20261202,b2_vmamba_t_w2e2,True,0,{},,,42265709,7fe2cb895a13877f01103b3819df7d17d55a9d7dab1f06f6c73bb5ac8d679d46
+bench_baselines_sota_3ds_20261209,raw_overlock_t_3ds,True,23,{'train': 23},18,3.171,36228426,6a277dcfb3f011c599d4c0927e7b3e2aab7e4e71e7e3155a3462179e3781e05f
+bench_baselines_sota_3ds_20261209,raw_vmamba_t_3ds,True,16,{'train': 16},0,1.746,33597778,acb1da94333af3a815f11256ca838afce2f0cdf7549ca2d0da605c5bdecbb814
+bench_baselines_sota_3ds_20261209,sota_cascadepsp_cvpr2020_3ds,False,35,{'train': 35},,3.677,,
+bench_baselines_sota_3ds_20261209,sota_crm_cvpr2022_3ds,True,60,{'train': 60},57,3.533,8563524,8ddf0390a2263ac7c69e33dd4ed093303cfd06bc045cf0e9cf7ecdc052ca4b16
+bgpeel_v4_suite_v2_20261209,bgpeel_v4_complete_3ds,True,15,{'train': 15},10,5.689,16360516,7ee77cd494397ba5d9a2c1debaf444c72c32aa25b20d327907eb65941dc55e40
+bgpeel_v4_suite_v2_20261209,pure_bgpeel_solo_3ds,True,10,{'train': 10},5,1.717,15854399,bc29fe77dd6fbd9142711cf376b4f92286aa851a5dac52385c0224711e14d8b1
+breakout_hrnet_polysdf_20261209,breakout_hrnet_polysdf_3ds,True,14,{'train': 14},9,2.977,11701423,c0078f28304beca37b4aa6766b9d4092bdc728856c0831502d2a7980c2be147b
+light_v3_fixed_v2_20261209,q1_raft_corr_align,True,29,{'train': 29},24,10.691,16120859,210ccec07a20d3a2eae54015f4d4d13236955b39ab6f6463061f309959825c92
+light_v3_fixed_v2_20261209,q2_hires_geom3d_dual,True,13,{'train': 13},8,2.704,16003221,6b564c7213b55c33aeb294f67967589929ba6231ff6a6fdc7d6087b676deafaa
+light_v3_fixed_v2_20261209,q3_incontext_query_inst,True,22,{'train': 22},17,9.162,16226177,7c3ef5372f71328e69caa2324fbe8a2ac5c97259735a7fc9ac849ce4ea42b714
+light_v3_fixed_v2_20261209,q4_trinity_lite20m,True,13,{'train': 13},8,7.024,16670167,7f5201f37452d8f564ebef925f7937512ce9d986dae0ec58fb8e527f0ee0fc30
+physaero_morph_v2_20261209,physaero_morph_v1_3ds,True,29,{'train': 29},24,11.495,16344619,e953cdf50d7edacaed4a1c69cc42ace68e4dd8b75dca933f73040e055ff017a2
+roof_light_iou76_r1r6_c98_20261205,best_champion_3ds_eval,True,0,{},,,15516922,d023f7362abf7d4c2ab14721610955c96a76e401b6737d424de580e457310757
+roof_light_iou76_r1r6_c98_20261205,branch_a_inst_poly,False,9,{'stage1_proposal': 9},,2.115,,
+roof_light_iou76_r1r6_c98_20261205,branch_a_inst_poly_v2_3ds,True,21,"{'stage1_proposal': 15, 'stage2_accept': 6}",,2.957,15571726,5c5b25cfa561d540a82af77d8355180e5715a16988ab6f652b0917f2df6062b5
+roof_light_iou76_r1r6_c98_20261205,p1_peel_prompt_phys3d,False,3,{'stage1_proposal': 3},,0.442,,
+roof_light_iou76_r1r6_c98_20261205,p5_dual_fft_shift_align,True,18,"{'stage1_proposal': 12, 'stage2_accept': 6}",,4.892,15806288,4e5147a11668cde243de37f9e1bcf2aca552b8511f7d5db38ad94d1619acb00f
+roof_light_iou76_r1r6_c98_20261205,p6_obj_gate_style_film,True,21,"{'stage1_proposal': 15, 'stage2_accept': 6}",,6.26,15830825,30b6c1a01c82a6af69b6e351b4f2941d5dd5bfb99e2ac1e4557f03baa422936b
+roof_light_iou76_r1r6_c98_20261205,p7_hetero_r2_ms768,False,0,{},,,,
+roof_light_iou76_r1r6_c98_20261205,r1_v3_fast_base,True,28,"{'stage1_proposal': 22, 'stage2_accept': 6}",,3.258,15507261,2b00f98429aa3dd43113cb83bd060a503629f612f16190ad5cb01553347df3c0
+roof_light_iou76_r1r6_c98_20261205,r2_plus_o3,True,28,"{'stage1_proposal': 22, 'stage2_accept': 6}",,2.304,15509814,abc35997cc9184b26a77ba60c0b92e41a0c26546a4e06bd08f5fb1190e58b0f6
+roof_light_iou76_r1r6_c98_20261205,r3_plus_shiftwarp,True,36,"{'stage1_proposal': 30, 'stage2_accept': 6}",,3.187,15514529,645e223332c05ca0f58e7c13e1a5a4694c4cb0f2304efa6c43e87b28dcfedcf9
+roof_light_iou76_r1r6_c98_20261205,r4_plus_o1v2,True,36,"{'stage1_proposal': 30, 'stage2_accept': 6}",,3.276,15515307,bdbc36668b55d39f33e457a936929cbb651501a4210228f643792a29f612423e
+roof_light_iou76_r1r6_c98_20261205,r5_plus_o2fg,True,36,"{'stage1_proposal': 30, 'stage2_accept': 6}",,3.124,15516922,090ceca9a2e24d9b93fdc6655d514e0aaf51057cb4c904db8f2f58968d4eb1ba
+roof_light_iou76_r1r6_c98_20261205,r6_champion_3ds_train,True,25,"{'stage1_proposal': 19, 'stage2_accept': 6}",,3.219,15517818,ae4475683df55154e423549ee02a14a080985b88a151a84620a194d417ff137d
+roof_light_iou76_r1r6_c98_20261205,r6_plus_o4_dysample,True,36,"{'stage1_proposal': 30, 'stage2_accept': 6}",,3.283,15517818,d0352db9ba8f621be3f0b1b48144fc92fca30dc3699a1e288d506a94d065b53c
+roof_light_iou76_v1v6_20261203,v0_vmamba_heavy_3ds_ref,True,0,{},,,42265709,7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744
+roof_light_iou76_v1v6_20261203,v1_lite_neck,True,20,"{'stage1_proposal': 14, 'stage2_accept': 6}",,1.309,29675237,8b13d76cada2668b67a7da324237701222e5ffe8ee462d421e720a2e7896a5ae
+roof_light_iou76_v1v6_20261203,v2_lite_vmamba,True,27,"{'stage1_proposal': 21, 'stage2_accept': 6}",,1.617,15466277,280b77685718cc7c6aec614125abfd86500da4caf5e61195308f81b0355d5d7e
+roof_light_iou76_v1v6_20261203,v3_dual_shift,True,26,"{'stage1_proposal': 21, 'stage2_accept': 5}",,1.803,15507261,d6f7cf3745a8d8e5e66e07266c43a44329aa84477fdc42f7c6a1c8b7021fc91b
+roof_light_iou76_v1v6_20261203,v4_plus_o1,True,15,"{'stage1_proposal': 9, 'stage2_accept': 6}",,1.041,15507975,46f2e2305aed762960d12b17fa83ff16502f8b66ab54e3a953d11ecdd763bb01
+roof_light_iou76_v1v6_20261203,v5_plus_o2fg,True,16,"{'stage1_proposal': 10, 'stage2_accept': 6}",,1.154,15510400,f77061eb980b7718e8b1f9da096f602b9dbfdb1d2def6ee44af0c704fc9dee73
+roof_light_iou76_v1v6_20261203,v6_plus_o3,True,28,"{'stage1_proposal': 22, 'stage2_accept': 6}",,2.127,15513001,fcf2f57be531364a5bfad8caabc1eee07d01fa6d6125216ad942e0846acf58cb
+roof_light_iou85_v1v6_20261203,v0_vmamba_heavy_3ds_ref,True,0,{},,,42265709,7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744
+roof_light_iou85_v1v6_20261203,v1_lite_neck,False,15,"{'stage1_proposal': 11, 'stage2_accept': 4}",,1.514,,
+roof_light_v1v6_20261203,v0_vmamba_heavy_3ds_ref,True,0,{},,,42265709,7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744
+roof_light_v1v6_20261203,v0_vmamba_heavy_ref,True,0,{},,,42265709,8d3aa65813166b129941da465de450847719542bc3b7d275fe493988ac460d04
+roof_light_v1v6_20261203,v1_lite_neck,True,17,"{'stage1_proposal': 11, 'stage2_accept': 6}",,1.752,29675237,b71e5db0b08e820f7573262f35ad5419faccf355e1c4ba566a01fdc16e34fe5b
+roof_light_v1v6_20261203,v2_lite_vmamba,False,14,{'stage1_proposal': 14},,0.907,,
+roof_m4_wave2_20261201,w2_e2_m4_missing_tversky,True,0,{},,,18573910,e738b6e636765f3b625941d5b40dec951b12897bc5f32fafd031391241cf7aa9
+roof_r18_modules_20261128,m0_r18_base,True,0,{},,,15072529,6bbc3b71acdc80c3f8ce946367bef55e56a2d8ab96bb12456f5f4eb20969ab6a
+roof_r18_modules_20261128,m1_r18_warp,True,0,{},,,15127876,ff635c857cf6a131fa7ec8d45e290fdadac88ae3fffd66a7527a8ddd858c2af7
+roof_r18_modules_20261128,m2_r18_aspp,True,0,{},,,17303313,a745a4738e851fa5d148d16cc30355dc7b86f5a458073e4ec2ab8afa3610be2d
+roof_r18_modules_20261128,m3_r18_highfreq_boundary,True,0,{},,,15076609,22980dd11d865032254d4ccee6f7d60e53740191c5a1b15d69245711b8417731
+roof_r18_modules_20261128,m4_r18_conflict_attn,True,0,{},,,18573910,7f30df25e39f721e0d47c4e77cf17b708ea7d6fa7f3057fe686e1ad2d3c698fb
+roof_sota_bench_20261202,sota_samrefiner_iclr2025,True,0,{},,,,555e875a35d5b7b142a630d50444f7090f50430e41dc3f18f8126db11a05b8da
+roof_sota_bench_20261202,sota_segrefiner_diffusion,True,0,{},3,,66739873,057999a9a553cb7bd2b9329506616833f99c59e8c507dde6e40bb841ebaef562

@@ -1,0 +1,3 @@
+{"stage": "stage1_proposal", "epoch": 1, "n_samples": 8024, "patch_size": 512, "train_loss": 0.8171, "corrupted_iou": 0.785591, "clean_iou": 0.982819, "rgb_only_iou": 0.58728, "selection_score": 0.834898, "elapsed_sec": 525.56}
+{"stage": "stage1_proposal", "epoch": 2, "n_samples": 8024, "patch_size": 512, "train_loss": 0.6911, "corrupted_iou": 0.788128, "clean_iou": 0.989245, "rgb_only_iou": 0.588811, "selection_score": 0.838407, "elapsed_sec": 513.16}
+{"stage": "stage1_proposal", "epoch": 3, "n_samples": 8024, "patch_size": 512, "train_loss": 0.6639, "corrupted_iou": 0.788792, "clean_iou": 0.984372, "rgb_only_iou": 0.597455, "selection_score": 0.837687, "elapsed_sec": 550.87}

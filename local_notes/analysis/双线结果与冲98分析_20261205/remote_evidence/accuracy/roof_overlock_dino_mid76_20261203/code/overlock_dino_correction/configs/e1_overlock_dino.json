@@ -1,0 +1,63 @@
+{
+  "seed": 20261203,
+  "patch_size": 512,
+  "native_eval_size": 1024,
+  "train_crops_per_image": 2,
+  "rounds": 2,
+  "max_rounds_eval": 2,
+  "early_stop_tol": 0.001,
+  "batch_per_gpu": 4,
+  "gradient_accumulation": 4,
+  "workers_per_gpu": 4,
+  "precision": "bfloat16",
+  "proposal_epochs": 30,
+  "accept_epochs": 6,
+  "early_stop_patience": 3,
+  "early_stop_min_delta": 0.0001,
+  "learning_rate": 0.00015,
+  "accept_learning_rate": 0.00015,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "train_mix": {
+    "clean_prob": 0.2,
+    "mild85_prob": 0.8,
+    "severe_prob": 0.0
+  },
+  "excluded_groups": [
+    "L18_107040_219552"
+  ],
+  "model": {
+    "encoder_name": "overlock_t",
+    "use_dino": true,
+    "dino_embed_dim": 384,
+    "dino_depth": 12,
+    "dino_num_heads": 6,
+    "use_o1_birth": false,
+    "use_o2_center": false,
+    "use_o3_prototype": false,
+    "use_h1_detail": false,
+    "use_o4_decoupled_accept": false,
+    "logit_scale": 8.0,
+    "detach_accept_inputs": true
+  },
+  "loss_weights": {
+    "rgb_aux_weight": 1.0,
+    "proposal_weight": 1.0,
+    "accept_weight": 0.5,
+    "birth_aux_weight": 0.6,
+    "center_aux_weight": 0.5,
+    "error_focus_weight": 3.0,
+    "clean_preserve_weight": 0.75,
+    "boundary_weight": 1.0,
+    "use_focal_tversky": true,
+    "tversky_alpha": 0.35,
+    "tversky_beta": 0.65,
+    "tversky_gamma": 1.33,
+    "decouple_birth_action": false
+  },
+  "default_accept_rule": {
+    "add_minimum": 0.55,
+    "erase_minimum": 0.55,
+    "margin": 0.05
+  }
+}

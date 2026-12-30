@@ -1,0 +1,42 @@
+{
+  "dinov3_random_weight_equivalence": {
+    "timm_version": "1.0.30",
+    "cases": [
+      {
+        "hw": [
+          64,
+          64
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "hw": [
+          96,
+          128
+        ],
+        "max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "pretrained_weight_test": false
+  },
+  "candidate_logit_mismatch": {
+    "candidate": 0.26350927352905273,
+    "sigmoid_candidate_logit": 0.5270185470581055,
+    "actual_hard_foreground": false,
+    "logit_hard_foreground": true
+  },
+  "eval_only_checkpoint_override": {
+    "actual_loaded_weight": 2.0,
+    "requested_weight": 1.0,
+    "existing_best_weight": 2.0
+  },
+  "separable_distance_max_abs": 0.0
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "Arithmetic on worker-returned paired timings; not a local GPU remeasurement",
+  "paired_run_A": {
+    "fp32": {
+      "median_ms": {
+        "V0": 185.17,
+        "V1": 183.66,
+        "V2": 181.39,
+        "V3": 45.42
+      },
+      "quality_and_inactive_guard_saving_vs_V1_percent": 1.2359795273875651,
+      "full_C0_vs_lean_B4_saving_percent": 2.041367392126159,
+      "V0_vs_V3_speed_ratio": 4.076838397181858,
+      "scope": "V0/V3 changes protection and round budget; not an equivalent-output speed comparison"
+    },
+    "bf16": {
+      "median_ms": {
+        "V0": 182.63,
+        "V1": 180.62,
+        "V2": 177.3,
+        "V3": 44.46
+      },
+      "quality_and_inactive_guard_saving_vs_V1_percent": 1.8381131657623673,
+      "full_C0_vs_lean_B4_saving_percent": 2.9184690357553444,
+      "V0_vs_V3_speed_ratio": 4.107737291947818,
+      "scope": "V0/V3 changes protection and round budget; not an equivalent-output speed comparison"
+    }
+  },
+  "paired_run_C": {
+    "fp32": {
+      "V2_ms": 181.29,
+      "action_only_ms": 180.49,
+      "saving_percent": 0.44128192398917854
+    },
+    "bf16": {
+      "V2_ms": 177.36,
+      "action_only_ms": 176.17,
+      "saving_percent": 0.6709517365809825
+    }
+  },
+  "not_combined_across_runs": true
+}

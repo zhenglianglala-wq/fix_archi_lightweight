@@ -1,0 +1,656 @@
+{
+  "arms": {
+    "匹配U-Net对照": {
+      "arm": "matched_unet",
+      "best_step": 200,
+      "validation": {
+        "clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9658198956041154,
+          "gain_pp": -3.418010439588459,
+          "boundary_f1_2px": 0.9813465396120068,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 34188,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -34188
+        },
+        "mode_clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9658198956041154,
+          "gain_pp": -3.418010439588459,
+          "boundary_f1_2px": 0.9813465396120068,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 34188,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -34188
+        },
+        "dirty": {
+          "input_iou": 0.5026837084657375,
+          "output_iou": 0.5409996000259859,
+          "gain_pp": 3.8315891560248394,
+          "boundary_f1_2px": 0.5682886698214168,
+          "initial_wrong": 2135783,
+          "fixed": 249348,
+          "introduced": 141331,
+          "valid_pixels": 16650860,
+          "edit_precision": 0.6382426493361558,
+          "repair_recall": 0.11674781567228507,
+          "net_errors_removed": 108017
+        },
+        "mode_shift": {
+          "input_iou": 0.48117755342254387,
+          "output_iou": 0.5009124605488138,
+          "gain_pp": 1.9734907126269907,
+          "boundary_f1_2px": 0.4615705571036691,
+          "initial_wrong": 655004,
+          "fixed": 43064,
+          "introduced": 29928,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.5899824638316528,
+          "repair_recall": 0.06574616338220836,
+          "net_errors_removed": 13136
+        },
+        "mode_partial": {
+          "input_iou": 0.6732780159782843,
+          "output_iou": 0.6945493616508552,
+          "gain_pp": 2.127134567257094,
+          "boundary_f1_2px": 0.7353114121618325,
+          "initial_wrong": 317760,
+          "fixed": 47961,
+          "introduced": 36944,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.5648783934986161,
+          "repair_recall": 0.15093466767371602,
+          "net_errors_removed": 11017
+        },
+        "mode_missing": {
+          "input_iou": 0.34652210123692895,
+          "output_iou": 0.43283258917095435,
+          "gain_pp": 8.63104879340254,
+          "boundary_f1_2px": 0.4944342600864679,
+          "initial_wrong": 635553,
+          "fixed": 102916,
+          "introduced": 41012,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.7150519704296593,
+          "repair_recall": 0.1619314203536133,
+          "net_errors_removed": 61904
+        },
+        "mode_mixed": {
+          "input_iou": 0.5147484579045902,
+          "output_iou": 0.5470558982836714,
+          "gain_pp": 3.2307440379081176,
+          "boundary_f1_2px": 0.5711312314818023,
+          "initial_wrong": 527466,
+          "fixed": 55407,
+          "introduced": 33447,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6235735025997704,
+          "repair_recall": 0.10504373741625053,
+          "net_errors_removed": 21960
+        },
+        "balanced_iou": 0.7534097478150507,
+        "output_edit_actions_f1": [
+          0.9472193823352488,
+          0.23037072655837681,
+          0.017789173125109258
+        ],
+        "output_edit_actions_confusion": [
+          [
+            18502273,
+            154647,
+            20872
+          ],
+          [
+            1485914,
+            245532,
+            0
+          ],
+          [
+            400521,
+            0,
+            3816
+          ]
+        ]
+      },
+      "same_selected_weights_without_point_renderer": null,
+      "common_initial_state_sha256": "72d8d6c494bb7bf8e415f2353e3c8b9bfb0a64307a8bd0c6a46ee6e7a604034f",
+      "sample_stream_sha256": "d7c791e975cdbd3273da13cd3cd2e829b7e5ccbce1956ce2637501bebf394a59",
+      "base_initial_state_sha256": "68ba3b0def4618efa9034ffb405cf85f7cb7d7af3ffd3c2e7a266c8c8220a0aa",
+      "base_last_state_sha256": "8fa434ad3f5c56353f8a6e80eeb9d1e4647869f5950183bb125009727dea4777",
+      "base_learned": true,
+      "gradient_evidence_step2": {
+        "backbone": 1115.9437171993777,
+        "point_head": 0.0
+      },
+      "parameters": 14345363,
+      "new_point_head_parameters": 14018,
+      "point_head_active": false
+    },
+    "点头直接接收原A": {
+      "arm": "point_refiner",
+      "best_step": 200,
+      "validation": {
+        "clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9766408720362618,
+          "gain_pp": -2.335912796373818,
+          "boundary_f1_2px": 0.9888249380283564,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 23041,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -23041
+        },
+        "mode_clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9766408720362618,
+          "gain_pp": -2.335912796373818,
+          "boundary_f1_2px": 0.9888249380283564,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 23041,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -23041
+        },
+        "dirty": {
+          "input_iou": 0.5026837084657375,
+          "output_iou": 0.5285224694184396,
+          "gain_pp": 2.58387609527021,
+          "boundary_f1_2px": 0.5689624319912897,
+          "initial_wrong": 2135783,
+          "fixed": 165677,
+          "introduced": 79437,
+          "valid_pixels": 16650860,
+          "edit_precision": 0.675918144210449,
+          "repair_recall": 0.07757201925476512,
+          "net_errors_removed": 86240
+        },
+        "mode_shift": {
+          "input_iou": 0.48117755342254387,
+          "output_iou": 0.4953668607145528,
+          "gain_pp": 1.4189307292008957,
+          "boundary_f1_2px": 0.4621413367826009,
+          "initial_wrong": 655004,
+          "fixed": 31135,
+          "introduced": 17169,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6445635972176217,
+          "repair_recall": 0.04753406086069703,
+          "net_errors_removed": 13966
+        },
+        "mode_partial": {
+          "input_iou": 0.6732780159782843,
+          "output_iou": 0.6863737198772297,
+          "gain_pp": 1.3095703898945432,
+          "boundary_f1_2px": 0.7371997319884738,
+          "initial_wrong": 317760,
+          "fixed": 30449,
+          "introduced": 22304,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.5771994009819347,
+          "repair_recall": 0.09582389224572004,
+          "net_errors_removed": 8145
+        },
+        "mode_missing": {
+          "input_iou": 0.34652210123692895,
+          "output_iou": 0.40269301833632526,
+          "gain_pp": 5.617091709939631,
+          "boundary_f1_2px": 0.4892629878459619,
+          "initial_wrong": 635553,
+          "fixed": 64918,
+          "introduced": 20635,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.7588044837702944,
+          "repair_recall": 0.10214411701305792,
+          "net_errors_removed": 44283
+        },
+        "mode_mixed": {
+          "input_iou": 0.5147484579045902,
+          "output_iou": 0.5383829124744466,
+          "gain_pp": 2.3634454569856356,
+          "boundary_f1_2px": 0.5743034476403146,
+          "initial_wrong": 527466,
+          "fixed": 39175,
+          "introduced": 19329,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6696123341993709,
+          "repair_recall": 0.07427018992693368,
+          "net_errors_removed": 19846
+        },
+        "balanced_iou": 0.7525816707273507,
+        "output_edit_actions_f1": [
+          0.9471592484572655,
+          0.16299943821397886,
+          0.025703824930712712
+        ],
+        "output_edit_actions_confusion": [
+          [
+            18575314,
+            71920,
+            30558
+          ],
+          [
+            1571431,
+            160015,
+            0
+          ],
+          [
+            398675,
+            0,
+            5662
+          ]
+        ]
+      },
+      "same_selected_weights_without_point_renderer": {
+        "clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9738839402830862,
+          "gain_pp": -2.6116059716913775,
+          "boundary_f1_2px": 0.9873688391375394,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 25883,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -25883
+        },
+        "mode_clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9738839402830862,
+          "gain_pp": -2.6116059716913775,
+          "boundary_f1_2px": 0.9873688391375394,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 25883,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -25883
+        },
+        "dirty": {
+          "input_iou": 0.5026837084657375,
+          "output_iou": 0.5329929561663082,
+          "gain_pp": 3.030924770057064,
+          "boundary_f1_2px": 0.5691657396307911,
+          "initial_wrong": 2135783,
+          "fixed": 190624,
+          "introduced": 94498,
+          "valid_pixels": 16650860,
+          "edit_precision": 0.6685699454970153,
+          "repair_recall": 0.08925251301279202,
+          "net_errors_removed": 96126
+        },
+        "mode_shift": {
+          "input_iou": 0.48117755342254387,
+          "output_iou": 0.4979240230050865,
+          "gain_pp": 1.6746469582542611,
+          "boundary_f1_2px": 0.4619073643391455,
+          "initial_wrong": 655004,
+          "fixed": 35055,
+          "introduced": 20471,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6313258653603717,
+          "repair_recall": 0.05351875713736099,
+          "net_errors_removed": 14584
+        },
+        "mode_partial": {
+          "input_iou": 0.6732780159782843,
+          "output_iou": 0.6905288197436789,
+          "gain_pp": 1.7250803765394562,
+          "boundary_f1_2px": 0.737361425321876,
+          "initial_wrong": 317760,
+          "fixed": 36538,
+          "introduced": 25809,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.5860426323640271,
+          "repair_recall": 0.11498615307150051,
+          "net_errors_removed": 10729
+        },
+        "mode_missing": {
+          "input_iou": 0.34652210123692895,
+          "output_iou": 0.4111477076793846,
+          "gain_pp": 6.462560644245563,
+          "boundary_f1_2px": 0.4894670473395557,
+          "initial_wrong": 635553,
+          "fixed": 74804,
+          "introduced": 25298,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.7472777766677988,
+          "repair_recall": 0.1176990746641114,
+          "net_errors_removed": 49506
+        },
+        "mode_mixed": {
+          "input_iou": 0.5147484579045902,
+          "output_iou": 0.5417770748669444,
+          "gain_pp": 2.7028616962354146,
+          "boundary_f1_2px": 0.5750974577563461,
+          "initial_wrong": 527466,
+          "fixed": 44227,
+          "introduced": 22920,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6586593593161273,
+          "repair_recall": 0.08384805845305669,
+          "net_errors_removed": 21307
+        },
+        "balanced_iou": 0.7534384482246972,
+        "output_edit_actions_f1": [
+          0.9472812425775954,
+          0.1848969960769161,
+          0.020686742622674646
+        ],
+        "output_edit_actions_confusion": [
+          [
+            18557411,
+            95879,
+            24502
+          ],
+          [
+            1545304,
+            186142,
+            0
+          ],
+          [
+            399855,
+            0,
+            4482
+          ]
+        ]
+      },
+      "common_initial_state_sha256": "72d8d6c494bb7bf8e415f2353e3c8b9bfb0a64307a8bd0c6a46ee6e7a604034f",
+      "sample_stream_sha256": "d7c791e975cdbd3273da13cd3cd2e829b7e5ccbce1956ce2637501bebf394a59",
+      "base_initial_state_sha256": "68ba3b0def4618efa9034ffb405cf85f7cb7d7af3ffd3c2e7a266c8c8220a0aa",
+      "base_last_state_sha256": "2a139115a1716f60fd5c825e0eb059c7159e40daf5ec07da436fb41040469c43",
+      "base_learned": true,
+      "gradient_evidence_step2": {
+        "backbone": 1114.609387709119,
+        "point_head": 0.46803431573789567
+      },
+      "parameters": 14345363,
+      "new_point_head_parameters": 14018,
+      "point_head_active": true
+    },
+    "点头继承粗纠错结果": {
+      "arm": "point_refiner",
+      "best_step": 400,
+      "validation": {
+        "clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9828749625968665,
+          "gain_pp": -1.7125037403133536,
+          "boundary_f1_2px": 0.9931524389185358,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 16826,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -16826
+        },
+        "mode_clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9828749625968665,
+          "gain_pp": -1.7125037403133536,
+          "boundary_f1_2px": 0.9931524389185358,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 16826,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -16826
+        },
+        "dirty": {
+          "input_iou": 0.5026837084657375,
+          "output_iou": 0.5196812949811928,
+          "gain_pp": 1.6997586515455243,
+          "boundary_f1_2px": 0.5752234520915375,
+          "initial_wrong": 2135783,
+          "fixed": 105892,
+          "introduced": 43751,
+          "valid_pixels": 16650860,
+          "edit_precision": 0.7076308280373956,
+          "repair_recall": 0.04957994328075464,
+          "net_errors_removed": 62141
+        },
+        "mode_shift": {
+          "input_iou": 0.48117755342254387,
+          "output_iou": 0.49299173538056257,
+          "gain_pp": 1.18141819580187,
+          "boundary_f1_2px": 0.4638700796282034,
+          "initial_wrong": 655004,
+          "fixed": 24049,
+          "introduced": 11101,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6841820768136557,
+          "repair_recall": 0.03671580631568662,
+          "net_errors_removed": 12948
+        },
+        "mode_partial": {
+          "input_iou": 0.6732780159782843,
+          "output_iou": 0.6830284211675607,
+          "gain_pp": 0.975040518927639,
+          "boundary_f1_2px": 0.7437830405791462,
+          "initial_wrong": 317760,
+          "fixed": 21010,
+          "introduced": 13885,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6020919902564837,
+          "repair_recall": 0.06611908358509568,
+          "net_errors_removed": 7125
+        },
+        "mode_missing": {
+          "input_iou": 0.34652210123692895,
+          "output_iou": 0.3754826867156021,
+          "gain_pp": 2.896058547867314,
+          "boundary_f1_2px": 0.5007584019583712,
+          "initial_wrong": 635553,
+          "fixed": 32242,
+          "introduced": 7056,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.8204488778054863,
+          "repair_recall": 0.05073062356719266,
+          "net_errors_removed": 25186
+        },
+        "mode_mixed": {
+          "input_iou": 0.5147484579045902,
+          "output_iou": 0.5330770328154892,
+          "gain_pp": 1.832857491089901,
+          "boundary_f1_2px": 0.5793339488235975,
+          "initial_wrong": 527466,
+          "fixed": 28591,
+          "introduced": 11709,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.7094540942928039,
+          "repair_recall": 0.0542044416132983,
+          "net_errors_removed": 16882
+        },
+        "balanced_iou": 0.7512781287890296,
+        "output_edit_actions_f1": [
+          0.9468411081447687,
+          0.10827045151905706,
+          0.021575511978942596
+        ],
+        "output_edit_actions_confusion": [
+          [
+            18617215,
+            37236,
+            23341
+          ],
+          [
+            1630218,
+            101228,
+            0
+          ],
+          [
+            399673,
+            0,
+            4664
+          ]
+        ]
+      },
+      "same_selected_weights_without_point_renderer": {
+        "clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9820283535033433,
+          "gain_pp": -1.7971646496656724,
+          "boundary_f1_2px": 0.9929444380039388,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 17688,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -17688
+        },
+        "mode_clean": {
+          "input_iou": 1.0,
+          "output_iou": 0.9820283535033433,
+          "gain_pp": -1.7971646496656724,
+          "boundary_f1_2px": 0.9929444380039388,
+          "initial_wrong": 0,
+          "fixed": 0,
+          "introduced": 17688,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.0,
+          "repair_recall": null,
+          "net_errors_removed": -17688
+        },
+        "dirty": {
+          "input_iou": 0.5026837084657375,
+          "output_iou": 0.5222351158541789,
+          "gain_pp": 1.955140738844141,
+          "boundary_f1_2px": 0.575983671863819,
+          "initial_wrong": 2135783,
+          "fixed": 117713,
+          "introduced": 47503,
+          "valid_pixels": 16650860,
+          "edit_precision": 0.7124794208793337,
+          "repair_recall": 0.05511468159452529,
+          "net_errors_removed": 70210
+        },
+        "mode_shift": {
+          "input_iou": 0.48117755342254387,
+          "output_iou": 0.4946551450881505,
+          "gain_pp": 1.3477591665606636,
+          "boundary_f1_2px": 0.4637985522657286,
+          "initial_wrong": 655004,
+          "fixed": 26233,
+          "introduced": 12122,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.6839525485595098,
+          "repair_recall": 0.0400501370983994,
+          "net_errors_removed": 14111
+        },
+        "mode_partial": {
+          "input_iou": 0.6732780159782843,
+          "output_iou": 0.6857837728240193,
+          "gain_pp": 1.250575684573496,
+          "boundary_f1_2px": 0.745090050392919,
+          "initial_wrong": 317760,
+          "fixed": 24012,
+          "introduced": 14648,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.621107087428867,
+          "repair_recall": 0.07556646525679758,
+          "net_errors_removed": 9364
+        },
+        "mode_missing": {
+          "input_iou": 0.34652210123692895,
+          "output_iou": 0.37931918981339546,
+          "gain_pp": 3.2797088576466518,
+          "boundary_f1_2px": 0.5024939285581653,
+          "initial_wrong": 635553,
+          "fixed": 36150,
+          "introduced": 7958,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.8195792146549379,
+          "repair_recall": 0.0568795993410463,
+          "net_errors_removed": 28192
+        },
+        "mode_mixed": {
+          "input_iou": 0.5147484579045902,
+          "output_iou": 0.5352993116093221,
+          "gain_pp": 2.0550853704731864,
+          "boundary_f1_2px": 0.5797598924996085,
+          "initial_wrong": 527466,
+          "fixed": 31318,
+          "introduced": 12775,
+          "valid_pixels": 4162715,
+          "edit_precision": 0.7102714716621686,
+          "repair_recall": 0.059374443092066596,
+          "net_errors_removed": 18543
+        },
+        "balanced_iou": 0.752131734678761,
+        "output_edit_actions_f1": [
+          0.947002226975906,
+          0.12021816280499874,
+          0.019254746684254316
+        ],
+        "output_edit_actions_confusion": [
+          [
+            18612601,
+            44570,
+            20621
+          ],
+          [
+            1617864,
+            113582,
+            0
+          ],
+          [
+            400206,
+            0,
+            4131
+          ]
+        ]
+      },
+      "common_initial_state_sha256": "72d8d6c494bb7bf8e415f2353e3c8b9bfb0a64307a8bd0c6a46ee6e7a604034f",
+      "sample_stream_sha256": "d7c791e975cdbd3273da13cd3cd2e829b7e5ccbce1956ce2637501bebf394a59",
+      "base_initial_state_sha256": "68ba3b0def4618efa9034ffb405cf85f7cb7d7af3ffd3c2e7a266c8c8220a0aa",
+      "base_last_state_sha256": "97647402c7642317c78a2550e2048dd2dabc30990f889d4d9c34fbae088eeb6f",
+      "base_learned": true,
+      "gradient_evidence_step2": {
+        "backbone": 1114.6094091239502,
+        "point_head": 0.46784240545821376
+      },
+      "parameters": 14345363,
+      "new_point_head_parameters": 14018,
+      "point_head_active": true
+    }
+  },
+  "bootstrap_ci95_pp_vs_matched_control": {
+    "点头直接接收原A": {
+      "clean": [
+        0.38403499558838095,
+        2.1348593068003927
+      ],
+      "dirty": [
+        -1.7590792662252541,
+        -0.6924693837537335
+      ]
+    },
+    "点头继承粗纠错结果": {
+      "clean": [
+        0.7636257487562823,
+        3.0503103726708716
+      ],
+      "dirty": [
+        -3.1096735089127563,
+        -0.9757146737643039
+      ]
+    }
+  },
+  "scope": "paired 8 geography validation groups, 2000 resamples; same selection set, not independent confirmation"
+}

@@ -1,0 +1,337 @@
+{
+  "run_name": "e4_o3_proto",
+  "train_protocol": {
+    "dataset": "BONAI_train_only_2412",
+    "input_iou_regime": "mild85_only (~85% corrupted + 20% clean)",
+    "train_mix": {
+      "clean_prob": 0.2,
+      "mild85_prob": 0.8,
+      "severe_prob": 0.0
+    },
+    "calibration": "BONAI_calib_1024_mild85_twostage",
+    "zero_shot_external_tests": [
+      "WHU_test_512_mild85",
+      "Inria_5city_val_1024_mild85"
+    ]
+  },
+  "model_config": {
+    "encoder_name": "overlock_t",
+    "use_dino": true,
+    "dino_embed_dim": 384,
+    "dino_depth": 12,
+    "dino_num_heads": 6,
+    "use_o1_birth": true,
+    "use_o2_center": true,
+    "use_o3_prototype": true,
+    "use_h1_detail": false,
+    "use_o4_decoupled_accept": false,
+    "logit_scale": 8.0,
+    "detach_accept_inputs": true
+  },
+  "total_parameters": 66654119,
+  "trainable_parameters": 45067175,
+  "frozen_dino_parameters": 21586944,
+  "latency_1024_bf16": {
+    "device": "cuda:0",
+    "precision": "bfloat16",
+    "resolution": "1024x1024",
+    "round1_median_ms": 173.74,
+    "round1_mean_ms": 175.21,
+    "round1_peak_vram_mib": 2024.8,
+    "round2_median_ms": 234.49,
+    "round2_mean_ms": 236.93,
+    "round2_peak_vram_mib": 2070.8
+  },
+  "clean_threshold_met_on_calib": true,
+  "selected_rule": {
+    "add_minimum": 0.75,
+    "erase_minimum": 0.45,
+    "margin": 0.03
+  },
+  "calibrate_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.760127,
+    "round1_corrupted_macro_iou": 0.81927,
+    "final_corrupted_macro_iou": 0.818939,
+    "corrupted_gain_pp": 5.8813,
+    "final_corrupted_boundary_f1_2px": 0.767388,
+    "clean_iou": 0.990853,
+    "rgb_only_iou": 0.617962,
+    "selection_score": 0.904896,
+    "corrupted_repaired_pixels": 18761420,
+    "corrupted_damaged_pixels": 3890752,
+    "corrupted_net_errors_removed": 14870668,
+    "corrupted_edit_precision": 0.828239,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.990497,
+        "final_iou": 0.990853,
+        "gain_pp": -0.9147,
+        "boundary_f1_2px": 0.989544,
+        "repaired_pixels": 0,
+        "damaged_pixels": 554469,
+        "net_errors_removed": -554469,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.759557,
+        "round1_iou": 0.834271,
+        "final_iou": 0.834234,
+        "gain_pp": 7.4677,
+        "boundary_f1_2px": 0.833313,
+        "repaired_pixels": 5432017,
+        "damaged_pixels": 1091382,
+        "net_errors_removed": 4340635,
+        "edit_precision": 0.832697
+      },
+      "mixed": {
+        "initial_iou": 0.762082,
+        "round1_iou": 0.81372,
+        "final_iou": 0.813257,
+        "gain_pp": 5.1175,
+        "boundary_f1_2px": 0.770179,
+        "repaired_pixels": 4076132,
+        "damaged_pixels": 914503,
+        "net_errors_removed": 3161629,
+        "edit_precision": 0.816756
+      },
+      "partial": {
+        "initial_iou": 0.766248,
+        "round1_iou": 0.833563,
+        "final_iou": 0.833504,
+        "gain_pp": 6.7256,
+        "boundary_f1_2px": 0.800425,
+        "repaired_pixels": 4798978,
+        "damaged_pixels": 853252,
+        "net_errors_removed": 3945726,
+        "edit_precision": 0.849042
+      },
+      "shift": {
+        "initial_iou": 0.75262,
+        "round1_iou": 0.795526,
+        "final_iou": 0.794762,
+        "gain_pp": 4.2143,
+        "boundary_f1_2px": 0.665633,
+        "repaired_pixels": 4454293,
+        "damaged_pixels": 1031615,
+        "net_errors_removed": 3422678,
+        "edit_precision": 0.811952
+      }
+    }
+  },
+  "audit_1024_mild85_nogate": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.807941,
+    "final_corrupted_macro_iou": 0.803681,
+    "corrupted_gain_pp": 4.7181,
+    "final_corrupted_boundary_f1_2px": 0.7256,
+    "clean_iou": 0.968037,
+    "rgb_only_iou": 0.57353,
+    "selection_score": 0.885859,
+    "corrupted_repaired_pixels": 20285953,
+    "corrupted_damaged_pixels": 11444837,
+    "corrupted_net_errors_removed": 8841116,
+    "corrupted_edit_precision": 0.639314,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.917607,
+        "final_iou": 0.968037,
+        "gain_pp": -3.1963,
+        "boundary_f1_2px": 0.935235,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1831523,
+        "net_errors_removed": -1831523,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.813407,
+        "final_iou": 0.80542,
+        "gain_pp": 5.4768,
+        "boundary_f1_2px": 0.763387,
+        "repaired_pixels": 5872335,
+        "damaged_pixels": 3510794,
+        "net_errors_removed": 2361541,
+        "edit_precision": 0.62584
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.802754,
+        "final_iou": 0.798847,
+        "gain_pp": 3.7673,
+        "boundary_f1_2px": 0.729943,
+        "repaired_pixels": 4549534,
+        "damaged_pixels": 2942472,
+        "net_errors_removed": 1607062,
+        "edit_precision": 0.607252
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.828341,
+        "final_iou": 0.828251,
+        "gain_pp": 6.6244,
+        "boundary_f1_2px": 0.76958,
+        "repaired_pixels": 6078891,
+        "damaged_pixels": 2884517,
+        "net_errors_removed": 3194374,
+        "edit_precision": 0.67819
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.787264,
+        "final_iou": 0.782207,
+        "gain_pp": 3.0041,
+        "boundary_f1_2px": 0.63949,
+        "repaired_pixels": 3785193,
+        "damaged_pixels": 2107054,
+        "net_errors_removed": 1678139,
+        "edit_precision": 0.642402
+      }
+    }
+  },
+  "audit_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.805435,
+    "final_corrupted_macro_iou": 0.804656,
+    "corrupted_gain_pp": 4.8156,
+    "final_corrupted_boundary_f1_2px": 0.765782,
+    "clean_iou": 0.989692,
+    "rgb_only_iou": 0.57353,
+    "selection_score": 0.897174,
+    "corrupted_repaired_pixels": 15244951,
+    "corrupted_damaged_pixels": 4302531,
+    "corrupted_net_errors_removed": 10942420,
+    "corrupted_edit_precision": 0.779893,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.989518,
+        "final_iou": 0.989692,
+        "gain_pp": -1.0308,
+        "boundary_f1_2px": 0.98995,
+        "repaired_pixels": 0,
+        "damaged_pixels": 576609,
+        "net_errors_removed": -576609,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.813234,
+        "final_iou": 0.812786,
+        "gain_pp": 6.2134,
+        "boundary_f1_2px": 0.830495,
+        "repaired_pixels": 4495260,
+        "damaged_pixels": 1273605,
+        "net_errors_removed": 3221655,
+        "edit_precision": 0.779228
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.802095,
+        "final_iou": 0.801025,
+        "gain_pp": 3.9851,
+        "boundary_f1_2px": 0.774187,
+        "repaired_pixels": 3229417,
+        "damaged_pixels": 1050775,
+        "net_errors_removed": 2178642,
+        "edit_precision": 0.754503
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.819357,
+        "final_iou": 0.818609,
+        "gain_pp": 5.6601,
+        "boundary_f1_2px": 0.797293,
+        "repaired_pixels": 3987428,
+        "damaged_pixels": 1008434,
+        "net_errors_removed": 2978994,
+        "edit_precision": 0.798146
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.787054,
+        "final_iou": 0.786205,
+        "gain_pp": 3.4039,
+        "boundary_f1_2px": 0.661153,
+        "repaired_pixels": 3532846,
+        "damaged_pixels": 969717,
+        "net_errors_removed": 2563129,
+        "edit_precision": 0.78463
+      }
+    }
+  },
+  "audit_1024_mild85_r1_nogate_tta4": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.81147,
+    "final_corrupted_macro_iou": 0.81147,
+    "corrupted_gain_pp": 5.497,
+    "final_corrupted_boundary_f1_2px": 0.744382,
+    "clean_iou": 0.920483,
+    "rgb_only_iou": 0.580851,
+    "selection_score": 0.865977,
+    "corrupted_repaired_pixels": 33933502,
+    "corrupted_damaged_pixels": 25161602,
+    "corrupted_net_errors_removed": 8771900,
+    "corrupted_edit_precision": 0.574219,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.920483,
+        "final_iou": 0.920483,
+        "gain_pp": -7.9517,
+        "boundary_f1_2px": 0.914518,
+        "repaired_pixels": 0,
+        "damaged_pixels": 4769038,
+        "net_errors_removed": -4769038,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.817162,
+        "final_iou": 0.817162,
+        "gain_pp": 6.651,
+        "boundary_f1_2px": 0.795322,
+        "repaired_pixels": 8912761,
+        "damaged_pixels": 6364938,
+        "net_errors_removed": 2547823,
+        "edit_precision": 0.583384
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.806282,
+        "final_iou": 0.806282,
+        "gain_pp": 4.5108,
+        "boundary_f1_2px": 0.748194,
+        "repaired_pixels": 7868196,
+        "damaged_pixels": 6355338,
+        "net_errors_removed": 1512858,
+        "edit_precision": 0.553182
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.831772,
+        "final_iou": 0.831772,
+        "gain_pp": 6.9764,
+        "boundary_f1_2px": 0.774544,
+        "repaired_pixels": 9322350,
+        "damaged_pixels": 6503208,
+        "net_errors_removed": 2819142,
+        "edit_precision": 0.589069
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.790665,
+        "final_iou": 0.790665,
+        "gain_pp": 3.8499,
+        "boundary_f1_2px": 0.659469,
+        "repaired_pixels": 7830195,
+        "damaged_pixels": 5938118,
+        "net_errors_removed": 1892077,
+        "edit_precision": 0.568711
+      }
+    }
+  },
+  "external_whu_512": null,
+  "external_inria_1024": null
+}

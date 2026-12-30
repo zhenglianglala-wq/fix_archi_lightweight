@@ -1,0 +1,105 @@
+{
+  "evidence": "回传JSON整数计数重算，另对2份clean NPZ的4路线末轮计分核对；不是全量预测复算",
+  "target_scope": "仅高层或指定目标屋顶",
+  "source_files": {
+    "纠错/迁移/protection_ablation_20261119/manual_holdout/metrics.json": "b0503b4d3476c06a590897c315d3e886e34811be2bb646ed1d93dd1bfe379fc1",
+    "纠错/迁移/protection_ablation_20261119/calibrate_native/metrics.json": "c0d2300e6a50e763c508c08fb9fbf9d53aebafdc3948ff7e03e9143dac5decb4",
+    "纠错/迁移/protection_ablation_20261119/audit_crop/metrics.json": "8a175f80162421d49c6ecbd8fb5ecd443a535a55175b9eea782c389c5786dac0"
+  },
+  "first_proposal_oracle": {
+    "manual": {
+      "by_mode": {
+        "missing": 0.6059585293892478,
+        "mixed": 0.6934566690371514,
+        "partial": 0.936386603614692,
+        "shift": 0.6516734411286643
+      },
+      "macro": 0.7218688107924388,
+      "deployable": false,
+      "definition": "仅首轮既有提议，参考仅用于事后理想筛选，不参与真实闭环；不是多轮上限"
+    },
+    "public_native_calibration": {
+      "by_mode": {
+        "missing": 0.8833403824076711,
+        "mixed": 0.9010125941668241,
+        "partial": 0.9727091798035553,
+        "shift": 0.9201307332491053
+      },
+      "macro": 0.9192982224067889,
+      "deployable": false,
+      "definition": "仅首轮既有提议，参考仅用于事后理想筛选，不参与真实闭环；不是多轮上限"
+    }
+  },
+  "damage_denominator_correction": {
+    "audit_crop": {
+      "shadow_first_damage": 26243544,
+      "candidate_four_round_damage": 2385220,
+      "correct_reduction_vs_single": 0.9091121229663188,
+      "recorded_denominator": 105401056
+    },
+    "calibrate_native": {
+      "shadow_first_damage": 96809251,
+      "candidate_four_round_damage": 8579835,
+      "correct_reduction_vs_single": 0.9113738107528587,
+      "recorded_denominator": 399200230
+    }
+  },
+  "manual": {
+    "first_executed_repair": 37804,
+    "first_executed_damage": 71813,
+    "first_edit_precision": 0.34487351414470385,
+    "first_proposal_repair_recall": 0.08003675373094829,
+    "corrupted_macro_by_round": [
+      0.4515759808138761,
+      0.4531280643360195,
+      0.45384110468891525,
+      0.45380083201426635,
+      0.4534049159891194
+    ],
+    "clean_iou_by_round": [
+      1.0,
+      0.9038080258889342,
+      0.891146109399682,
+      0.8829054607375441,
+      0.8779071721232018
+    ],
+    "clean_final": {
+      "tp": 339614,
+      "fp": 47231,
+      "fn": 0
+    },
+    "corrupted_final": {
+      "repaired": 55737,
+      "damaged": 103501
+    }
+  },
+  "public_native_calibration": {
+    "first_executed_repair": 46541879,
+    "first_executed_damage": 7592185,
+    "first_edit_precision": 0.8597521700938617,
+    "first_proposal_repair_recall": 0.4565265028635141,
+    "corrupted_macro_by_round": [
+      0.5398021796770478,
+      0.6820836460532845,
+      0.6839188768118551,
+      0.6856856278698296,
+      0.6865535396256257
+    ],
+    "clean_iou_by_round": [
+      1.0,
+      0.9948497130478171,
+      0.994751419310145,
+      0.9947083205281252,
+      0.9946499710177718
+    ]
+  },
+  "native_audit_evidence": "summary.csv与截图均报告通过，但本地尚无audit_native/metrics.json，未独立逐项重算其验收",
+  "observed_transfer_inventory": {
+    "npz": 79,
+    "source_json": 80,
+    "partial_files": [
+      "000015.npz.###"
+    ],
+    "note": "回传目录在本轮核查中变化，不作为完整清单"
+  }
+}

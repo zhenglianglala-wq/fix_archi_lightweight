@@ -1,0 +1,8 @@
+{
+  "seed": 20261211,
+  "scope": "bonai_only_disable_whu_inria",
+  "whu_train": [],
+  "inria_train": [],
+  "whu_val": [],
+  "inria_val": []
+}

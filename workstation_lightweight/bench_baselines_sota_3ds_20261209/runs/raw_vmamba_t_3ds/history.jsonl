@@ -1,0 +1,16 @@
+{"epoch": 1, "loss": 0.8027721459820406, "val_corrupted_iou": 0.728091, "val_clean_iou": 0.889528, "score": 0.72571425, "seconds": 361.0}
+{"epoch": 2, "loss": 0.5132773724771805, "val_corrupted_iou": 0.755819, "val_clean_iou": 0.929347, "score": 0.7763745000000001, "seconds": 371.2}
+{"epoch": 3, "loss": 0.37061847208563614, "val_corrupted_iou": 0.7615, "val_clean_iou": 0.927003, "score": 0.7788772500000001, "seconds": 378.3}
+{"epoch": 4, "loss": 0.3037941872419888, "val_corrupted_iou": 0.772072, "val_clean_iou": 0.933507, "score": 0.79168425, "seconds": 386.0}
+{"epoch": 5, "loss": 0.2624416211814966, "val_corrupted_iou": 0.775232, "val_clean_iou": 0.942937, "score": 0.8011267500000001, "seconds": 368.7}
+{"epoch": 6, "loss": 0.23920767379930227, "val_corrupted_iou": 0.777425, "val_clean_iou": 0.942088, "score": 0.80213475, "seconds": 630.4}
+{"epoch": 7, "loss": 0.22402472638804558, "val_corrupted_iou": 0.784225, "val_clean_iou": 0.945263, "score": 0.8096159999999999, "seconds": 440.4}
+{"epoch": 8, "loss": 0.21327695243825703, "val_corrupted_iou": 0.788446, "val_clean_iou": 0.929119, "score": 0.8006737500000001, "seconds": 369.3}
+{"epoch": 9, "loss": 0.2031509212830131, "val_corrupted_iou": 0.779081, "val_clean_iou": 0.955088, "score": 0.81312675, "seconds": 390.6}
+{"epoch": 10, "loss": 0.19636795402375437, "val_corrupted_iou": 0.794389, "val_clean_iou": 0.931183, "score": 0.806679, "seconds": 380.3}
+{"epoch": 11, "loss": 0.1909847907788851, "val_corrupted_iou": 0.796001, "val_clean_iou": 0.950413, "score": 0.8223104999999999, "seconds": 381.5}
+{"epoch": 12, "loss": 0.18334778707292476, "val_corrupted_iou": 0.799832, "val_clean_iou": 0.932785, "score": 0.81196275, "seconds": 356.5}
+{"epoch": 13, "loss": 0.1809593757478927, "val_corrupted_iou": 0.791586, "val_clean_iou": 0.938461, "score": 0.8100352500000001, "seconds": 364.7}
+{"epoch": 14, "loss": 0.17617681374400113, "val_corrupted_iou": 0.804582, "val_clean_iou": 0.936909, "score": 0.8186182500000001, "seconds": 364.9}
+{"epoch": 15, "loss": 0.1735457290977923, "val_corrupted_iou": 0.800225, "val_clean_iou": 0.934498, "score": 0.81354225, "seconds": 377.6}
+{"epoch": 16, "loss": 0.16816993302861571, "val_corrupted_iou": 0.804286, "val_clean_iou": 0.92819, "score": 0.8118569999999999, "seconds": 365.8}

@@ -1,0 +1,25 @@
+=== [GPU1 BONAI-ONLY 76% QUEUE START] 2026年 12月 03日 星期四 21:47:36 CST ===
+>>> [Step 0/6] Eval Legacy V0 on BONAI ~76% + latency (GPU 1)...
+已终止                  "$PY" "$NEW/code/light_correction/train_lite.py" --work-root "$NEW" --cache "$CACHE" --config "$NEW/code/light_correction/configs/v1_lite_neck.json" --checkpoint "$V0_CKPT" --legacy-report "$V0_REP" --run-name v0_vmamba_heavy_3ds_ref --eval-legacy-v0 > "$NEW/logs/v0_vmamba_heavy_3ds_ref.log" 2>&1
+=== [GPU1 BONAI-76% 3-DATASET QUEUE START] 2026年 12月 04日 星期五 09:19:09 CST ===
+>>> [Step 0/6] Reused verified V0 3-dataset mild85 & latency reference
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 1 completed
+>>> [TRAIN GPU1 BONAI-76%] v1_lite_neck started at 2026年 12月 04日 星期五 09:19:09 CST
+>>> [DONE GPU1 BONAI-76%] v1_lite_neck finished at 2026年 12月 04日 星期五 11:45:43 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 2 completed
+>>> [TRAIN GPU1 BONAI-76%] v2_lite_vmamba started at 2026年 12月 04日 星期五 11:45:43 CST
+>>> [DONE GPU1 BONAI-76%] v2_lite_vmamba finished at 2026年 12月 04日 星期五 14:27:39 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 3 completed
+>>> [TRAIN GPU1 BONAI-76%] v3_dual_shift started at 2026年 12月 04日 星期五 14:27:39 CST
+>>> [DONE GPU1 BONAI-76%] v3_dual_shift finished at 2026年 12月 04日 星期五 17:21:08 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 4 completed
+>>> [TRAIN GPU1 BONAI-76%] v4_plus_o1 started at 2026年 12月 04日 星期五 17:21:08 CST
+>>> [DONE GPU1 BONAI-76%] v4_plus_o1 finished at 2026年 12月 04日 星期五 19:29:37 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 5 completed
+>>> [TRAIN GPU1 BONAI-76%] v5_plus_o2fg started at 2026年 12月 04日 星期五 19:29:37 CST
+>>> [DONE GPU1 BONAI-76%] v5_plus_o2fg finished at 2026年 12月 04日 星期五 21:46:25 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 6 completed
+>>> [TRAIN GPU1 BONAI-76%] v6_plus_o3 started at 2026年 12月 04日 星期五 21:46:25 CST
+>>> [DONE GPU1 BONAI-76%] v6_plus_o3 finished at 2026年 12月 05日 星期六 00:57:56 CST
+=== UPDATED BONAI-76% 3-DATASET QUEUE SUMMARY === 7 completed
+=== [GPU1 BONAI-76% QUEUE ALL DONE] 2026年 12月 05日 星期六 00:57:56 CST ===

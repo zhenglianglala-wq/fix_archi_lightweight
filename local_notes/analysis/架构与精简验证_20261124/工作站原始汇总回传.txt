@@ -1,0 +1,47 @@
+✅ 一次性产物回传完成：NVMe/环境/单卡计时依据、V0-V3 与 action_only 原始配对表、20输入探针与逐轮等价、两项数字口径澄清、三文件 SHA25…
+
+做了什么：
+- 无文件修改（一次性回传：仅读取 summary.json/run_commands.json/action_only_report.json/timing_report.json/equivalence…
+
+一次性产物回传（本次仅文件读取与哈希计算；未跑模型/未重计时/未改文件/未读权重内容）：
+
+{
+"1_env":{
+ "nvme":{"mount":"/home/sxzx409/roof_prune_profile_20261124","findmnt":"/dev/nvme0n1p2 ext4 /","device":"ZHITAI Ti600 2TB(系统NVMe)"},
+ "python":"/run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture/convery/architecture_correction/env/bin/python (3.10.22, torch 2.4.1+cu121, CUDA 12.1, bf16_supported=true, tf32 matmul/cudnn=true)",
+ "gpu_timing":"全部计时仅在 GPU1(RTX3090,空闲)顺序执行，单进程串行（未同卡并行两模型）",
+ "gpu0":"当时有桌面进程 nautilus(22MiB)+awesun_desktop(339MiB)，已用约946MiB、util 2%（nvidia-smi query-compute-apps 实测记录）；按『忙则记录用空闲卡』未用于计时。故下表『每卡分别列出』=GPU0:无计时行，GPU1:全部行",
+ "cugmine":"/home/sxzx409/miniconda3/envs/cugmine/bin/python 缺 segmentation_models_pytorch(exit=1)，未安装改用上述venv"},
+"2_V0V1V2V3":{
+ "timing_run_A(GPU1,每集4轮@1024²,batch1,warmup2+3reps×20输入,路线轮换,median/p90 ms)":{
+  "fp32":{"V0":"185.17/185.42","V1":"183.66/183.89","V2":"181.39/181.55","V3":"45.42/45.48"},
+  "bf16":{"V0":"182.63/182.82","V1":"180.62/181.25","V2":"177.30/177.76","V3":"44.46/44.58"},
+  "peak_alloc_MB":{"fp32":{"V0":1261,"V1":1237,"V2":1178,"V3":1112},"bf16":{"V0":1355,"V1":1331,"V2":1288,"V3":1240},"baseline_alloc_B":432}},
+ "inputs":"20=4校准组(L18_99112_216000/99128_215856/99248_215840/99280_215856)×各1张manifest顺序第1图×5模式(shift/partial/missing/mixed/clean)；逐例计数在 results/per_case_counts.jsonl(每轮gate_permitted/gate_rejected/executed_change像素)",
+ "probe_V0=V1(逐例IoU/净修好/改坏/末轮executed全部相同)":{"clean":{"n":4,"iou":0.9999,"rep":0,"dmg":28},"shift":0.6658,"partial":0.8068,"missing":0.4974,"mixed":0.5597,"四类macro":0.6324,"rep_sum":423975,"dmg_sum":74969},
+ "逐轮等价":"V1 vs V2: 20例×4轮 after/history(=after−before)/gate_permitted/candidate/accept_logits/最终probability 全 torch.equal(fp32)，binary_diff=0；bf16 同套全过；V2首轮 vs V3 逐位相等",
+ "权重/旧件检查实际执行":"(a)state_digest(actor/checker/head)(state_dict字节级sha256)在equivalence阶段前后各算一次，相等；(b)old_hashes=4权重文件+cache manifest+11个旧源码sha256，在equivalence与timing两进程各自start/end计算（4份JSON），另在action_only后复验一次，全部相等；未读取权重张量内容",
+ "reference独立性实际执行":"(a)inspect.signature 记录 run_episode_ablation/run_episode_lean/original_run_episode 三函数形参均无 reference（写入equivalence_report.json）；(b)每例V2双跑逐轮bitwise一致(确定性)；(c)引用既有2026-11-19 functional_check check4（翻转参考交换实验，本实验未重跑）——如未重跑即如实标注于此"},
+"3_action_only_run_C(独立测量,同协议GPU1)":{
+ "fp32":{"V2":"181.29/181.43","V2_action_only":"180.49/180.63","paired_diff":"+0.80ms/+0.44%"},
+ "bf16":{"V2":"177.36/177.45","V2_action_only":"176.17/176.26","paired_diff":"+1.19ms/+0.67%"},
+ "step1_logits":"200次(20输入×初始+4真实逐轮态×2精度)完整forward vs lean_policy_action 逐位equal",
+ "step2":"四轮probability/history等 V2_action_only≡V2 逐位(fp32+bf16)"},
+ "数字不一致澄清":{
+  "3.5%来源":"(182.63−176.17)/182.63=3.54%：分子=V0(测量轮次A,timing run)减 V2_action_only(测量轮次C,action_only run)，跨两次独立测量链式相减，还包含 V0→V1 保护记账差(bf16 2.01ms)与轮间漂移(V2 bf16: A=177.30 vs C=177.36)——非任何单一配对测量",
+  "1.7~2.8%来源":"仅两项原型省略按各自配对轮次相加的链式估计：fp32 (2.27+0.80)/183.66(V1,A轮)=1.67%；bf16 (3.32+1.19)/180.62(V1,A轮)=2.50%；分母是V1而非V0，且不含保护记账差",
+  "结论":"两口径分母/分子/测量轮次均不同，不得拼接成合计加速；唯一可引用的配对值：V1→V2=1.24%(fp32)/1.84%(bf16)(A轮)，V2→V2_action_only=0.44%(fp32)/0.67%(bf16)(C轮)"},
+"4_sha256":{
+ "bench_prune.py":"5c9af95d0580670ebb857b97ebd80e8b0271a412c1f32c28e3af5af9623f7a35",
+ "action_only_ablation.py":"c229cd0b5f264f1f2d61a53707369acf9a88bb9d250c570717aa9da42cf0c3ed",
+ "results/summary.json":"de4ff8870c7f65630dd04ae131ee9018a2130845b69bf8c0be87f86bf18083cd"},
+"5_source_excerpt_bench_prune_py":{
+ "run_episode_lean":"def run_episode_lean(actor, checker, head, rgb, initial, rounds):\n    rule = dict(HEAD3_RULE)\n    current = initial.detach().clone()\n    history = ProtectionMemory.empty(current).last_change\n    states, steps = [current], []\n    for index in range(rounds):\n        with torch.no_grad():\n            candidate = execute_action(current, actor(rgb, current)['action_logits'].argmax(1))\n            features = lean_features(checker, rgb, current, candidate, history)\n            logits = head(features, current, candidate, history)\n        allowed = accept_permission(current, candidate, logits, rule)\n        accepted = torch.where(allowed, candidate, current)\n        after = accepted\n        history = (after - current).detach()\n        steps.append({'index': index, 'before': current, 'candidate': accepted,\n                      'proposed_candidate': candidate, 'after': after,\n                      'accept_logits': logits, 'gate_permitted': allowed,\n                      'gate_rejected': (candidate != current) & ~allowed})\n        current = after.detach(); states.append(current)\n    return {'states': states, 'steps': steps, 'probability': current}",
+ "equivalence_core":"def compare(a, b, keys=('after','history','gate_permitted','candidate')):\n    row, ok = {}, True\n    for key in keys:\n        x, y = a[key], b[key]\n        equal = torch.equal(x, y)\n        if not equal:\n            ok = False; diff = (x.float() - y.float()).abs()\n            row[key] = {'equal': False, 'maxdiff': float(diff.max()),\n                        'binary_diff': int((x != y).sum())}\n        else:\n            row[key] = {'equal': True}\n    return ok, row\n# 调用: ok, detail = compare(sig['V1']['rounds'][k], sig['V2']['rounds'][k])",
+ "timing_core":"for rep in range(3):\n    order = names[rep % 4:] + names[:rep % 4]   # 轮换路线顺序\n    for n in order:\n        for rgb, initial in tensors:            # 20输入, batch1\n            torch.cuda.synchronize(device)\n            t0 = time.perf_counter()\n            variants[n](rgb, initial)\n            torch.cuda.synchronize(device)\n            samples[n].append((time.perf_counter() - t0) * 1000)",
+ "note":"摘录≈1700字符(≤1800)；完整两脚本gzip/base64(bench_prune 11452字符已存 results/bench_prune_py.py.gz.b64)如需另行短回传"}
+}
+
+需要你：遗留：完整脚本 gzip/base64 仅 bench_prune.py 已存盘（results/bench_prune_py.py.gz.b64）；action_only_ablation.py 的 gz/b64 未预生成，如需可另一次只读短回传
+
+Thread「屋顶纠错精简与速度验证」 · pi @ sxzx409-Z790-D-DDR4 · 引用回复可继续这个 Thread

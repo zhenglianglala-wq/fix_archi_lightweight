@@ -1,0 +1,2710 @@
+{
+  "sha": "630bf76cf274bd6340a45f40bbafec3f43e8c2fb",
+  "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/630bf76cf274bd6340a45f40bbafec3f43e8c2fb",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4054d1158e5876b995294ca14ad1c1ae18fde438",
+      "size": 3223,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4054d1158e5876b995294ca14ad1c1ae18fde438"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "size": 35149,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fb4a872975cf2cdd321e14e2be8510e929d0fae",
+      "size": 6501,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1fb4a872975cf2cdd321e14e2be8510e929d0fae"
+    },
+    {
+      "path": "align_images.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c95520c614f05814b8a33075ab874be6abb5f7c7",
+      "size": 4989,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c95520c614f05814b8a33075ab874be6abb5f7c7"
+    },
+    {
+      "path": "calculate_ablation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d3e8b2ab11c201461e301210d2dc3b296adcca0",
+      "size": 13892,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6d3e8b2ab11c201461e301210d2dc3b296adcca0"
+    },
+    {
+      "path": "config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "136155ca0616da500aed440c9cc55509d749368a",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/136155ca0616da500aed440c9cc55509d749368a"
+    },
+    {
+      "path": "config/loveda",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0949ff089d130b0940b97f2df76318b32557ca9e",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/0949ff089d130b0940b97f2df76318b32557ca9e"
+    },
+    {
+      "path": "config/loveda/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ed78118d106820a44462d178b69c67219df353",
+      "size": 3017,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d7ed78118d106820a44462d178b69c67219df353"
+    },
+    {
+      "path": "config/loveda/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4513f16db27bd08b4de505afd3718be349d6264c",
+      "size": 2983,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4513f16db27bd08b4de505afd3718be349d6264c"
+    },
+    {
+      "path": "config/potsdam",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "faad16782b8103e1eeab31729e4d4ca0d6496368",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/faad16782b8103e1eeab31729e4d4ca0d6496368"
+    },
+    {
+      "path": "config/potsdam/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b3c5a5c043d7da81766dda177468d807e653d2f",
+      "size": 3709,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7b3c5a5c043d7da81766dda177468d807e653d2f"
+    },
+    {
+      "path": "config/potsdam/ftunetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a5cbd8338533f4b19c832e87f8182447847397c",
+      "size": 2669,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5a5cbd8338533f4b19c832e87f8182447847397c"
+    },
+    {
+      "path": "config/potsdam/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90031b3f0b71e36959e1ec1725b7fe322e268403",
+      "size": 2522,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/90031b3f0b71e36959e1ec1725b7fe322e268403"
+    },
+    {
+      "path": "config/teq",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "20d2124e16f3fcc8bd339a0f9b5d0df0c0ca3992",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/20d2124e16f3fcc8bd339a0f9b5d0df0c0ca3992"
+    },
+    {
+      "path": "config/teq/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b882003d3247a1f127108d0fe04a9e367234a77a",
+      "size": 3391,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b882003d3247a1f127108d0fe04a9e367234a77a"
+    },
+    {
+      "path": "config/teq/ftunetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86e54bac11a41040e0090bef7de1e6f780741d2",
+      "size": 2689,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a86e54bac11a41040e0090bef7de1e6f780741d2"
+    },
+    {
+      "path": "config/teq/instance_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64c8282fbad7727525cb5f39a6a55f900b394cd7",
+      "size": 3825,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/64c8282fbad7727525cb5f39a6a55f900b394cd7"
+    },
+    {
+      "path": "config/teq/offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b350b6528a5090874156a3db7b2b06053dc4a2bf",
+      "size": 3338,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b350b6528a5090874156a3db7b2b06053dc4a2bf"
+    },
+    {
+      "path": "config/teq/offset_build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "430e462f5342cca152ae62988720e91067cd0e45",
+      "size": 3285,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/430e462f5342cca152ae62988720e91067cd0e45"
+    },
+    {
+      "path": "config/teq/seg_deeplab.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e33d03aab41d0ad986c89b0b12b6835be8cda3e",
+      "size": 3852,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6e33d03aab41d0ad986c89b0b12b6835be8cda3e"
+    },
+    {
+      "path": "config/teq/seg_feedformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a08b42a464a88060627a0261e65e6388f74d6dc",
+      "size": 3303,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0a08b42a464a88060627a0261e65e6388f74d6dc"
+    },
+    {
+      "path": "config/teq/seg_segformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dce3548ee68b28c8d5d92eb1411b758a2bc06cf2",
+      "size": 3548,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/dce3548ee68b28c8d5d92eb1411b758a2bc06cf2"
+    },
+    {
+      "path": "config/teq/seg_segman.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74f2de71708c8d6ec6223df03bb62c1763d64e7f",
+      "size": 3244,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/74f2de71708c8d6ec6223df03bb62c1763d64e7f"
+    },
+    {
+      "path": "config/teq/seg_unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0155fac7133f348d5c81d29df7bf67aa78d69253",
+      "size": 2967,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0155fac7133f348d5c81d29df7bf67aa78d69253"
+    },
+    {
+      "path": "config/teq/seg_vmamba.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e29eb85eb7a496ae5a4d892a3906fda05e42757",
+      "size": 4122,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7e29eb85eb7a496ae5a4d892a3906fda05e42757"
+    },
+    {
+      "path": "config/teq/seg_vwformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca701d0ef4f3e19730ed504722c64fa3b9443ead",
+      "size": 3328,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ca701d0ef4f3e19730ed504722c64fa3b9443ead"
+    },
+    {
+      "path": "config/teq/v2_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb62d93140711b0050abf718204c56d9c5caf721",
+      "size": 3486,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cb62d93140711b0050abf718204c56d9c5caf721"
+    },
+    {
+      "path": "config/teq/v4_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6da03f74e5392f16cfe5a150e13a091530b53322",
+      "size": 3353,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6da03f74e5392f16cfe5a150e13a091530b53322"
+    },
+    {
+      "path": "config/teq/v5_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fab0db3dcb91538ad9d9fe7818c242c2f06a7c25",
+      "size": 3483,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fab0db3dcb91538ad9d9fe7818c242c2f06a7c25"
+    },
+    {
+      "path": "config/teq/v6_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "637eaa47f9ce1145bf408f5a18eb52ba854aa34e",
+      "size": 4141,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/637eaa47f9ce1145bf408f5a18eb52ba854aa34e"
+    },
+    {
+      "path": "config/teq/v6_offsetnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fda56c2cbb9c4bd8ba6dfec7e423ababe3f75570",
+      "size": 4181,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fda56c2cbb9c4bd8ba6dfec7e423ababe3f75570"
+    },
+    {
+      "path": "config/uavid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6ac119d357d8054590c6a0f9181622f7e092502c",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/6ac119d357d8054590c6a0f9181622f7e092502c"
+    },
+    {
+      "path": "config/uavid/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44ad9cc09502a21e496981c01a31fcdd38bc4f2a",
+      "size": 2655,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/44ad9cc09502a21e496981c01a31fcdd38bc4f2a"
+    },
+    {
+      "path": "config/vaihingen",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f2d3ee9bb6fb52f15d2021e5fa71dd627e68bf34",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/f2d3ee9bb6fb52f15d2021e5fa71dd627e68bf34"
+    },
+    {
+      "path": "config/vaihingen/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e500a1daf44fc1454201014568ee123eb95428",
+      "size": 3647,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/36e500a1daf44fc1454201014568ee123eb95428"
+    },
+    {
+      "path": "config/vaihingen/ftunetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86e54bac11a41040e0090bef7de1e6f780741d2",
+      "size": 2689,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a86e54bac11a41040e0090bef7de1e6f780741d2"
+    },
+    {
+      "path": "config/vaihingen/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e79c3e5f6feb72d5eb3c048149eb117dfa512f55",
+      "size": 2547,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e79c3e5f6feb72d5eb3c048149eb117dfa512f55"
+    },
+    {
+      "path": "config/xBD",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "168da9ddf53dba6d4d059808d1a279df1bd60106",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/168da9ddf53dba6d4d059808d1a279df1bd60106"
+    },
+    {
+      "path": "config/xBD/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b882003d3247a1f127108d0fe04a9e367234a77a",
+      "size": 3391,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b882003d3247a1f127108d0fe04a9e367234a77a"
+    },
+    {
+      "path": "config/xBD/ftunetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86e54bac11a41040e0090bef7de1e6f780741d2",
+      "size": 2689,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a86e54bac11a41040e0090bef7de1e6f780741d2"
+    },
+    {
+      "path": "config/xBD/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1d3c044ec98b1a45ff9e6cecbb33657bd5c6192",
+      "size": 2608,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b1d3c044ec98b1a45ff9e6cecbb33657bd5c6192"
+    },
+    {
+      "path": "config/xBD_Teq",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5275c4d19890b8e9645063fb4ca2f1bd522cd1a9",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/5275c4d19890b8e9645063fb4ca2f1bd522cd1a9"
+    },
+    {
+      "path": "config/xBD_Teq/dcswin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b882003d3247a1f127108d0fe04a9e367234a77a",
+      "size": 3391,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b882003d3247a1f127108d0fe04a9e367234a77a"
+    },
+    {
+      "path": "config/xBD_Teq/ftunetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86e54bac11a41040e0090bef7de1e6f780741d2",
+      "size": 2689,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a86e54bac11a41040e0090bef7de1e6f780741d2"
+    },
+    {
+      "path": "config/xBD_Teq/unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8b11dec4b777fb068910b259a00478d43cb28cf",
+      "size": 3800,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c8b11dec4b777fb068910b259a00478d43cb28cf"
+    },
+    {
+      "path": "distribution_offset_visual.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93c170f14af1e28d1983cc7256986130ae734473",
+      "size": 17594,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/93c170f14af1e28d1983cc7256986130ae734473"
+    },
+    {
+      "path": "generate_corrected_labels.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f8f9f8d376f2d683e4674af8de338d5351e19b3",
+      "size": 7005,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3f8f9f8d376f2d683e4674af8de338d5351e19b3"
+    },
+    {
+      "path": "generate_corrected_labels.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bdc258fb0431fa0846e4dcad52f4eda405240f9",
+      "size": 119,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6bdc258fb0431fa0846e4dcad52f4eda405240f9"
+    },
+    {
+      "path": "geoseg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed3aceea47ca2afeea59b4cbd4268e2ace04fc52",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/ed3aceea47ca2afeea59b4cbd4268e2ace04fc52"
+    },
+    {
+      "path": "geoseg/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "geoseg/datasets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c70662fff29b681301cab235f370dfed6302fff8",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/c70662fff29b681301cab235f370dfed6302fff8"
+    },
+    {
+      "path": "geoseg/datasets/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "geoseg/datasets/loveda_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1134892d277259e9826e5d7ebb5ae678f89e434e",
+      "size": 12590,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1134892d277259e9826e5d7ebb5ae678f89e434e"
+    },
+    {
+      "path": "geoseg/datasets/potsdam_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28403d68c77fd051541f38c7a0878db44c7523d3",
+      "size": 6415,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/28403d68c77fd051541f38c7a0878db44c7523d3"
+    },
+    {
+      "path": "geoseg/datasets/teq_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60ed94d4e34ef702a3f4e0e5ff2cc2396cb356d3",
+      "size": 13707,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/60ed94d4e34ef702a3f4e0e5ff2cc2396cb356d3"
+    },
+    {
+      "path": "geoseg/datasets/teq_dataset_old.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bb3deb6cd21f9f4f979e47ee3b95225ac4fe4ab",
+      "size": 19204,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6bb3deb6cd21f9f4f979e47ee3b95225ac4fe4ab"
+    },
+    {
+      "path": "geoseg/datasets/teq_instance_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94cff940c1b54ca3101159e82b3c1d76fe81b947",
+      "size": 16184,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/94cff940c1b54ca3101159e82b3c1d76fe81b947"
+    },
+    {
+      "path": "geoseg/datasets/transform.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "572cb6f58cd048b57f6be1196e40cf266a784d83",
+      "size": 10127,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/572cb6f58cd048b57f6be1196e40cf266a784d83"
+    },
+    {
+      "path": "geoseg/datasets/uavid_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beb8db6d363aeb3d655408d45e513b39d370c230",
+      "size": 15669,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/beb8db6d363aeb3d655408d45e513b39d370c230"
+    },
+    {
+      "path": "geoseg/datasets/vaihingen_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ffcbca13179b0b19cefa106f2d23c42c17127a",
+      "size": 9940,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d7ffcbca13179b0b19cefa106f2d23c42c17127a"
+    },
+    {
+      "path": "geoseg/datasets/xBD_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "800eeb61986b04dd5f5876d61317849813635ddc",
+      "size": 16126,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/800eeb61986b04dd5f5876d61317849813635ddc"
+    },
+    {
+      "path": "geoseg/losses",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "706c35b8653acc46bdcf8df9294602074e93bbb0",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/706c35b8653acc46bdcf8df9294602074e93bbb0"
+    },
+    {
+      "path": "geoseg/losses/InstanceLoss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "254c4f07adc39c5a2c2d005459d91e28af727412",
+      "size": 1283,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/254c4f07adc39c5a2c2d005459d91e28af727412"
+    },
+    {
+      "path": "geoseg/losses/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1292422104bf81e400815467053236903d487a40",
+      "size": 620,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1292422104bf81e400815467053236903d487a40"
+    },
+    {
+      "path": "geoseg/losses/balanced_bce.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ef29c2933428a40730b4454c3398c6e14dda818",
+      "size": 2259,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6ef29c2933428a40730b4454c3398c6e14dda818"
+    },
+    {
+      "path": "geoseg/losses/bitempered_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "090e39393fb5f350608307d9e2408f4ed93ed040",
+      "size": 10204,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/090e39393fb5f350608307d9e2408f4ed93ed040"
+    },
+    {
+      "path": "geoseg/losses/cel1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2434f8df28bfd4bfd47cd2c0b52c29fa3e3dd83b",
+      "size": 6401,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2434f8df28bfd4bfd47cd2c0b52c29fa3e3dd83b"
+    },
+    {
+      "path": "geoseg/losses/dice.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f2e07872f522f6c7d2376fa7a8fef3d7098c8cc",
+      "size": 5041,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6f2e07872f522f6c7d2376fa7a8fef3d7098c8cc"
+    },
+    {
+      "path": "geoseg/losses/emd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e60c82363d7d9ee00f47e90b4b3edc2bc7f1d5cb",
+      "size": 19780,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e60c82363d7d9ee00f47e90b4b3edc2bc7f1d5cb"
+    },
+    {
+      "path": "geoseg/losses/focal.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e3487827b65568c3da99a26c182814db5d97df3",
+      "size": 2891,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8e3487827b65568c3da99a26c182814db5d97df3"
+    },
+    {
+      "path": "geoseg/losses/focal_cosine.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa48fcb219bc634bc90508da19be843e6a6e3ee4",
+      "size": 1378,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/aa48fcb219bc634bc90508da19be843e6a6e3ee4"
+    },
+    {
+      "path": "geoseg/losses/functional.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a0264384103e5403a59a582f639073ed0793bc4",
+      "size": 9170,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8a0264384103e5403a59a582f639073ed0793bc4"
+    },
+    {
+      "path": "geoseg/losses/jaccard.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8386727160c3675afc12840f0a712843f6886946",
+      "size": 3570,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8386727160c3675afc12840f0a712843f6886946"
+    },
+    {
+      "path": "geoseg/losses/joint_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74ebab027e9fac40ddf09b91aa36960f95ef405f",
+      "size": 960,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/74ebab027e9fac40ddf09b91aa36960f95ef405f"
+    },
+    {
+      "path": "geoseg/losses/lovasz.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99859e4282dc7845661cb9b2bd912be6826bf89e",
+      "size": 6937,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/99859e4282dc7845661cb9b2bd912be6826bf89e"
+    },
+    {
+      "path": "geoseg/losses/mmd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d683642f181653000a60413ca6846b4f7a72f9d3",
+      "size": 2934,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d683642f181653000a60413ca6846b4f7a72f9d3"
+    },
+    {
+      "path": "geoseg/losses/offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d012102815f24ce77e5036fbed18dcb568f8fd4",
+      "size": 53644,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1d012102815f24ce77e5036fbed18dcb568f8fd4"
+    },
+    {
+      "path": "geoseg/losses/offsetnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90410c93d3cdfde08545cb309fe952d4fc607112",
+      "size": 12973,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/90410c93d3cdfde08545cb309fe952d4fc607112"
+    },
+    {
+      "path": "geoseg/losses/soft_bce.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d44d7ee8f68b628d7309b42f4d0b8871913598f2",
+      "size": 1562,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d44d7ee8f68b628d7309b42f4d0b8871913598f2"
+    },
+    {
+      "path": "geoseg/losses/soft_ce.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acec37d3dbaf39acefb55569bb04455427977452",
+      "size": 1048,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/acec37d3dbaf39acefb55569bb04455427977452"
+    },
+    {
+      "path": "geoseg/losses/soft_f1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f845be4cb09da46020ecd564a52e7464dc733e",
+      "size": 4010,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b1f845be4cb09da46020ecd564a52e7464dc733e"
+    },
+    {
+      "path": "geoseg/losses/uda.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccc9f886a49686a56a95164bf4bc63677b343087",
+      "size": 1601,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ccc9f886a49686a56a95164bf4bc63677b343087"
+    },
+    {
+      "path": "geoseg/losses/useful_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6108b6b05a817116484ea5298f34510fcf2d48cd",
+      "size": 4435,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6108b6b05a817116484ea5298f34510fcf2d48cd"
+    },
+    {
+      "path": "geoseg/losses/variance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "609ada2bbfea478f7ca3ec477f1fca0dd88fed27",
+      "size": 2037,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/609ada2bbfea478f7ca3ec477f1fca0dd88fed27"
+    },
+    {
+      "path": "geoseg/losses/wing_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910e7b415aaf670c3d4e1220e791db340dc19925",
+      "size": 443,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/910e7b415aaf670c3d4e1220e791db340dc19925"
+    },
+    {
+      "path": "geoseg/models",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dcb4e8bf79c6bd67d57dfc423e80e596d472802e",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/dcb4e8bf79c6bd67d57dfc423e80e596d472802e"
+    },
+    {
+      "path": "geoseg/models/A2FPN.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7166a6c87141a609dec3bc2c3b6522bc800ce747",
+      "size": 10282,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7166a6c87141a609dec3bc2c3b6522bc800ce747"
+    },
+    {
+      "path": "geoseg/models/ABCNet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c3037d310b31724b24ff2f14455c06707d9f036",
+      "size": 12616,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3c3037d310b31724b24ff2f14455c06707d9f036"
+    },
+    {
+      "path": "geoseg/models/BANet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df18ea6b6a133308ae08f8371d3982bd71133584",
+      "size": 22208,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/df18ea6b6a133308ae08f8371d3982bd71133584"
+    },
+    {
+      "path": "geoseg/models/BEU_Net.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "835d7ecaaa96db80c3ccd40334a13d2e47e4ce8b",
+      "size": 1118,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/835d7ecaaa96db80c3ccd40334a13d2e47e4ce8b"
+    },
+    {
+      "path": "geoseg/models/DCSwin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c12d7dcc3e97195a7912f161d6d4192300fdce5",
+      "size": 38805,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5c12d7dcc3e97195a7912f161d6d4192300fdce5"
+    },
+    {
+      "path": "geoseg/models/Deeplabv3plus.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f524edf1f92f7c111afeacfc1d284e317a22493",
+      "size": 2944,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/9f524edf1f92f7c111afeacfc1d284e317a22493"
+    },
+    {
+      "path": "geoseg/models/FTUNetFormer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1907b12da56fd49de945dfea05530978da2a05cb",
+      "size": 38914,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1907b12da56fd49de945dfea05530978da2a05cb"
+    },
+    {
+      "path": "geoseg/models/InstanceOffsetNet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe295cb5826677ecc8b15a765739e557f3ae8014",
+      "size": 5559,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fe295cb5826677ecc8b15a765739e557f3ae8014"
+    },
+    {
+      "path": "geoseg/models/MANet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2451f5800158196cb88793bcb1f51a0b2960852",
+      "size": 6127,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b2451f5800158196cb88793bcb1f51a0b2960852"
+    },
+    {
+      "path": "geoseg/models/OffsetDeeplabv3plus.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fdfbc77a36bc1c3ce950323418fc12cdf17dcc3",
+      "size": 3739,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1fdfbc77a36bc1c3ce950323418fc12cdf17dcc3"
+    },
+    {
+      "path": "geoseg/models/OffsetNet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9e93d335a0c2f3d9df3b352a3303138f0ef2c00",
+      "size": 5123,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e9e93d335a0c2f3d9df3b352a3303138f0ef2c00"
+    },
+    {
+      "path": "geoseg/models/OffsetNet_build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7323636a919b257079c3fd46417e48cf67f8a3b4",
+      "size": 3612,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7323636a919b257079c3fd46417e48cf67f8a3b4"
+    },
+    {
+      "path": "geoseg/models/OffsetNetv2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86824c3a4d76fa11b85ce01b307e26431e5114e7",
+      "size": 17046,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/86824c3a4d76fa11b85ce01b307e26431e5114e7"
+    },
+    {
+      "path": "geoseg/models/PyramidMamba.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44b1737e0a5493812728aa92d86b3ddded30e9b",
+      "size": 10023,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a44b1737e0a5493812728aa92d86b3ddded30e9b"
+    },
+    {
+      "path": "geoseg/models/SegMAN.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d31cf68089ee6221b89b2c5226198855636021fc",
+      "size": 6456,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d31cf68089ee6221b89b2c5226198855636021fc"
+    },
+    {
+      "path": "geoseg/models/UNetFormer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ff67866d33eebd7915188241de352bfafd9d6a8",
+      "size": 16674,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1ff67866d33eebd7915188241de352bfafd9d6a8"
+    },
+    {
+      "path": "geoseg/models/UNetFormerOutDict.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a158e250219ce8cc8b13481ce6f44c258be1d571",
+      "size": 16970,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a158e250219ce8cc8b13481ce6f44c258be1d571"
+    },
+    {
+      "path": "geoseg/models/VMamba.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5e683ad0cae722a0e3df0a16802c777b56873b4",
+      "size": 6365,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c5e683ad0cae722a0e3df0a16802c777b56873b4"
+    },
+    {
+      "path": "geoseg/models/VWFormer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1d18cfa0a40d0717c0443323b2bbe267aa39924",
+      "size": 1356,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e1d18cfa0a40d0717c0443323b2bbe267aa39924"
+    },
+    {
+      "path": "geoseg/models/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "geoseg/models/backbones",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "daf8d7780b124bf6f64a7171e86db68d6c48c10a",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/daf8d7780b124bf6f64a7171e86db68d6c48c10a"
+    },
+    {
+      "path": "geoseg/models/backbones/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d292ee4b2ceff55acb64cc7e596b6b4bb8924f0",
+      "size": 258,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1d292ee4b2ceff55acb64cc7e596b6b4bb8924f0"
+    },
+    {
+      "path": "geoseg/models/backbones/mit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dba4c3de7f95f72e58249e8d70f65fd822da193a",
+      "size": 19967,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/dba4c3de7f95f72e58249e8d70f65fd822da193a"
+    },
+    {
+      "path": "geoseg/models/backbones/resnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc416f3b2d67e8847a92565ed9091ff89e939cd",
+      "size": 13630,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0dc416f3b2d67e8847a92565ed9091ff89e939cd"
+    },
+    {
+      "path": "geoseg/models/backbones/swin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1c3d5e5cd3970b6541ca01fa5269e7e4489c00",
+      "size": 33055,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fc1c3d5e5cd3970b6541ca01fa5269e7e4489c00"
+    },
+    {
+      "path": "geoseg/models/backbones/vmamba.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "231345d1c93b5e1363696fc7c207b54e78456620",
+      "size": 85761,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/231345d1c93b5e1363696fc7c207b54e78456620"
+    },
+    {
+      "path": "geoseg/models/convs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0bf6f070543c7939fa71acb6ea3aab3fcaacdb54",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/0bf6f070543c7939fa71acb6ea3aab3fcaacdb54"
+    },
+    {
+      "path": "geoseg/models/convs/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dd315327dc640e4f78b83f9d395b6fd8aa981e4",
+      "size": 2221,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5dd315327dc640e4f78b83f9d395b6fd8aa981e4"
+    },
+    {
+      "path": "geoseg/models/convs/conv_module.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1792dcd0b8bd82278ce63872cde783bd06edd55c",
+      "size": 4206,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1792dcd0b8bd82278ce63872cde783bd06edd55c"
+    },
+    {
+      "path": "geoseg/models/convs/nonlocal2d.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d673b29c18ea12c21c605f4426f71c0bb4934a61",
+      "size": 6816,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d673b29c18ea12c21c605f4426f71c0bb4934a61"
+    },
+    {
+      "path": "geoseg/models/convs/register.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "883cf94e7b4758912bce628c744ba6a7bc2b2093",
+      "size": 2318,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/883cf94e7b4758912bce628c744ba6a7bc2b2093"
+    },
+    {
+      "path": "geoseg/models/convs/sep_conv.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20b0da6c12982d4343790345e243e5625b60757a",
+      "size": 953,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/20b0da6c12982d4343790345e243e5625b60757a"
+    },
+    {
+      "path": "geoseg/models/decoders",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "64cbd5949f77344d08a0d1ef17c1c251c3a9d943",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/64cbd5949f77344d08a0d1ef17c1c251c3a9d943"
+    },
+    {
+      "path": "geoseg/models/decoders/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9af1408197bb955bb92fb8a12e308ad987cdc28",
+      "size": 349,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e9af1408197bb955bb92fb8a12e308ad987cdc28"
+    },
+    {
+      "path": "geoseg/models/decoders/aspp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1a621892ca3e67ec380b690c940e0a5b09b8f78",
+      "size": 2762,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c1a621892ca3e67ec380b690c940e0a5b09b8f78"
+    },
+    {
+      "path": "geoseg/models/decoders/base.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b85e11845df39340f3a4fd3acfe7a789457d1e2e",
+      "size": 12407,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b85e11845df39340f3a4fd3acfe7a789457d1e2e"
+    },
+    {
+      "path": "geoseg/models/decoders/feedformer_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bdd4bf05dfbe4f129c7ad41992a8d2c36425050",
+      "size": 10445,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7bdd4bf05dfbe4f129c7ad41992a8d2c36425050"
+    },
+    {
+      "path": "geoseg/models/decoders/psp_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbd119f2c43a5bf1aacfcd5916a64b7752077fb8",
+      "size": 3848,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cbd119f2c43a5bf1aacfcd5916a64b7752077fb8"
+    },
+    {
+      "path": "geoseg/models/decoders/segformer_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8884f6ae5dbf6190c51e110b09a39dc23d3852ef",
+      "size": 4842,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8884f6ae5dbf6190c51e110b09a39dc23d3852ef"
+    },
+    {
+      "path": "geoseg/models/decoders/sep_aspp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa9aa7e719cd8c254f3bdcc4cbf450dc5a503e5e",
+      "size": 2513,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fa9aa7e719cd8c254f3bdcc4cbf450dc5a503e5e"
+    },
+    {
+      "path": "geoseg/models/decoders/uper_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fab0891e8644f36881bd1e08166e0b2c2b04252",
+      "size": 4475,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8fab0891e8644f36881bd1e08166e0b2c2b04252"
+    },
+    {
+      "path": "geoseg/models/decoders/vm_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6a0ebb40c418227c8402bcd925e976ec2a0dcfc",
+      "size": 18342,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a6a0ebb40c418227c8402bcd925e976ec2a0dcfc"
+    },
+    {
+      "path": "geoseg/models/discriminator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17bf4cd565a0b7f1d35f5be7822d2239104d68f3",
+      "size": 681,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/17bf4cd565a0b7f1d35f5be7822d2239104d68f3"
+    },
+    {
+      "path": "geoseg/models/feedformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96231880a0db68fefe7db08712c37c667f37c26f",
+      "size": 1474,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/96231880a0db68fefe7db08712c37c667f37c26f"
+    },
+    {
+      "path": "geoseg/models/mamba",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e290314341e05be5ffcdfbc3cad53972166d7d98",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/e290314341e05be5ffcdfbc3cad53972166d7d98"
+    },
+    {
+      "path": "geoseg/models/mamba/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "geoseg/models/mamba/csm_triton.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "486e85e10def0b15ecd7b36af676d752f7300495",
+      "size": 29467,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/486e85e10def0b15ecd7b36af676d752f7300495"
+    },
+    {
+      "path": "geoseg/models/mamba/csms6s.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cd7f209d23b2694f73014e994ce33e8c295ce80",
+      "size": 11566,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3cd7f209d23b2694f73014e994ce33e8c295ce80"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "674eb76f570c12350db887eff50006b6f9644a66",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/674eb76f570c12350db887eff50006b6f9644a66"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8431be356a637ac35ce1a635ed9b7607bc8d9df7",
+      "size": 116,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8431be356a637ac35ce1a635ed9b7607bc8d9df7"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/k_activations.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ded3b665495426ff02bc07074dad56edb02c8db",
+      "size": 4877,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/9ded3b665495426ff02bc07074dad56edb02c8db"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/layer_norm.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fcf50e1786503a6ab253d13114ce2b56bae1eff",
+      "size": 35020,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6fcf50e1786503a6ab253d13114ce2b56bae1eff"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/layernorm_gated.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de4b2f4815f6fa9d80291491e3826251f50ff5ad",
+      "size": 17763,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/de4b2f4815f6fa9d80291491e3826251f50ff5ad"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/selective_state_update.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "193552a0f6827130ca8168c45099515dec843de8",
+      "size": 10720,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/193552a0f6827130ca8168c45099515dec843de8"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_bmm.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "570f0021ca6788407ce50badad557d04a2650fa5",
+      "size": 13677,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/570f0021ca6788407ce50badad557d04a2650fa5"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_chunk_scan.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8469e30c38f4fe4d8b99668a1313af4e3dc1619",
+      "size": 105328,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c8469e30c38f4fe4d8b99668a1313af4e3dc1619"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_chunk_state.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d95573a946c61ad4d35b15e1d9f7c9dcf693eacb",
+      "size": 49245,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d95573a946c61ad4d35b15e1d9f7c9dcf693eacb"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_combined.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "674a74bd4b8feea9a1323c7012a639ffaf528ac1",
+      "size": 61694,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/674a74bd4b8feea9a1323c7012a639ffaf528ac1"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_minimal.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cce8801bb326bf1b7a8bd21019c7aaa3ea1b1021",
+      "size": 6742,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cce8801bb326bf1b7a8bd21019c7aaa3ea1b1021"
+    },
+    {
+      "path": "geoseg/models/mamba/mamba2/ssd_state_passing.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a7dd3b42d9504f631c83dda81aa13571f3e69bc",
+      "size": 16417,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3a7dd3b42d9504f631c83dda81aa13571f3e69bc"
+    },
+    {
+      "path": "geoseg/models/segformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6500b3bf8274de2c29976c8053fe36f577cdaa04",
+      "size": 2490,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6500b3bf8274de2c29976c8053fe36f577cdaa04"
+    },
+    {
+      "path": "geoseg/models/segman",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d2c2998d3cd484d57d4e2fb35ececc7f911d71b1",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/d2c2998d3cd484d57d4e2fb35ececc7f911d71b1"
+    },
+    {
+      "path": "geoseg/models/segman/csm_triton.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec2ec30120597a0d300eff7a005fe63a826c2634",
+      "size": 10405,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ec2ec30120597a0d300eff7a005fe63a826c2634"
+    },
+    {
+      "path": "geoseg/models/segman/segman_decoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5c536ec7daceb42f50c6c63367627b48b14a86a",
+      "size": 36310,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f5c536ec7daceb42f50c6c63367627b48b14a86a"
+    },
+    {
+      "path": "geoseg/models/segman/segman_encoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3963050b56094740ae6e8113a728b8ac068ef49",
+      "size": 34721,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f3963050b56094740ae6e8113a728b8ac068ef49"
+    },
+    {
+      "path": "geoseg/models/transformer",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6fa53e7103cf90a9fdcd5ba9e6675fe9a8bd212d",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/6fa53e7103cf90a9fdcd5ba9e6675fe9a8bd212d"
+    },
+    {
+      "path": "geoseg/models/transformer/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0455c8300cc0edbf251da0d00043aaa3ae7cddc7",
+      "size": 19,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0455c8300cc0edbf251da0d00043aaa3ae7cddc7"
+    },
+    {
+      "path": "geoseg/models/transformer/ffn.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13ba17b1b522b4221a9dec2941de785714084f68",
+      "size": 2036,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/13ba17b1b522b4221a9dec2941de785714084f68"
+    },
+    {
+      "path": "inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "850dab0fa29f3a90ec6e5e2fa4751f12e1ceba45",
+      "size": 12417,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/850dab0fa29f3a90ec6e5e2fa4751f12e1ceba45"
+    },
+    {
+      "path": "inference.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a62abbc9dba675a8d094a51ffdb777cedbfdf42f",
+      "size": 1237,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a62abbc9dba675a8d094a51ffdb777cedbfdf42f"
+    },
+    {
+      "path": "inference_advent.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33eb6ad60adb8d075bd4fcb534aeb9c2e9ffaf2f",
+      "size": 12848,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/33eb6ad60adb8d075bd4fcb534aeb9c2e9ffaf2f"
+    },
+    {
+      "path": "inference_advent_emd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92156dc82af50e0a48971983bfcfe2b500670120",
+      "size": 12847,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/92156dc82af50e0a48971983bfcfe2b500670120"
+    },
+    {
+      "path": "inference_emd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ada2d773098b0438de4e11f1b421a70f4d82dce",
+      "size": 12840,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/9ada2d773098b0438de4e11f1b421a70f4d82dce"
+    },
+    {
+      "path": "inference_huge_image.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71ef3352a5d677a1b6b1670bc5c8db559b52fc10",
+      "size": 9782,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/71ef3352a5d677a1b6b1670bc5c8db559b52fc10"
+    },
+    {
+      "path": "inference_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fccc75d55b3f0f760defa89bb8d73ad231cf121",
+      "size": 16872,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4fccc75d55b3f0f760defa89bb8d73ad231cf121"
+    },
+    {
+      "path": "inference_offset_instance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7eaa87cab1909334e13323a6e4ba3b6322c57b17",
+      "size": 6600,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/7eaa87cab1909334e13323a6e4ba3b6322c57b17"
+    },
+    {
+      "path": "inference_offset_instance.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c54c8e3fa039a64b7e09031c6d8dd38e5dba1b10",
+      "size": 194,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c54c8e3fa039a64b7e09031c6d8dd38e5dba1b10"
+    },
+    {
+      "path": "inference_offset_v5.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b49621da9c46e0eda0f6709f044481526659f19b",
+      "size": 13502,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b49621da9c46e0eda0f6709f044481526659f19b"
+    },
+    {
+      "path": "inference_seg_deeplab.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e593d7898abb02c5647e33f7041a9eab4665680b",
+      "size": 12848,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e593d7898abb02c5647e33f7041a9eab4665680b"
+    },
+    {
+      "path": "inference_seg_deeplab.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb9d4b0d0972842deaa0c21a2f797620d7e2ce35",
+      "size": 1223,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fb9d4b0d0972842deaa0c21a2f797620d7e2ce35"
+    },
+    {
+      "path": "inference_seg_unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37bcfd8c2918b2efca94c0103619696cea4192eb",
+      "size": 12851,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/37bcfd8c2918b2efca94c0103619696cea4192eb"
+    },
+    {
+      "path": "inference_seg_unetformer.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c93270515f8e2d039797c8a23faadbe87d9e873d",
+      "size": 205,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c93270515f8e2d039797c8a23faadbe87d9e873d"
+    },
+    {
+      "path": "inference_teq.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81f523ef84d2cd790580d3772f319b03b27f12be",
+      "size": 12840,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/81f523ef84d2cd790580d3772f319b03b27f12be"
+    },
+    {
+      "path": "inference_uavid.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4e5442a82b758f7a7580ffa86888bf5ba5a72c7",
+      "size": 9619,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a4e5442a82b758f7a7580ffa86888bf5ba5a72c7"
+    },
+    {
+      "path": "instance_offset.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c985f762befeebc5d8c4f76d4484f679c208708d",
+      "size": 161,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c985f762befeebc5d8c4f76d4484f679c208708d"
+    },
+    {
+      "path": "instance_offset_analyzer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86423d1e84cf25ef9436e7330f7fb2187957c418",
+      "size": 23717,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/86423d1e84cf25ef9436e7330f7fb2187957c418"
+    },
+    {
+      "path": "loveda_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cb9d4d362acb816a5c548990d90f94e00ca4004",
+      "size": 5209,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3cb9d4d362acb816a5c548990d90f94e00ca4004"
+    },
+    {
+      "path": "mmseg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed49a1081ac4a4ac079711167c8497cb16eb2e88",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/ed49a1081ac4a4ac079711167c8497cb16eb2e88"
+    },
+    {
+      "path": "mmseg/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88eaf04486dce5fde96cd4ae7d363e6555f4326a",
+      "size": 2029,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/88eaf04486dce5fde96cd4ae7d363e6555f4326a"
+    },
+    {
+      "path": "mmseg/apis",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37e890af5b2f463be5c1debe94e574e72ba8a5bc",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/37e890af5b2f463be5c1debe94e574e72ba8a5bc"
+    },
+    {
+      "path": "mmseg/apis/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6881805330b61eecc632ac7e93d94cf83dab6cc",
+      "size": 489,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c6881805330b61eecc632ac7e93d94cf83dab6cc"
+    },
+    {
+      "path": "mmseg/apis/inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bbe66634ebc8d7678f1f7d56c05393beaa8d7b7",
+      "size": 4967,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5bbe66634ebc8d7678f1f7d56c05393beaa8d7b7"
+    },
+    {
+      "path": "mmseg/apis/test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9e46236db155fddc1b2f7b322b26264279fef09",
+      "size": 9338,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c9e46236db155fddc1b2f7b322b26264279fef09"
+    },
+    {
+      "path": "mmseg/apis/train.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be8e422b319216fc0ae2744658836c509a66ead0",
+      "size": 7116,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/be8e422b319216fc0ae2744658836c509a66ead0"
+    },
+    {
+      "path": "mmseg/core",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "322073237ea614c95639d82ad1d6b11482ed4096",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/322073237ea614c95639d82ad1d6b11482ed4096"
+    },
+    {
+      "path": "mmseg/core/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82f2422d543d36cd78eef833ca751fb88be52a92",
+      "size": 460,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/82f2422d543d36cd78eef833ca751fb88be52a92"
+    },
+    {
+      "path": "mmseg/core/builder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "406dd9b4b7027e9c2254b0d18cf0c80a7161912b",
+      "size": 1218,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/406dd9b4b7027e9c2254b0d18cf0c80a7161912b"
+    },
+    {
+      "path": "mmseg/core/evaluation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "82d482148afda67f89c2e54e929399cefaae47a8",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/82d482148afda67f89c2e54e929399cefaae47a8"
+    },
+    {
+      "path": "mmseg/core/evaluation/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d16d17e54222f006e32cd6b9e6ca323e3738f03",
+      "size": 465,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3d16d17e54222f006e32cd6b9e6ca323e3738f03"
+    },
+    {
+      "path": "mmseg/core/evaluation/class_names.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de22e8ee0d8cbb56fbe086a14c9e941521f20359",
+      "size": 15375,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/de22e8ee0d8cbb56fbe086a14c9e941521f20359"
+    },
+    {
+      "path": "mmseg/core/evaluation/eval_hooks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f2be570ace0a7148a0aab136c83278896c30610",
+      "size": 4900,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8f2be570ace0a7148a0aab136c83278896c30610"
+    },
+    {
+      "path": "mmseg/core/evaluation/metrics.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81c2b4dcb83fc186a6b7f6805056728cc9279cc4",
+      "size": 16105,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/81c2b4dcb83fc186a6b7f6805056728cc9279cc4"
+    },
+    {
+      "path": "mmseg/core/hook",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "22b5779279bf313970d918fbd44561be6d666fe9",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/22b5779279bf313970d918fbd44561be6d666fe9"
+    },
+    {
+      "path": "mmseg/core/hook/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02fe93dd597713154bd10c77fb6ed12b89e83dac",
+      "size": 123,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/02fe93dd597713154bd10c77fb6ed12b89e83dac"
+    },
+    {
+      "path": "mmseg/core/hook/wandblogger_hook.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b35c526051d01f8838bb1227ba6ab2fddc372123",
+      "size": 15592,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b35c526051d01f8838bb1227ba6ab2fddc372123"
+    },
+    {
+      "path": "mmseg/core/optimizers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "209ae7b9ad5b8aa1c47d9221b7aa77126a7b0a74",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/209ae7b9ad5b8aa1c47d9221b7aa77126a7b0a74"
+    },
+    {
+      "path": "mmseg/core/optimizers/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fbf4ecfcd4d1f0834322e2964b55d9637c844ba",
+      "size": 265,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4fbf4ecfcd4d1f0834322e2964b55d9637c844ba"
+    },
+    {
+      "path": "mmseg/core/optimizers/layer_decay_optimizer_constructor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15d1f02bc32ea73d891e6d9fc48accbf78d45230",
+      "size": 15219,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/15d1f02bc32ea73d891e6d9fc48accbf78d45230"
+    },
+    {
+      "path": "mmseg/core/seg",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "700acc118b6251ef8d46917519c770ec59bf2a42",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/700acc118b6251ef8d46917519c770ec59bf2a42"
+    },
+    {
+      "path": "mmseg/core/seg/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5206b96be6f87e99e8ae820bdd788444f4d255d9",
+      "size": 220,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5206b96be6f87e99e8ae820bdd788444f4d255d9"
+    },
+    {
+      "path": "mmseg/core/seg/builder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cecd347bffb6ab289f27e0f9bbab91c3a5d4bd8",
+      "size": 301,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1cecd347bffb6ab289f27e0f9bbab91c3a5d4bd8"
+    },
+    {
+      "path": "mmseg/core/seg/sampler",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "898539614da534d0339fa74b4f3ac36061f422af",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/898539614da534d0339fa74b4f3ac36061f422af"
+    },
+    {
+      "path": "mmseg/core/seg/sampler/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7648564adbfcdb3e66f640e4f9c61de6e215e1",
+      "size": 198,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5a7648564adbfcdb3e66f640e4f9c61de6e215e1"
+    },
+    {
+      "path": "mmseg/core/seg/sampler/base_pixel_sampler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03672cd478a2e464cc734ae92686c86f219da0a9",
+      "size": 332,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/03672cd478a2e464cc734ae92686c86f219da0a9"
+    },
+    {
+      "path": "mmseg/core/seg/sampler/ohem_pixel_sampler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "833a28768cd0bfddfc7ab59d3ba3cbe892b2fbb5",
+      "size": 3539,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/833a28768cd0bfddfc7ab59d3ba3cbe892b2fbb5"
+    },
+    {
+      "path": "mmseg/core/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a68e4b64b152120b0fed49c818f305d77ac3e3d9",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/a68e4b64b152120b0fed49c818f305d77ac3e3d9"
+    },
+    {
+      "path": "mmseg/core/utils/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28882893a53a78dcb7063e51b07273d30dd1c19f",
+      "size": 199,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/28882893a53a78dcb7063e51b07273d30dd1c19f"
+    },
+    {
+      "path": "mmseg/core/utils/dist_util.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3288519d0a8785db12c00da9d48e51de5ce3ba1",
+      "size": 1533,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b3288519d0a8785db12c00da9d48e51de5ce3ba1"
+    },
+    {
+      "path": "mmseg/core/utils/misc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "282bb8d9698ebd19876d849f1e3fc2ee23e2d40d",
+      "size": 419,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/282bb8d9698ebd19876d849f1e3fc2ee23e2d40d"
+    },
+    {
+      "path": "mmseg/datasets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "848a6ed07bc02e1236cb3da9bad15618a0b8239d",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/848a6ed07bc02e1236cb3da9bad15618a0b8239d"
+    },
+    {
+      "path": "mmseg/datasets/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95ba76e45e8e25e9dd6bc157b63f0cf7207fd9d9",
+      "size": 1596,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/95ba76e45e8e25e9dd6bc157b63f0cf7207fd9d9"
+    },
+    {
+      "path": "mmseg/datasets/ade.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db94cebd3bbaed1dfee0f9a80f5a164a862de84f",
+      "size": 8358,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/db94cebd3bbaed1dfee0f9a80f5a164a862de84f"
+    },
+    {
+      "path": "mmseg/datasets/builder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49ee63373a2bf5445855550fdfc71b105a91a076",
+      "size": 7135,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/49ee63373a2bf5445855550fdfc71b105a91a076"
+    },
+    {
+      "path": "mmseg/datasets/chase_db1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cdc8d8d41c6869876fb13d83c1de0d51d4c6e7c",
+      "size": 820,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5cdc8d8d41c6869876fb13d83c1de0d51d4c6e7c"
+    },
+    {
+      "path": "mmseg/datasets/cityscapes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed633d00db33789541284df0d2ec3187d4dd01a3",
+      "size": 8469,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ed633d00db33789541284df0d2ec3187d4dd01a3"
+    },
+    {
+      "path": "mmseg/datasets/coco_stuff.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d089556599a5696c50fd0115077fbc83413061",
+      "size": 6158,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/24d089556599a5696c50fd0115077fbc83413061"
+    },
+    {
+      "path": "mmseg/datasets/custom.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57a20a265aa4ee960197115f8fbc0ccd78dc0717",
+      "size": 18964,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/57a20a265aa4ee960197115f8fbc0ccd78dc0717"
+    },
+    {
+      "path": "mmseg/datasets/dark_zurich.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b6fda6e9e27d9ccb1b6fb2e22aa4340e635a4da",
+      "size": 406,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0b6fda6e9e27d9ccb1b6fb2e22aa4340e635a4da"
+    },
+    {
+      "path": "mmseg/datasets/dataset_wrappers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fb089f9f287f841d0a99f67ab840f28175c87ec",
+      "size": 10339,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1fb089f9f287f841d0a99f67ab840f28175c87ec"
+    },
+    {
+      "path": "mmseg/datasets/drive.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d44fb0da7123eeed7a8e0b932d12e41305a33f22",
+      "size": 810,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d44fb0da7123eeed7a8e0b932d12e41305a33f22"
+    },
+    {
+      "path": "mmseg/datasets/face.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "cbc2345b09952e97b0b60ad6fa584d04ab4b6c6b",
+      "size": 623,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cbc2345b09952e97b0b60ad6fa584d04ab4b6c6b"
+    },
+    {
+      "path": "mmseg/datasets/hrf.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3ea8d79c2a62dd4e9a2e84af35ec4ea1879091",
+      "size": 786,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cf3ea8d79c2a62dd4e9a2e84af35ec4ea1879091"
+    },
+    {
+      "path": "mmseg/datasets/imagenets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77fbb388d0d39c5ca6a2aff2b211b903254645a4",
+      "size": 45305,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/77fbb388d0d39c5ca6a2aff2b211b903254645a4"
+    },
+    {
+      "path": "mmseg/datasets/isaid.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db24f937650634066b69eb2288c506faf6479078",
+      "size": 3283,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/db24f937650634066b69eb2288c506faf6479078"
+    },
+    {
+      "path": "mmseg/datasets/isprs.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f23e1a9b61942361ed0811052700f85e5d0a1a0",
+      "size": 827,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5f23e1a9b61942361ed0811052700f85e5d0a1a0"
+    },
+    {
+      "path": "mmseg/datasets/loveda.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90d654f625a0e5ea381c0fdb1ebb4cc6c921498f",
+      "size": 3349,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/90d654f625a0e5ea381c0fdb1ebb4cc6c921498f"
+    },
+    {
+      "path": "mmseg/datasets/night_driving.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6620586e3f11f56690982568c7761dfa7b3dbf50",
+      "size": 419,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6620586e3f11f56690982568c7761dfa7b3dbf50"
+    },
+    {
+      "path": "mmseg/datasets/pascal_context.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20285d8f5af2839e6b669c5acfc648bd072ed9ee",
+      "size": 5239,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/20285d8f5af2839e6b669c5acfc648bd072ed9ee"
+    },
+    {
+      "path": "mmseg/datasets/pipelines",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6027f5e002926304521953c31ba8e4fa15498bbc",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/6027f5e002926304521953c31ba8e4fa15498bbc"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8256a6fe2f03a381ee62a0271411d5102caf8c43",
+      "size": 952,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8256a6fe2f03a381ee62a0271411d5102caf8c43"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/compose.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30280c1332abc253434ae4e88271d73de2690ecb",
+      "size": 1512,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/30280c1332abc253434ae4e88271d73de2690ecb"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/formating.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6e53bfebe3e76412600361da01c36cb440bafd8",
+      "size": 301,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f6e53bfebe3e76412600361da01c36cb440bafd8"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/formatting.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e057c1b8161148166d17cf339b4c04e3f31bc5f",
+      "size": 9290,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4e057c1b8161148166d17cf339b4c04e3f31bc5f"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/loading.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ccaf7da85d86f5b7f703a4cd468f5454d9822a8",
+      "size": 6171,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6ccaf7da85d86f5b7f703a4cd468f5454d9822a8"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/test_time_aug.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49640879f24167ef7cc9aa63ce880b2da81742df",
+      "size": 5591,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/49640879f24167ef7cc9aa63ce880b2da81742df"
+    },
+    {
+      "path": "mmseg/datasets/pipelines/transforms.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee655f54c11533729d2b866177ddf49fe00a4e76",
+      "size": 48802,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ee655f54c11533729d2b866177ddf49fe00a4e76"
+    },
+    {
+      "path": "mmseg/datasets/potsdam.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2986b8faa02f9633295879a791ed6202e2f29919",
+      "size": 848,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2986b8faa02f9633295879a791ed6202e2f29919"
+    },
+    {
+      "path": "mmseg/datasets/samplers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5ea748b7b4b8dd896b1580088e43d04452aa6058",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/5ea748b7b4b8dd896b1580088e43d04452aa6058"
+    },
+    {
+      "path": "mmseg/datasets/samplers/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da09effaf20fefe1a102277672b98db7d884f002",
+      "size": 134,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/da09effaf20fefe1a102277672b98db7d884f002"
+    },
+    {
+      "path": "mmseg/datasets/samplers/distributed_sampler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f9bf357973e408c8e0c3c32847af9a2a18a7740",
+      "size": 2975,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4f9bf357973e408c8e0c3c32847af9a2a18a7740"
+    },
+    {
+      "path": "mmseg/datasets/stare.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a24d1d9570b710e70e3437f4c33a1c84299c6313",
+      "size": 809,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a24d1d9570b710e70e3437f4c33a1c84299c6313"
+    },
+    {
+      "path": "mmseg/datasets/voc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cec9e3505e5931868869ccebf43263e8883d660",
+      "size": 1178,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3cec9e3505e5931868869ccebf43263e8883d660"
+    },
+    {
+      "path": "mmseg/models",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66eb71545cbde8463fe11909697fc4b5fd7862cf",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/66eb71545cbde8463fe11909697fc4b5fd7862cf"
+    },
+    {
+      "path": "mmseg/models/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7f6d38449669f3ded5cf057cff005054b739ac5",
+      "size": 561,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e7f6d38449669f3ded5cf057cff005054b739ac5"
+    },
+    {
+      "path": "mmseg/models/backbones",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "856a0ecaee66723b7fefc1c2baa80675ce3cd001",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/856a0ecaee66723b7fefc1c2baa80675ce3cd001"
+    },
+    {
+      "path": "mmseg/models/backbones/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794aeff68f8df20390524047a4624c311abf8299",
+      "size": 255,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/794aeff68f8df20390524047a4624c311abf8299"
+    },
+    {
+      "path": "mmseg/models/backbones/convnextv2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78e37408afafff1c74850100a3c78a689417ee05",
+      "size": 19665,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/78e37408afafff1c74850100a3c78a689417ee05"
+    },
+    {
+      "path": "mmseg/models/backbones/resnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8b961d5faed3a25eb09576b1339e5ce18ca9627",
+      "size": 25804,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e8b961d5faed3a25eb09576b1339e5ce18ca9627"
+    },
+    {
+      "path": "mmseg/models/backbones/swin.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48dbdd923c0c00f705fb8b7345751050fbc1ab67",
+      "size": 29916,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/48dbdd923c0c00f705fb8b7345751050fbc1ab67"
+    },
+    {
+      "path": "mmseg/models/builder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e18e4e6430a80434d7cd2a3eed55ea343fccab6",
+      "size": 1335,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5e18e4e6430a80434d7cd2a3eed55ea343fccab6"
+    },
+    {
+      "path": "mmseg/models/decode_heads",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "38293e2eb80ade6cac09a31c9fb08adf5feb8133",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/38293e2eb80ade6cac09a31c9fb08adf5feb8133"
+    },
+    {
+      "path": "mmseg/models/decode_heads/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e06ade103b176e35db6d70f8dc6ad13258202fdb",
+      "size": 203,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e06ade103b176e35db6d70f8dc6ad13258202fdb"
+    },
+    {
+      "path": "mmseg/models/decode_heads/decode_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde6e8bc7b61eb5b06237f514469d904d46fe42e",
+      "size": 13248,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bde6e8bc7b61eb5b06237f514469d904d46fe42e"
+    },
+    {
+      "path": "mmseg/models/decode_heads/fcn_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e27be6923931ae9e63302ed770b95f0b7d47fc07",
+      "size": 3049,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e27be6923931ae9e63302ed770b95f0b7d47fc07"
+    },
+    {
+      "path": "mmseg/models/decode_heads/nl_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30f1875d6fdc1c658193fdcc08f84b156792303e",
+      "size": 2203,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/30f1875d6fdc1c658193fdcc08f84b156792303e"
+    },
+    {
+      "path": "mmseg/models/decode_heads/vw_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "720c796e00819bb77f1a4e9203fa3479b8a394ab",
+      "size": 17988,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/720c796e00819bb77f1a4e9203fa3479b8a394ab"
+    },
+    {
+      "path": "mmseg/models/losses",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37f50ac59de26dd474d832057f96b4a53307aa71",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/37f50ac59de26dd474d832057f96b4a53307aa71"
+    },
+    {
+      "path": "mmseg/models/losses/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d54e2d31c71b875a61776ab65bff96072d302359",
+      "size": 671,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d54e2d31c71b875a61776ab65bff96072d302359"
+    },
+    {
+      "path": "mmseg/models/losses/accuracy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d9e2d7701088adadd5b6bb71c718c986b87a066",
+      "size": 3618,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1d9e2d7701088adadd5b6bb71c718c986b87a066"
+    },
+    {
+      "path": "mmseg/models/losses/cross_entropy_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f62788d475567660793d486325a31cfa27e91572",
+      "size": 11998,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f62788d475567660793d486325a31cfa27e91572"
+    },
+    {
+      "path": "mmseg/models/losses/dice_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a294bc2b1cca9b5b076b4dda55a5f8830cb5e89d",
+      "size": 4928,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a294bc2b1cca9b5b076b4dda55a5f8830cb5e89d"
+    },
+    {
+      "path": "mmseg/models/losses/focal_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd43ce5a325d13a68a0f7e267993ae270847e758",
+      "size": 15011,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cd43ce5a325d13a68a0f7e267993ae270847e758"
+    },
+    {
+      "path": "mmseg/models/losses/lovasz_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bb0fad3931ea7d6140beca8b32a09379fbd7670",
+      "size": 12223,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2bb0fad3931ea7d6140beca8b32a09379fbd7670"
+    },
+    {
+      "path": "mmseg/models/losses/tversky_loss.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ad14f783c91ee0c88deb7e61afe0f542c3bb735",
+      "size": 4838,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4ad14f783c91ee0c88deb7e61afe0f542c3bb735"
+    },
+    {
+      "path": "mmseg/models/losses/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621f57c746c4de0abc3ad7a3c2ad35ef65c2fe32",
+      "size": 3945,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/621f57c746c4de0abc3ad7a3c2ad35ef65c2fe32"
+    },
+    {
+      "path": "mmseg/models/necks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fae68ee58c627276be1c9b2f7bc2dce034834db0",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/fae68ee58c627276be1c9b2f7bc2dce034834db0"
+    },
+    {
+      "path": "mmseg/models/necks/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff03186a92b78f942e79cff9eec9f5e2784c359a",
+      "size": 326,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ff03186a92b78f942e79cff9eec9f5e2784c359a"
+    },
+    {
+      "path": "mmseg/models/necks/featurepyramid.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82a00ceb1c4fa792538143f7af86b957822cce4d",
+      "size": 2417,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/82a00ceb1c4fa792538143f7af86b957822cce4d"
+    },
+    {
+      "path": "mmseg/models/necks/fpn.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6997de9d4428a0625241b55c6d509afd8e2b515a",
+      "size": 9238,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6997de9d4428a0625241b55c6d509afd8e2b515a"
+    },
+    {
+      "path": "mmseg/models/necks/ic_neck.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5d81cef8e16bd82f11c5ed35c04564a702b667d",
+      "size": 5360,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a5d81cef8e16bd82f11c5ed35c04564a702b667d"
+    },
+    {
+      "path": "mmseg/models/necks/jpu.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cc6b9f428911a48a7fe3f1f2913812e45e4737e",
+      "size": 5079,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3cc6b9f428911a48a7fe3f1f2913812e45e4737e"
+    },
+    {
+      "path": "mmseg/models/necks/mla_neck.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1513e296daaedf83bea23ab2c168fb63482bed23",
+      "size": 3873,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1513e296daaedf83bea23ab2c168fb63482bed23"
+    },
+    {
+      "path": "mmseg/models/necks/multilevel_neck.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5151f8762de46ae3e41da8f9683ee8df6f70711e",
+      "size": 2716,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5151f8762de46ae3e41da8f9683ee8df6f70711e"
+    },
+    {
+      "path": "mmseg/models/segmentors",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a045cd1298a3c7e08628258c430d93dd0970719f",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/a045cd1298a3c7e08628258c430d93dd0970719f"
+    },
+    {
+      "path": "mmseg/models/segmentors/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "387c858bd7a4e1e222db0fe99d85f4728ff48f21",
+      "size": 255,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/387c858bd7a4e1e222db0fe99d85f4728ff48f21"
+    },
+    {
+      "path": "mmseg/models/segmentors/base.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3beeb3871ec0213203a6915eaa56e3e398209c2",
+      "size": 11537,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c3beeb3871ec0213203a6915eaa56e3e398209c2"
+    },
+    {
+      "path": "mmseg/models/segmentors/cascade_encoder_decoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9a9127a6d1d7b3aaecfa60d165dc60faaf2fe07",
+      "size": 3373,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e9a9127a6d1d7b3aaecfa60d165dc60faaf2fe07"
+    },
+    {
+      "path": "mmseg/models/segmentors/encoder_decoder.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0ce8dfefaf6cd48aca290b41d623695935aaf99",
+      "size": 12600,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e0ce8dfefaf6cd48aca290b41d623695935aaf99"
+    },
+    {
+      "path": "mmseg/models/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a7225d1def5987abe6314653dea4bd3c2b70dbe6",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/a7225d1def5987abe6314653dea4bd3c2b70dbe6"
+    },
+    {
+      "path": "mmseg/models/utils/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d8329021bc45dffb076751351bb0b44f56464f0",
+      "size": 677,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6d8329021bc45dffb076751351bb0b44f56464f0"
+    },
+    {
+      "path": "mmseg/models/utils/embed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09eb067b9ba2bb74e897f72a8f0042ddc780f002",
+      "size": 12019,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/09eb067b9ba2bb74e897f72a8f0042ddc780f002"
+    },
+    {
+      "path": "mmseg/models/utils/inverted_residual.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9cda76822a45baa0cbd27c98f1e7196e1e26e9a",
+      "size": 7162,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c9cda76822a45baa0cbd27c98f1e7196e1e26e9a"
+    },
+    {
+      "path": "mmseg/models/utils/make_divisible.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed42c2eeea2a6aed03a0be5516b8d1ef1139e486",
+      "size": 1279,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/ed42c2eeea2a6aed03a0be5516b8d1ef1139e486"
+    },
+    {
+      "path": "mmseg/models/utils/res_layer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe7169caadda6b0f677a885b811a7f2967918c57",
+      "size": 3484,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fe7169caadda6b0f677a885b811a7f2967918c57"
+    },
+    {
+      "path": "mmseg/models/utils/se_layer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16f52aa5c03b982c0d5f9ab9f145f48515a7ffa2",
+      "size": 2151,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/16f52aa5c03b982c0d5f9ab9f145f48515a7ffa2"
+    },
+    {
+      "path": "mmseg/models/utils/self_attention_block.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc0c4ebf40afcabca622b32bcf571df211cea7d5",
+      "size": 6441,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bc0c4ebf40afcabca622b32bcf571df211cea7d5"
+    },
+    {
+      "path": "mmseg/models/utils/shape_convert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cce1e220b645d4b02df1ec2d9ed3137c8acba707",
+      "size": 3589,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cce1e220b645d4b02df1ec2d9ed3137c8acba707"
+    },
+    {
+      "path": "mmseg/models/utils/up_conv_block.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8396d9c2cc77135946ae4b43620e7b583915421",
+      "size": 4016,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d8396d9c2cc77135946ae4b43620e7b583915421"
+    },
+    {
+      "path": "mmseg/ops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5ec3b468ccc811b21e99c76ed655c76209129ccf",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/5ec3b468ccc811b21e99c76ed655c76209129ccf"
+    },
+    {
+      "path": "mmseg/ops/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc075cd4eb7af7a8d2ad146233d9d5973e7f036d",
+      "size": 164,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bc075cd4eb7af7a8d2ad146233d9d5973e7f036d"
+    },
+    {
+      "path": "mmseg/ops/encoding.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f397cc54e84feb6a9979c767d8602601d5613542",
+      "size": 2836,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f397cc54e84feb6a9979c767d8602601d5613542"
+    },
+    {
+      "path": "mmseg/ops/wrappers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcababd51c1f3f61efb73d514cdb14ee66767cb4",
+      "size": 1874,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bcababd51c1f3f61efb73d514cdb14ee66767cb4"
+    },
+    {
+      "path": "mmseg/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b5c58e18ce424b41b65468c49ecd649961bf322c",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/b5c58e18ce424b41b65468c49ecd649961bf322c"
+    },
+    {
+      "path": "mmseg/utils/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3ef4b355c437ffbc230a07b3bbce34d5ddd745a",
+      "size": 414,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e3ef4b355c437ffbc230a07b3bbce34d5ddd745a"
+    },
+    {
+      "path": "mmseg/utils/collect_env.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3379ecb06bb059f2694c7ce9e1f10fa6c4f938b9",
+      "size": 484,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3379ecb06bb059f2694c7ce9e1f10fa6c4f938b9"
+    },
+    {
+      "path": "mmseg/utils/logger.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cb3c78d6da0d6c850a4603a255ecdea93b15d2b",
+      "size": 947,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0cb3c78d6da0d6c850a4603a255ecdea93b15d2b"
+    },
+    {
+      "path": "mmseg/utils/misc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd1b6b163c21ed8ef071a97f42b7fd8997e78215",
+      "size": 1436,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bd1b6b163c21ed8ef071a97f42b7fd8997e78215"
+    },
+    {
+      "path": "mmseg/utils/set_env.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf184539918e05a26997b5239a361e5283e98443",
+      "size": 2311,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bf184539918e05a26997b5239a361e5283e98443"
+    },
+    {
+      "path": "mmseg/utils/util_distribution.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16651c225ab177991aea02a6f34cb3a054be89de",
+      "size": 2766,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/16651c225ab177991aea02a6f34cb3a054be89de"
+    },
+    {
+      "path": "mmseg/version.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6f06467ba574f8f3b821c189b9eb99f0508726f",
+      "size": 502,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c6f06467ba574f8f3b821c189b9eb99f0508726f"
+    },
+    {
+      "path": "offset_confidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "079ac2688b3df3304d9fadc6bafc47f436bdcf6b",
+      "size": 5045,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/079ac2688b3df3304d9fadc6bafc47f436bdcf6b"
+    },
+    {
+      "path": "offset_emi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0529a6a43bf16c2c34e4bb0c2f2bb71e2cf74b4",
+      "size": 54651,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d0529a6a43bf16c2c34e4bb0c2f2bb71e2cf74b4"
+    },
+    {
+      "path": "offset_instance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11afab0d9f77981d252397feabf495bc19bb8f04",
+      "size": 2811,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/11afab0d9f77981d252397feabf495bc19bb8f04"
+    },
+    {
+      "path": "offset_instance_check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7a55ebd49e7f60e8dd4c2c460341cb518c3f1d7",
+      "size": 23454,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a7a55ebd49e7f60e8dd4c2c460341cb518c3f1d7"
+    },
+    {
+      "path": "offset_tensor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf0f70881f184133792161e76598ed147ae26b09",
+      "size": 19551,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cf0f70881f184133792161e76598ed147ae26b09"
+    },
+    {
+      "path": "original_tensor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32b02e432bc615c462b8da0c629e89f4772eb3fa",
+      "size": 19631,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/32b02e432bc615c462b8da0c629e89f4772eb3fa"
+    },
+    {
+      "path": "pot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f6412c16e872f79c9966650616d65e4926cb95a",
+      "size": 586647,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6f6412c16e872f79c9966650616d65e4926cb95a"
+    },
+    {
+      "path": "potsdam_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500548a6c36a850181ff2288915222066e4c8e5c",
+      "size": 4667,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/500548a6c36a850181ff2288915222066e4c8e5c"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "363565023028f2c28ef2c0c4e880ac1df4decb43",
+      "size": 162,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/363565023028f2c28ef2c0c4e880ac1df4decb43"
+    },
+    {
+      "path": "shifted_tensor.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1817a323bc726c605be522959ab8fe7e61c75342",
+      "size": 26591,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/1817a323bc726c605be522959ab8fe7e61c75342"
+    },
+    {
+      "path": "smoke_test_offset_v3.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbb6997e6fae37f60a22cb148ddaec3651fff2ca",
+      "size": 1048,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/cbb6997e6fae37f60a22cb148ddaec3651fff2ca"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49291ab8e5725fba0df2a4a28b1bdc0e625554f2",
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/trees/49291ab8e5725fba0df2a4a28b1bdc0e625554f2"
+    },
+    {
+      "path": "tools/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tools/alignment.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "020398552d3aca0913e31ed91f5e5ef4b22c2bce",
+      "size": 39243,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/020398552d3aca0913e31ed91f5e5ef4b22c2bce"
+    },
+    {
+      "path": "tools/cfg.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8036e04ec0847ba41fd39c16a4557e2e243c6c2",
+      "size": 2067,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/c8036e04ec0847ba41fd39c16a4557e2e243c6c2"
+    },
+    {
+      "path": "tools/embed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09eb067b9ba2bb74e897f72a8f0042ddc780f002",
+      "size": 12019,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/09eb067b9ba2bb74e897f72a8f0042ddc780f002"
+    },
+    {
+      "path": "tools/loveda_mask_convert.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c4c6cf1b2b89e39ad76623c792134ded951728c",
+      "size": 2899,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/4c4c6cf1b2b89e39ad76623c792134ded951728c"
+    },
+    {
+      "path": "tools/metric.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ac39ed337b8b167209ebb90e105bf3fd5a897c9",
+      "size": 3267,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/9ac39ed337b8b167209ebb90e105bf3fd5a897c9"
+    },
+    {
+      "path": "tools/misc.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da744832a568428a109697cf8ad0d5a3f30f3373",
+      "size": 4450,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/da744832a568428a109697cf8ad0d5a3f30f3373"
+    },
+    {
+      "path": "tools/modules.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1f0cc3fade5da02b5348d8f81b93b9fda18dd41",
+      "size": 494,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d1f0cc3fade5da02b5348d8f81b93b9fda18dd41"
+    },
+    {
+      "path": "tools/offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf56368d917fb07c4fb5b6bf733b2e60d3c78b84",
+      "size": 10093,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/bf56368d917fb07c4fb5b6bf733b2e60d3c78b84"
+    },
+    {
+      "path": "tools/potsdam_patch_split.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0337da1ad4179df4471b043d46608947062f0a63",
+      "size": 12958,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0337da1ad4179df4471b043d46608947062f0a63"
+    },
+    {
+      "path": "tools/sampler.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2e20d193a7ee3306c10d1c527315c1b00657a64",
+      "size": 3677,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/a2e20d193a7ee3306c10d1c527315c1b00657a64"
+    },
+    {
+      "path": "tools/uavid_patch_split.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f005394d839d778e501244bfabcee59d05be5c",
+      "size": 8013,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/b1f005394d839d778e501244bfabcee59d05be5c"
+    },
+    {
+      "path": "tools/uda.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbcf324fb82febeea4e52080e7104786b47f2257",
+      "size": 260,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fbcf324fb82febeea4e52080e7104786b47f2257"
+    },
+    {
+      "path": "tools/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc55825217bae757aa858a11df66962abd0d5e20",
+      "size": 6603,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fc55825217bae757aa858a11df66962abd0d5e20"
+    },
+    {
+      "path": "tools/vaihingen_patch_split.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a817a7824be51f3f2a19c6f05a91268a56e7cdb",
+      "size": 12887,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8a817a7824be51f3f2a19c6f05a91268a56e7cdb"
+    },
+    {
+      "path": "tools/visual.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df5dde968f2c90e95409fdd760c79b287151da51",
+      "size": 15224,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/df5dde968f2c90e95409fdd760c79b287151da51"
+    },
+    {
+      "path": "train_advent.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee13cda205feb50299c754679feca605f0c13a3",
+      "size": 13128,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2ee13cda205feb50299c754679feca605f0c13a3"
+    },
+    {
+      "path": "train_advent_emd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fc8a4d3545f9b3012a3d438143fec04531286fd",
+      "size": 13773,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2fc8a4d3545f9b3012a3d438143fec04531286fd"
+    },
+    {
+      "path": "train_emd.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fb6ca293f847916be61f5e5281b4823e8d82303",
+      "size": 9747,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/3fb6ca293f847916be61f5e5281b4823e8d82303"
+    },
+    {
+      "path": "train_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "324928cfd58d84e6ad81d861f66bc8085924f99a",
+      "size": 6693,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/324928cfd58d84e6ad81d861f66bc8085924f99a"
+    },
+    {
+      "path": "train_offset_instance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51d5729d7e29012820380af4dddcf37918475850",
+      "size": 8586,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/51d5729d7e29012820380af4dddcf37918475850"
+    },
+    {
+      "path": "train_offset_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cb59d40c0849263f92ee134dc9820bd6a16e6a8",
+      "size": 10933,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/2cb59d40c0849263f92ee134dc9820bd6a16e6a8"
+    },
+    {
+      "path": "train_offset_v3.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4bf8e1aa64e49a6425420e87bd4571fd8d454bc",
+      "size": 22833,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/f4bf8e1aa64e49a6425420e87bd4571fd8d454bc"
+    },
+    {
+      "path": "train_offset_v4.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a9b0598c8aa0f1ea00ce566a35a3d3ed0b0c541",
+      "size": 17907,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/5a9b0598c8aa0f1ea00ce566a35a3d3ed0b0c541"
+    },
+    {
+      "path": "train_offset_v5.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3db9bd2e55d749baabe03fc86b542687aa5e241",
+      "size": 8590,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/e3db9bd2e55d749baabe03fc86b542687aa5e241"
+    },
+    {
+      "path": "train_offsetnet.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d36742c53d4ca83c2c19c0e6625c8b6ac18ccf",
+      "size": 8932,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d6d36742c53d4ca83c2c19c0e6625c8b6ac18ccf"
+    },
+    {
+      "path": "train_seg_deeplab.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80a751e6a35085186379c8411a2c95148c4a0165",
+      "size": 6953,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/80a751e6a35085186379c8411a2c95148c4a0165"
+    },
+    {
+      "path": "train_seg_unetformer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd87c6691c85ea74d8b6f6f58dce9b3ce879222",
+      "size": 6852,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/fdd87c6691c85ea74d8b6f6f58dce9b3ce879222"
+    },
+    {
+      "path": "train_supervision.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9216cad625b020674caa86942d43848b6babcb5",
+      "size": 7208,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/d9216cad625b020674caa86942d43848b6babcb5"
+    },
+    {
+      "path": "vai.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8461c8672dab614c79782d300c997a02936389aa",
+      "size": 466025,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/8461c8672dab614c79782d300c997a02936389aa"
+    },
+    {
+      "path": "vaihingen_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abf94034215ce909daa90a3bce91156db1223fe0",
+      "size": 4656,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/abf94034215ce909daa90a3bce91156db1223fe0"
+    },
+    {
+      "path": "view_offset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0468764638dc65af8c7f02440a2c3082eef3de0d",
+      "size": 2323,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/0468764638dc65af8c7f02440a2c3082eef3de0d"
+    },
+    {
+      "path": "view_offset_ablation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "794ae859bb273d5795ca752c654ac6fdd759d9a2",
+      "size": 19831,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/794ae859bb273d5795ca752c654ac6fdd759d9a2"
+    },
+    {
+      "path": "view_seg_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "765648ee22095235415c988f7dc13a67f90de6d6",
+      "size": 13641,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/765648ee22095235415c988f7dc13a67f90de6d6"
+    },
+    {
+      "path": "view_self-alignment.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d0df75e761325fa1a9b256f38b26c816dd426d8",
+      "size": 11679,
+      "url": "https://api.github.com/repos/dayunyan/OMAF-Building-Alignment/git/blobs/6d0df75e761325fa1a9b256f38b26c816dd426d8"
+    }
+  ],
+  "truncated": false
+}

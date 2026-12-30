@@ -1,0 +1,4619 @@
+
+
+
+
+
+
+Correcting rural building annotations in OpenStreetMap using convolutional neural networks
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+    // Pre-apply spinout-banner dismissal here, before the banner paints, so it
+    // never flashes in only to be hidden later by the deferred arxiv-header.js.
+    // Key matches arxiv-header.js: "arxiv-banner-dismissed:" + data-banner-name.
+    if (localStorage.getItem('arxiv-banner-dismissed:spinout-nonprofit')) {
+      document.documentElement.setAttribute("data-banner-dismissed", "");
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Banner pre-dismissal (set above before paint -> no flash-then-hide) and
+     reading-mode chrome hiding. */
+  html[data-banner-dismissed] .ds-announcement { display: none; }
+  html[data-reading-mode="enabled"] .ds-announcement,
+  html[data-reading-mode="enabled"] .ds-site-footer { display: none; }
+  /* Print keeps the reader header's logo, not its controls: the theme's own print rule
+     (header, nav { display: none }) sits in a layer that its header layer outranks. */
+  @media print { .arxiv-html-header .html-header-nav { display: none; } }
+  /* Keep the announcement text dark on the Open-Blue band in both colour themes
+     (otherwise it inherits the paper's warm-wash text in dark mode and washes out). */
+  .ds-announcement-text { color: var(--arxiv-ink, #1c1a17); }
+
+
+
+
+
+
+
+
+
+
+  
+
+    
+
+      
+Report GitHub Issue
+
+      
+×
+
+    
+
+
+    
+
+      
+Title:
+
+      
+
+
+      
+Content selection saved. Describe the issue below:
+
+
+      
+Description:
+
+      
+
+    
+
+
+    
+
+      
+Submit without GitHub
+
+      
+Submit in GitHub
+
+    
+
+  
+
+
+
+    
+
+    
+arXiv is now an independent nonprofit!
+
+    
+Learn more
+
+    
+×
+
+  
+
+
+
+
+  
+
+    
+
+      
+Back to arXiv
+
+    
+
+  
+
+  
+
+  
+
+    
+Why HTML?
+
+    
+
+      
+
+        
+
+      
+
+      
+Report Issue
+
+    
+
+    
+
+      
+
+        
+
+        
+
+      
+
+      
+Back to Abstract
+
+    
+
+    
+
+    
+
+      
+
+        
+
+      
+
+      
+Download PDF
+
+    
+
+    
+
+      
+
+        
+
+        
+
+      
+
+    
+
+    
+
+    
+
+      
+
+        
+
+      
+
+    
+
+    
+
+    
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+      
+
+        
+
+          
+
+          
+
+        
+
+      
+
+    
+
+  
+
+
+
+
+
+
+
+
+Abstract
+
+
+1 
+Introduction
+
+
+2 
+Methodology
+
+
+
+
+2.1 
+Computing building probability maps
+
+
+2.2 
+Aligning OSM rural building annotations
+
+
+2.3 
+Removing incorrect building annotations
+
+
+2.4 
+Add new building annotations
+
+
+
+
+3 
+Data and experimental setup
+
+
+
+
+3.1 
+Datasets
+
+
+3.2 
+Model setup and evaluation procedures
+
+
+
+
+4 
+Results
+
+
+
+
+4.1 
+Numerical results
+
+
+4.2 
+Analysis of shape priors
+
+
+4.3 
+Visual comparisons
+
+
+
+
+4.3.1 
+Alignment of footprints
+
+
+4.3.2 
+Including footprint removals and additions
+
+
+
+
+
+
+5 
+Conclusion
+
+
+References
+
+
+
+
+
+
+
+
+
+  
+
+    License: arXiv.org perpetual non-exclusive license
+  
+
+  
+
+arXiv:1901.08190v1 [cs.CV] 24 Jan 2019
+
+
+
+
+
+
+Correcting rural building annotations in OpenStreetMap using convolutional neural networks
+
+
+Journal: 
+ISPRS Journal of Photogrammetry and Remote Sensing
+
+
+
+
+
+
+John E. Vargas-Muñoz
+
+
+
+Address: 
+Laboratory of Image Data Science, Institute of Computing, University of Campinas, Campinas, Brazil
+
+
+
+  
+
+
+Sylvain Lobry
+
+
+
+Address: 
+Laboratory of Geo-information Science and Remote Sensing, Wageningen University & Research, the Netherlands
+
+
+
+  
+
+
+
+
+Alexandre X. Falcão
+
+
+
+Address: 
+Laboratory of Image Data Science, Institute of Computing, University of Campinas, Campinas, Brazil
+
+
+
+  
+
+
+Devis Tuia
+
+
+
+Address: 
+Laboratory of Geo-information Science and Remote Sensing, Wageningen University & Research, the Netherlands
+
+
+
+
+Abstract
+
+    
+
+This is the pre-acceptance version, to read the final version published in the ISPRS Journal of Photogrammetry and Remote Sensing, please go to: 
+https://doi.org/10.1016/j.isprsjprs.2018.11.010
+
+    
+
+Rural building mapping is paramount to support demographic studies and plan actions in response to crisis that affect those areas. Rural building annotations exist in OpenStreetMap (OSM), but their quality and quantity are not sufficient for training models that can create accurate rural building maps. The problems with these annotations essentially fall into three categories: (i) most commonly, many annotations are geometrically misaligned with the updated imagery; (ii) some annotations do not correspond to buildings in the images (they are misannotations or the buildings have been destroyed); and (iii) some annotations are missing for buildings in the images (the buildings were never annotated or were built between subsequent image acquisitions). First, we propose a method based on Markov Random Field (MRF) to align the buildings with their annotations. The method maximizes the correlation between annotations and a building probability map while enforcing that nearby buildings have similar alignment vectors. Second, the annotations with no evidence in the building probability map are removed. Third, we present a method to detect non-annotated buildings with predefined shapes and add their annotation. The proposed methodology shows considerable improvement in accuracy of the OSM annotations for two regions of Tanzania and Zimbabwe, being more accurate than state-of-the-art baselines.
+
+  
+
+
+
+
+
+Keywords: 
+
+Very high resolution mapping; convolutional neural networks; shape priors; OpenStreetMap; volunteered geographical information; update of vector maps.
+
+
+
+
+
+
+1 
+Introduction
+
+
+
+
+
+The amount of publicly available mapping information in web services, like Google Maps and OpenStreetMap (OSM), is large, covering great part of the existing human settlements in the world. Although mapping information of buildings and several other man-made structures are largely available for urban areas, a significant amount of rural buildings is not mapped in any of the aforementioned systems. Rural building mapping information is important to assist demographic studies and help Non-Governmental Organizations to plan actions in response to crises 
+1
+1
+
+            
+1
+
+            
+            
+            
+          
+https://www.missingmaps.org/
+. There is therefore a need for creating (or at least updating) urban footprint vector databases in rural areas.
+
+
+
+
+
+
+Several works in the literature have approached this problem as the one of detecting buildings in remote sensing images using shape, color, edge, and texture knowledge-based features 
+[
+1
+, 
+2
+]
+. More recently, Convolutional Neural Networks (CNNs, for a review in remote sensing see 
+[
+3
+]
+) in combination with other image processing methods have been used to detect and delineate buildings in urban areas with successful results 
+[
+4
+, 
+5
+, 
+6
+]
+. Most commonly, the pixel (or region) level detections are merged into vectorial shapes in a post-processing step. In 
+[
+7
+]
+, a CNN model was proposed to avoid this postprocessing step: vector footprints of buildings are learned directly, by defining the building outline definition as an active contour model, whose parameters are learned with a CNN. The investigation of building detection using deep learning is a field of growing interest, also supported by recent data processing competitions in this direction, e.g. DeepGlobe 
+[
+8
+]
+.
+
+
+
+
+
+
+Irrespectively of the strategy chosen, the main drawback of using CNN methods in remote sensing is the need of large amount of labeled data for training. In recent research, OSM annotations have been used as repositories of large labeled data collections. In GIScience, this source of data has proven to be very powerful, and several works have proposed methods to automatically predict attributes of OSM objects. For example in 
+[
+9
+]
+, the authors proposed a methodology for automatic prediction of street labels (e.g., motorway and residential). In 
+[
+10
+]
+, authors proposed a method using geometrical properties of the OSM annotation polygons to predict the types of buildings (e.g., residential, industrial and commercial). In 
+[
+11
+]
+, OSM data was used to improve robot navigation for autonomous driving and in 
+[
+12
+]
+ OSM data was used for 3D building modeling, allowing visualization of indoor and outdoor environments in 3D maps. Authors in 
+[
+13
+]
+ use Google Street View pictures to predict the landuse of the footprints. They use OSM annotations as labels to train a deep learning model. Within the remote sensing building segmentation field, OSM annotations of urban areas have been recently used in 
+[
+14
+]
+ and 
+[
+15
+]
+ as label information to perform semantic segmentation of buildings and roads. The INRIA building detection challenge uses corrected OSM footprints as labels 
+[
+16
+]
+.
+
+
+
+
+
+
+Despite the appeal of using OSM data for training deep learning models, the quality of these data is uneven.
+Usually CNNs trained with this type of reference data can learn to predict the location of the object but not the exact object extent 
+[
+4
+]
+.
+Several works proposed methods that can be useful to improve the quality of the OSM data, both for attribute classification and positional inaccuracies. Authors in 
+[
+17
+]
+ detect errors in OSM annotations of roads using patterns extracted from GPS tracking data. For instance, indoor corridors wrongly classified as tunnels can be detected using tracked trajectories of cars and pedestrians.
+In 
+[
+18
+]
+, distance, directional, and topological relationship of OSM objects are used to detect inconsistencies.
+
+
+
+
+
+
+OSM has gathered and made publicly available large amounts of building annotation data. But if the quality of OSM data has been judged sufficient for urban areas 
+[
+19
+]
+, the same does not hold in rural areas, especially because of the lower update rate and the drop in the number of volunteers out of cities. By analyzing available OSM data in rural areas, we observed that the annotations performed by the volunteers suffer from three main issues, mostly due to infrequent imagery updates and incomplete/inaccurate volunteer annotations 
+[
+17
+, 
+20
+]
+:
+
+
+
+
+
+
+
+
+(a)
+ 
+
+
+
+the locations of building annotations might be inaccurate: building footprints are often present, but displaced on the image plane by up to 
+9
+9
+ meters. These displacements are often due to the fact that the image used to digitize the footprint does not correspond to the image being used for analysis. Two examples of misalignments are given in Figure 
+1
+;
+
+
+
+
+(b)
+ 
+
+
+
+some annotations do not correspond to buildings in the imagery: in this case, some buildings might have been demolished, or simply the annotations by the volunteers are erroneous 
+[
+21
+]
+;
+
+
+
+
+(c)
+ 
+
+
+
+some objects that appear in the imagery are not present in the annotation dataset: in this case, some buildings might have been missed by the volunteers or new buildings might have been built in between the two image acquisitions.
+
+
+
+
+
+
+
+
+
+
+In order to deal with inaccurate reference building
+data, the authors in 
+[
+4
+]
+ propose a loss function to reduce the effect of this problem, while the authors in 
+[
+22
+]
+ use a Recurrent Neural Network to improve the classification maps with a small set of perfectly and manually annotated data. However, as mentioned above, for rural buildings the problem of inaccurate annotations is more severe, since buildings are smaller and scarcer than urban buildings in OSM 
+[
+23
+]
+. As one can see in Figure 
+1
+, there exists considerable overlapping areas between urban buildings and the misaligned OSM annotations, while some rural buildings in the image and the OSM annotations do not overlap.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(a) Urban buildings
+
+
+(b) Rural buildings
+
+
+
+
+
+
+Figure 1: 
+Misaligned OSM building annotations (in orange) superimposed on the imagery obtained from Bing maps: a) For urban building misaligned annotations, there is a considerable overlap with the object in the imagery; b) For the case of rural building misaligned annotations, some buildings in the imagery and their corresponding annotations do not overlap.
+
+
+
+
+
+
+In this work, we propose a methodology to correct OSM rural building annotations. We tackle the three problems above simultaneously, with a three-stage strategy based on the predictions of a fully convolutional deep learning model that estimates the likelihood of presence of buildings.
+
+
+
+
+
+
+
+
+(i)
+ 
+
+
+
+First, we propose a method to align buildings and their annotations based on Markov Random Field (MRF) 
+[
+24
+]
+. We make the hypothesis that alignment errors can be fixed by simply translating the annotations themselves, since we observed that this type of error is the most frequent in rural areas (see Figure 
+1
+(b)). MRFs have been successfully applied to solve registration problems in several image domains 
+[
+25
+, 
+26
+, 
+27
+]
+. Our MRF-based method maximizes the correlation between OSM annotations and a predicted building probability map, while enforcing that nearby buildings have similar alignment vectors (shift correction vectors). Usually, rural buildings appear in small groups with the same alignment errors (as a given area is annotated on one image by the same volunteer, this whole area will present a similar misalignment when the imagery is updated). For this reason we use nearby rural buildings as nodes of a small MRF graph. The method then computes a single alignment vector for all the buildings in each small group of rural buildings.
+
+
+
+
+(ii)
+ 
+
+
+
+Second, the OSM annotations with no evidence in the previously computed building probability map are removed. For each OSM annotation, we compute the mean building probability value of the pixels contained in the aligned annotations. If the computed values are smaller than a threshold 
+[
+28
+]
+, we remove the OSM annotations.
+
+
+
+
+(iii)
+ 
+
+
+
+Third, we present a CNN-based method for adding new building annotations. Since the variety of rural building shapes and sizes is very small as compared to the ones of urban buildings, the CNN estimates one of 18 commonly appearing rural building shapes for each non-annotated building.
+
+
+
+
+
+
+
+
+
+
+In Section 
+2
+ we present the proposed methodology to correct OSM rural building annotations. Section 
+3
+ shows the dataset and the setup of our experiments and Section 
+4
+ compares the results of our proposed method with other baseline methods. Section 
+5
+ concludes the paper.
+
+
+
+
+
+
+Figure 2: 
+Proposed methodology to correct OSM rural building annotations: a) predict a building probability map from an aerial image using a CNN trained for per-pixel classification; b) correct alignment errors in the OSM annotations using a MRF-based method and a building probability map; c) remove OSM annotations based on the aligned annotations, a building probability map, and a thresholding method; d) add new annotations selected from a set of candidates obtained by a CNN that predicts rural buildings with predefined shapes.
+
+
+
+
+
+
+
+
+2 
+Methodology
+
+
+
+
+
+Our methodology to correct OSM annotations of rural buildings requires a fully convolutional neural network (CNN) model trained to generate a building probability map for the overhead image (Figure 
+2
+a): this method is detailed in Section 
+2.1
+. Once this classifier is trained, the building correction module consists of three main tasks, as described in Section 
+1
+. Figures 
+2
+b-d illustrate them, from top to bottom. In sections 
+2.2
+ to 
+2.4
+ we detail these methods.
+
+
+
+
+
+
+2.1 
+Computing building probability maps
+
+
+
+
+
+In order to correct OSM rural building annotations, we use a building probability map obtained by a CNN model that performs pixel classification. In this work we use a CNN model based on 
+[
+29
+]
+ that is trained on a small set of manually verified/corrected rural building OSM annotations. The CNN model performs four convolutional blocks (convolution followed by spatial pooling, non-linear activation and batch normalization operations) but, differently from 
+[
+29
+]
+ that uses deconvolutions to upsample the feature map, we apply the concept of hypercolumns 
+[
+30
+]
+ to perform pixel classification. We modified the original hypercolumn model in the same way as for the baselines of 
+[
+31
+]
+: the hypercolumns are obtained by upsampling the outputs of previous convolutions to the size of the input image using bilinear interpolation. This makes the training of the CNN more efficient and with similar performance. These activations are then stacked to a single tensor which is used to train a Multi-layer Perceptron classifier to perform pixel classification. The architecture of the described CNN is presented in Figure 
+2
+a, while the details of the specific architecture are presented in Section 
+3
+.
+
+
+
+
+
+
+Figure 3: 
+Neighboring system of the proposed MRF method. Groups of rural buildings are used as nodes of the MRF graph.
+
+
+
+
+
+
+
+
+
+2.2 
+Aligning OSM rural building annotations
+
+
+
+
+
+The building registration problem is considered as the problem of aligning the vector shapes from OSM to the predictions of the CNN (Figure 
+2
+b). Such alignment is performed by estimating alignment vectors, basically shifting every OSM polygon to an area of high building probability in the CNN map.
+
+
+
+
+
+
+In order to compute these alignment vectors, we need to measure how well a given shift performs. To this end, we use the correlation between the aligned annotations and the building probability map obtained previously using the image on which the annotations need to be registered.
+Making the hypothesis that rural buildings are gathered in small groups where each building has the same misalignment error, we align groups of buildings instead of individual buildings. This reduces greatly the computational load and is numerically more effective (see the results Section 
+4
+). Moreover, using groups of buildings instead of single ones makes the results less dependent on the quality of the building probability map.
+
+
+
+
+
+
+Additionally, we observed that nearby groups of buildings have similar registration errors. Based on this observation, we build our building registration module on a MRF model using this prior together with the evidence provided by the building probability map. Our method aims at finding the alignment vectors 
+𝐝
+=
+{
+d
+0
+,
+d
+1
+,
+…
+,
+d
+n
+}
+\mathbf{d}=\{d_{0},d_{1},\ldots,d_{n}\}
+ that need to be applied to the annotation locations 
+𝐱
+\mathbf{x}
+ based on the a probability map 
+𝐲
+\mathbf{y}
+. Groups of buildings, or 
+sites
+, are used as nodes of the MRF graph (See Figure 
+3
+), where sites 
+i
+i
+ and 
+j
+j
+ are neighbors (i.e., 
+j
+∈
+N
+i
+j\in N_{i}
+) in the graph if they are spatially close (see Section 
+3.2
+ for more details on the MRF graph definition).
+
+
+
+
+
+
+In our MRF formulation, the unary term is obtained by using the normalized correlation 
+C
+⁡
+(
+d
+i
+​
+(
+x
+i
+)
+,
+y
+i
+)
+C(d_{i}(x_{i}),y_{i})
+ between the annotation after alignment 
+d
+i
+​
+(
+x
+i
+)
+d_{i}(x_{i})
+ and the building probability map 
+y
+i
+y_{i}
+. This term is equal to the average of the predicted probability values 
+y
+i
+y_{i}
+ of the pixels contained in the aligned annotation 
+d
+i
+​
+(
+x
+i
+)
+d_{i}(x_{i})
+. The pairwise term is defined by the dissimilarity (vector norm of the difference of two vectors) between the alignment vector 
+d
+i
+d_{i}
+ of the annotation 
+i
+i
+ and the alignment vectors 
+d
+j
+d_{j}
+ of neighboring annotations 
+j
+∈
+N
+i
+j\in N_{i}
+ 
+[
+26
+]
+.
+The optimal set of alignment vectors 
+𝐝
+^
+\mathbf{\hat{d}}
+ for the annotations is defined by:
+
+
+
+
+
+
+
+
+
+
+
+
+
+𝐝
+^
+\displaystyle\mathbf{\hat{d}}
+
+
+=
+arg
+⁡
+min
+⁡
+∑
+i
+𝐝
+∈
+𝒟
+𝒩
+⁡
+U
+⁡
+(
+d
+i
+|
+x
+i
+,
+y
+i
+)
+\displaystyle=\arg\min\limits_{\mathbf{d\in\mathcal{D}^{\mathcal{N}}}}\sum\limits_{i}U(d_{i}|x_{i},y_{i})
+
+
+
+
+(1)
+
+
+
+
+
+
+
+
+=
+arg
+min
+𝐝
+∈
+𝒟
+𝒩
+∑
+i
+−
+log
+C
+(
+d
+i
+(
+x
+i
+)
+,
+y
+i
+)
++
+β
+∑
+j
+∈
+N
+i
+1
+Z
+|
+|
+d
+i
+−
+d
+j
+|
+|
+2
+,
+\displaystyle=\arg\min\limits_{\mathbf{d\in\mathcal{D}^{\mathcal{N}}}}\sum\limits_{i}-\log C(d_{i}(x_{i}),y_{i})+\beta\sum_{j\in N_{i}}\frac{1}{Z}||d_{i}-d_{j}||_{2},
+
+
+
+
+
+
+
+
+
+
+where 
+𝒟
+=
+{
+D
+1
+,
+D
+2
+,
+…
+,
+D
+m
+}
+\mathcal{D}=\{D_{1},D_{2},\ldots,D_{m}\}
+ is the set of all possible 
+m
+m
+ alignment vectors, 
+β
+\beta
+ is the spatial regularization parameter and 
+Z
+Z
+ is a normalization factor, defined as the maximum possible distance between two alignment vectors in 
+𝒟
+\mathcal{D}
+. To compute the optimal 
+𝐝
+^
+\mathbf{\hat{d}}
+ by minimizing the energy function 
+U
+U
+, we use the Iterative Conditional Modes (ICM) 
+[
+24
+]
+ algorithm initialized with 
+d
+i
+=
+arg
+⁡
+max
+d
+∈
+𝒟
+⁡
+C
+⁡
+(
+d
+⁡
+(
+x
+i
+)
+,
+y
+i
+)
+d_{i}~=~\arg\max\limits_{d\in\mathcal{D}}C(d(x_{i}),y_{i})
+. As this initialization is already a good heuristic (see Section 
+4
+), the ICM algorithm allows to obtain a good solution in a few iterations. The inclusion of a distance-based weight in the pairwise term does not lead to better performances, so it is omitted for clarity. We presented preliminary results of our proposed method for alignment of OSM annotations in the conference paper 
+[
+32
+]
+. Algorithm 
+1
+ summarizes the proposed method for aligning OSM annotations.
+
+
+
+
+
+
+
+
+Algorithm 1
+
+
+
+
+– 
+MRF-based alignment algorithm
+
+
+
+
+
+
+
+
+
+
+
+
+Input:
+
+
+
+
+
+
+Original OSM annotations 
+M
+M
+ and building probability map 
+𝐲
+\mathbf{y}
+
+
+
+
+
+
+Output:
+
+
+
+
+
+
+Alignment vectors 
+𝐝
+\mathbf{d}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1.
+
+
+Group the original rural building annotations 
+M
+M
+ according to their
+
+
+
+
+    spatial distance from each other, obtaining the set of building groups 
+𝐱
+\mathbf{x}
+.
+
+
+
+
+2.
+
+
+Define the neighbors 
+N
+i
+N_{i}
+ of each site 
+i
+i
+ as spatially close sites.
+
+
+
+
+3.
+
+
+Initialize each 
+d
+i
+d_{i}
+ to 
+arg
+⁡
+max
+d
+∈
+𝒟
+⁡
+C
+⁡
+(
+d
+i
+​
+(
+x
+i
+)
+,
+y
+i
+)
+\arg\max\limits_{d\in\mathcal{D}}C(d_{i}(x_{i}),y_{i})
+
+
+
+
+4.
+
+
+Run Iterated Conditional Modes (ICM) for 
+M
+​
+a
+​
+x
+​
+I
+​
+t
+​
+e
+​
+r
+​
+s
+MaxIters
+ iterations
+
+
+
+
+5.
+
+
+For 
+t
+←
+1
+​
+…
+​
+M
+​
+a
+​
+x
+​
+I
+​
+t
+​
+e
+​
+r
+​
+s
+t\leftarrow 1...MaxIters
+, 
+do 
+
+
+
+
+6.
+
+
+
+
+ 
+ 
+
+
+For each 
+x
+i
+∈
+x
+x_{i}\in\mathbf{x}
+, 
+do 
+
+
+
+
+7.
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+For each 
+D
+∈
+𝒟
+D\in\mathcal{D}
+, 
+do 
+
+
+
+
+8.
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+Compute energy 
+U
+⁡
+(
+D
+|
+x
+i
+,
+y
+i
+)
+U(D|x_{i},y_{i})
+, equation (
+1
+)
+
+
+
+
+9.
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+If 
+U
+⁡
+(
+D
+|
+x
+i
+,
+y
+i
+)
+<
+U
+⁡
+(
+d
+i
+|
+x
+i
+,
+y
+i
+)
+U(D|x_{i},y_{i})<U(d_{i}|x_{i},y_{i})
+, 
+then 
+
+
+
+
+10.
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+
+
+ 
+ 
+
+
+d
+i
+←
+D
+d_{i}\leftarrow D
+
+
+
+
+11.
+
+
+Return 
+𝐝
+\mathbf{d}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.3 
+Removing incorrect building annotations
+
+
+
+
+
+In order to remove OSM annotations that no longer exist in the updated imagery (Figure 
+2
+c), we compute the mean building probability value of the pixels contained in the aligned annotations. We observe that the histogram of these average probability values roughly follows a bimodal distribution. The group of annotations close to the first local maximum corresponds to some of the few annotations that have average probability values close to zero (showing high evidence that there is no longer a building in that location of the imagery) while the other group of annotations gathered around the second and most prominent local maximum corresponds to the majority of the aligned annotations that have higher average probability values. Since Otsu’s thresholding method 
+[
+33
+]
+ is known not to perform well for unbalanced distributions 
+[
+34
+]
+ we use the Minimum threshold method 
+[
+28
+]
+. This method iteratively smooths the histogram until only two local maxima are found. After that, the minimum value between the two local maxima is selected as the threshold. We then remove annotations, which have an average probability value below this threshold.
+
+
+
+
+
+
+
+
+2.4 
+Add new building annotations
+
+
+
+
+
+The last task is the addition of new building footprints (Figure 
+2
+d). We observed that rural buildings appear with very few different shapes in the imagery (e.g., circles and rectangles), as compared to urban buildings. Therefore, we make the hypothesis that a restricted number of shapes is sufficient to represent most buildings in rural areas.
+Inspired by this, we compile a set of 18 commonly appearing shapes and propose a CNN model that predicts if a building with one of these predefined shapes is present in a particular location of the imagery (see Figure 
+4
+). Based on our observations, we select 6 basic geometrical shapes: a circle of radius 3.3 meters, a square of side 4.8 meters, a rectangle of sides 3.6 and 6 meters, and the same rectangle rotated by 
+45
+∘
+,
+90
+∘
+45^{\circ},90^{\circ}
+ and 
+135
+∘
+135^{\circ}
+. Furthermore, for each base shape we generate two more scaled versions, by approximately increasing its area by a factor of 2 and 4, resulting a total of 18 considered shapes (see Figure 
+4
+).
+
+
+
+
+
+
+Figure 4: 
+CNN model for adding new annotations of buildings that appear for the first time in the updated imagery.
+
+
+
+
+
+
+
+The architecture of the proposed CNN model is depicted in Figure 
+4
+: we apply two convolutional blocks followed by one convolutional layer to the input image of size 
+256
+×
+256
+256\times 256
+, leading to a 
+61
+×
+61
+61\times 61
+ feature map with 512 activations per location (details of the specific architecture are presented in Section 
+3
+).
+Afterwards, we apply a 
+1
+×
+1
+1\times 1
+ convolutional layer that outputs a matrix of size 
+61
+×
+61
+61\times 61
+ and 
+36
+36
+ bands. This operation is performed to compute scores for the two classes of interest (presence or absence of buildings) with the 18 different shapes in each location of the 
+61
+×
+61
+61\times 61
+ grid. This means that we have a different classifier for every building shape. Every pixel in the 
+61
+×
+61
+61\times 61
+ grid corresponds to one location in the original 
+256
+×
+256
+256\times 256
+ input image. Therefore, the location of our building predictions will have an additional approximation error of less than four pixels.
+
+
+
+
+
+
+For training the CNN model, we use a cross entropy loss on the sum of the binary shape classification problems. We consider as positive samples of a given building shape, rural buildings with more than 
+0.75
+0.75
+ Intersection over Union (IoU) value with a shape mask. The rural buildings with less than 
+0.30
+0.30
+ IoU value with a shape mask are considered as negative samples for that particular building shape. The threshold values are chosen empirically based on the object detection method presented in 
+[
+35
+]
+. Note that if we choose a higher value for the positive sample’s threshold, we might ignore some buildings that have very similar desired shape and if we use lower values for that threshold, we would take the risk of including buildings whose shape does not fit with the desired building shape.
+
+
+
+
+
+
+The output of this CNN model is a set of rural building candidates that have predefined shapes. We select a subset of these candidates based on the building probability map and the aligned building annotations, obtained after the annotation removal process. We filter out all the candidates that have average probability values (as obtained by the CNN model that performs per-pixel classification) and detection probability values (obtained by the CNN model described in this section) lower than a certain threshold 
+t
+t
+. In case of overlapping candidates, we select the one with the highest sum of average probability and detection probability values.
+
+
+
+
+
+
+
+
+
+
+3 
+Data and experimental setup
+
+
+
+
+
+3.1 
+Datasets
+
+
+
+
+
+We evaluate our method with OSM rural building data from two different countries, namely the United Republic of Tanzania and the Republic of Zimbabwe. The evaluation data collected from these two countries have different characteristics: while the Tanzania’s evaluation region contains severe misaligned and incomplete annotations, the evaluation region in Zimbabwe contains more accurate annotations. The Bing imagery utilized for the two datasets were acquired between 
+2004
+2004
+ and 
+2014
+2014
+, while the annotations obtained from OSM were performed by volunteers between 
+2013
+2013
+ and 
+2018
+2018
+. Bing maps provides an API to obtain aerial imagery (red, green and blue channels) at different spatial resolutions (e.g., 119 cm, 60 cm, 30 cm). In this work, for the training and testing datasets, we use Bing maps imagery of 30 cm spatial resolution since we wanted to obtain accurate building classification maps with the CNN. The lower the spatial resolution, the higher are the chances to obtain inaccurate building classification maps, with missing buildings and false positives.
+Therefore, we recommend the use of imagery with 60 cm or higher spatial resolution that can be obtained from pansharpened images of satellites such as QuickBird, GeoEye, Pléiades, WorldView-2, WorldView-3, and WorldView-4.
+
+
+
+
+
+
+In order to train the CNN model that predicts the building probability maps (Section 
+2.1
+), we use 
+3134
+3134
+ OSM rural buildings annotations. These OSM annotations were manually verified/corrected on a set of Bing aerial images, that cover 
+23.75
+23.75
+ km
+2
+,
+acquired over the Geita, Singida, Mara, Mtwara, and Manyara regions of Tanzania. In order to obtain the building probability maps for the Zimbabwe dataset, we finetune the CNN model trained on Tanzania’s annotations with a small dataset of 
+559
+559
+ building annotations obtained from the region of Matabeleland North in Zimbabwe.
+
+
+
+
+
+
+In order to evaluate our methodology, we create validation datasets spatially disconnected from the training regions. The first one is composed of 
+1094
+1094
+ manually corrected misaligned building annotations located close to the city of Mugumu in Tanzania, where we found OSM annotations with different misalignment orientations. The second dataset is composed of 
+811
+811
+ manually corrected misaligned annotations located in the region of Midlands in Zimbabwe. The validation dataset from Tanzania consists of three rural areas, for which we obtained Bing images of sizes (in pixels) 
+7936
+×
+8192
+7936\times 8192
+, 
+8192
+×
+8192
+8192\times 8192
+ and 
+7168
+×
+3840
+7168\times 3840
+, respectively. The validation dataset from Zimbabwe consists of four rural areas that were covered by Bing images of sizes 
+4096
+×
+3328
+4096\times 3328
+, 
+4096
+×
+3584
+4096\times 3584
+, 
+5120
+×
+4352
+5120\times 4352
+ and 
+5120
+×
+4352
+5120\times 4352
+ pixels, respectively.
+
+
+
+
+
+
+
+
+
+3.2 
+Model setup and evaluation procedures
+
+
+
+
+
+
+
+-
+ 
+
+
+
+Building probability CNN.
+ For the CNN model that obtains the building probability maps, the numbers of filters in the convolutional layers are 32, 64, 128, and 128, with corresponding kernel sizes of 
+7
+×
+7
+7\times 7
+, 
+5
+×
+5
+5\times 5
+, 
+5
+×
+5
+5\times 5
+ and 
+3
+×
+3
+3\times 3
+. We apply max-pooling (with stride 
+2
+2
+ and kernel size 
+3
+×
+3
+3\times 3
+), Rectified Linear Unit
+(ReLU) as activation function and batch normalization after every convolutional layer. We use 
+90
+%
+90\%
+ rate dropout after on the final fully connected layer. We train the model for 
+5000
+5000
+ stochastic gradient descent iterations using a learning rate of 
+0.001
+0.001
+ and other 
+5000
+5000
+ iterations using a learning rate of 
+0.0001
+0.0001
+.
+
+
+
+
+-
+ 
+
+
+
+MRF graph.
+ As mentioned in Section 
+2.2
+, we use groups of buildings as nodes of the MRF graph. A building belongs to a group if its center is less than 21 meters away from the center of any of the buildings in this group.
+In the MRF graph, every group of buildings is then connected to the 5 closest groups of buildings.
+Both parameters (minimum distance to single buildings for inclusion and number of closest groups) have been set empirically.
+
+
+
+
+-
+ 
+
+
+
+Alignment with MRF.
+ The alignment vectors 
+𝒟
+=
+{
+(
+x
+,
+y
+)
+,
+x
+∈
+𝒟
+x
+,
+y
+∈
+𝒟
+y
+}
+\mathcal{D}=\{(x,y),x\in\mathcal{D}_{x},y\in\mathcal{D}_{y}\}
+ are defined with 
+𝒟
+x
+=
+𝒟
+y
+=
+{
+−
+30
+,
+−
+29
+,
+…
+​
+0
+,
+…
+,
+29
+,
+30
+}
+\mathcal{D}_{x}=\mathcal{D}_{y}=\{-30,-29,...0,...,29,30\}
+ (values in pixels) based on the maximum expected misalignment. We set the MRF spatial regularization parameter 
+β
+=
+2
+\beta=2
+ and the maximum number of iterations of the ICM to 
+10
+10
+, experimentally. The ICM algorithm has converged before the tenth iteration in all the datasets.
+
+
+
+
+-
+ 
+
+
+
+Building generation by CNN.
+ For the CNN model that detects buildings with predefined shapes, the number of filters in the convolutional layers were, 32, 128, 512 and 16 with corresponding kernel sizes of 
+5
+×
+5
+5\times 5
+, 
+3
+×
+3
+3\times 3
+, 
+3
+×
+3
+3\times 3
+ and 
+1
+×
+1
+1\times 1
+. We apply max-pooling (with stride 
+2
+2
+ and kernel size 
+3
+×
+3
+3\times 3
+), ReLU as activation function and batch normalization after the first two convolutional layers. In order to select the predicted building candidates to be added to the OSM annotations, we use a threshold value 
+t
+=
+0.80
+t=0.80
+, that was found experimentally. This high threshold value is selected to decrease the number of false positives.
+
+
+
+
+
+
+
+
+
+
+We evaluated the performance of the proposed method using the Precision, Recall and F-score metrics with a pixel-level evaluation of the predictions.
+
+
+
+
+
+
+
+
+
+
+4 
+Results
+
+
+
+
+
+We compare the proposed method for alignment of OSM annotations (
+MRFGroups
+) with the original annotations (‘
+without alignment
+’) and the following competitors from the literature:
+
+
+
+
+-
+ 
+
+
+
+‘DeformableReg’
+, a deformable registration method trained using an unsupervised approach that optimizes a similarity metric between pairs of images 
+[
+36
+]
+. 
+DeformableReg
+ analyzes pairs of image patches extracted from building classification maps and OSM annotation maps (of the training set) to generate a displacement vector field. During the inference phase, these vectors allow to perform the registration of the OSM annotation maps into the building classification maps for the test dataset. 
+DeformableReg
+ is trained for 
+10000
+10000
+ stochastic gradient descent iterations using a learning rate of 
+0.0001
+0.0001
+.
+
+
+
+
+-
+ 
+
+
+
+‘Semantic segmentation’
+, the fully convolutional CNN-based segmentation model in 
+[
+5
+]
+. The CNN architecture is composed of several convolutional layers that extract features followed by a deconvolutional layer that output the final per-pixel classification. The model is trained for 
+5000
+5000
+ stochastic gradient descent iterations using a learning rate of 
+0.001
+0.001
+ followed by 
+5000
+5000
+ iterations using a learning rate of 
+0.0001
+0.0001
+.
+
+
+
+
+
+
+In addition to the competitors from the literature, we report results obtained by our model in varying conditions:
+
+
+
+
+
+
+
+
+-
+ 
+
+
+
+‘CorrBuildings’
+. When selecting the alignment vectors that maximize the correlation between individual building annotations and a building probability map (equivalent to use our MRF alignment model with 
+β
+=
+0
+\beta=0
+).
+
+
+
+
+-
+ 
+
+
+
+‘CorrGroups’
+. When obtaining the alignment vectors that maximize the correlation between groups of buildings and the building probability map.
+
+
+
+
+-
+ 
+
+
+
+‘MRFBuildings’
+. When performing the alignment with the proposed MRF formulation, but using individual buildings as nodes of the MRF graph. It is mostly meant to assess computational speedups and the loss of precision when using individual of buildings.
+
+
+
+
+-
+ 
+
+
+
+‘AbsDifference’
+. When obtaining the alignment vectors that minimize the sum of absolute difference between groups of buildings and the building probability map.
+
+
+
+
+-
+ 
+
+
+
+‘MutualInfo’
+. When obtaining the alignment vectors that maximize the mutual information between groups of buildings and the building probability map.
+
+
+
+
+
+
+
+
+
+
+Table 1: 
+Pixel-based performance of alignment correction methods for the Tanzania evaluation dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+Methods
+
+
+
+
+Precision
+
+
+Recall
+
+
+F-score
+
+
+Time
+
+
+
+
+
+
+(sec)
+
+
+
+
+
+
+
+
+Without alignment
+
+
+
+
+0.108
+
+
+0.115
+
+
+0.111
+
+
+0
+
+
+
+
+
+
+
+
+
+
+
+
+CorrBuildings
+
+
+
+
+0.565
+
+
+0.460
+
+
+0.507
+
+
+141.7
+
+
+
+
+
+
+
+
+CorrGroups
+
+
+
+
+0.620
+
+
+0.658
+
+
+0.639
+
+
+102.3
+
+
+
+
+
+
+
+
+MRFBuildings
+
+
+
+
+0.644
+
+
+0.644
+
+
+0.644
+
+
+147.8
+
+
+
+
+
+
+
+
+AbsDifference
+
+
+
+
+0.303
+
+
+0.322
+
+
+0.312
+
+
+41.2
+
+
+
+
+
+
+
+
+MutualInfo
+
+
+
+
+0.570
+
+
+0.606
+
+
+0.587
+
+
+520.6
+
+
+
+
+
+
+
+
+MRFGroups
+ (proposed method)
+
+
+
+
+0.638
+
+
+0.677
+
+
+0.657
+
+
+103.0
+
+
+
+
+
+
+
+
+DeformableReg
+  
+[
+36
+]
+
+
+
+
+0.380
+
+
+0.500
+
+
+0.430
+
+
+29.3
+
+
+
+
+
+
+
+
+
+
+Table 2: 
+Pixel-based performance of alignment correction methods for the Zimbabwe evaluation dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+Methods
+
+
+
+
+Precision
+
+
+Recall
+
+
+F-score
+
+
+Time
+
+
+
+
+
+
+(sec)
+
+
+
+
+
+
+
+
+Without alignment
+
+
+
+
+0.526
+
+
+0.519
+
+
+0.523
+
+
+0
+
+
+
+
+
+
+
+
+
+
+
+
+CorrBuildings
+
+
+
+
+0.793
+
+
+0.663
+
+
+0.723
+
+
+84.9
+
+
+
+
+
+
+
+
+CorrGroups
+
+
+
+
+0.821
+
+
+0.810
+
+
+0.816
+
+
+62.0
+
+
+
+
+
+
+
+
+MRFBuildings
+
+
+
+
+0.832
+
+
+0.800
+
+
+0.816
+
+
+90.1
+
+
+
+
+
+
+
+
+AbsDifference
+
+
+
+
+0.806
+
+
+0.795
+
+
+0.800
+
+
+36.7
+
+
+
+
+
+
+
+
+MutualInfo
+
+
+
+
+0.815
+
+
+0.804
+
+
+0.809
+
+
+428.2
+
+
+
+
+
+
+
+
+MRFGroups
+ (proposed method)
+
+
+
+
+0.830
+
+
+0.819
+
+
+0.825
+
+
+63.9
+
+
+
+
+
+
+
+
+DeformableReg
+  
+[
+36
+]
+
+
+
+
+0.700
+
+
+0.735
+
+
+0.717
+
+
+20.8
+
+
+
+
+
+
+
+
+
+
+Table 3: 
+Pixel-based and object-based performance of the removal and building addition methods for the Tanzania evaluation dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+Methods
+
+
+
+
+Precision
+
+
+Recall
+
+
+F-score
+
+
+F-score
+
+
+Time
+
+
+
+
+
+
+(pixel)
+
+
+(object)
+
+
+(sec)
+
+
+
+
+
+
+
+
+Semantic segmentation
+ 
+[
+5
+]
+
+
+
+
+0.548
+
+
+0.819
+
+
+0.657
+
+
+0.518
+
+
+80.0
+
+
+
+
+
+
+
+
+
+
+
+
+MRFGroups
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++ remove
+
+
+
+
+0.763
+
+
+0.673
+
+
+0.715
+
+
+0.743
+
+
+103.3
+
+
+
+
+
+
+
+
++ remove, then add (by shape priors)
+
+
+
+
+0.727
+
+
+0.724
+
+
+0.725
+
+
+0.690
+
+
+284.5
+
+
+
+
+
+
+
+
++ remove, then add (by semantic segmentation)
+
+
+
+
+0.649
+
+
+0.776
+
+
+0.707
+
+
+0.719
+
+
+183.8
+
+
+
+
+
+
+
+
+
+
+Table 4: 
+Pixel-based and object-based performance of the removal and building addition methods for the Zimbabwe evaluation dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+Methods
+
+
+
+
+Precision
+
+
+Recall
+
+
+F-score
+
+
+F-score
+
+
+Time
+
+
+
+
+
+
+(pixel)
+
+
+(object)
+
+
+(sec)
+
+
+
+
+
+
+
+
+Semantic segmentation
+ 
+[
+5
+]
+
+
+
+
+0.653
+
+
+0.782
+
+
+0.712
+
+
+0.519
+
+
+41.0
+
+
+
+
+
+
+
+
+
+
+
+
+MRFGroups
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++ remove
+
+
+
+
+0.837
+
+
+0.814
+
+
+0.825
+
+
+0.846
+
+
+64.2
+
+
+
+
+
+
+
+
++ remove, then add (by shape priors)
+
+
+
+
+0.833
+
+
+0.817
+
+
+0.825
+
+
+0.841
+
+
+180.1
+
+
+
+
+
+
+
+
++ remove, then add (by semantic segmentation)
+
+
+
+
+0.843
+
+
+0.816
+
+
+0.829
+
+
+0.802
+
+
+105.6
+
+
+
+
+
+
+
+
+
+
+4.1 
+Numerical results
+
+
+
+
+
+Tables 
+1
+ and  
+2
+ present the performances and processing times of several alignment methods for the Tanzania and Zimbabwe evaluation datasets respectively.
+For the Tanzania dataset (Table 
+1
+), we can observe that the original misaligned annotations poorly match the actual building footprints visible in the image. All the alignment methods drastically improve the performance of the misaligned annotations. MRF-based methods show better performances than methods based only on correlation. This shows that adding the prior knowledge of smoothness of the alignment vectors helps to improve the results. We can also observe that the alignment methods based on groups of buildings are more effective and efficient than the ones based on individual buildings. For the case of the Zimbabwe dataset ( Table 
+2
+), the performances of the original misaligned annotations are considerably better than the ones of the Tanzania dataset. As in the Tanzania dataset, all the alignment methods considerably improve the performances of the misaligned annotations and the proposed method based on MRF spatial logic applied on groups of buildings outperforms the other baseline alignment methods, as well as the state-of-art semantic segmentation approach in terms of precision and recall.
+
+
+
+
+
+
+Tables 
+3
+ and 
+4
+ show the performance of the proposed methods for the removal of incorrect annotations and the addition of new annotations in the two datasets. As a starting point, they use the proposed 
+MRFGroups
+. In order to evaluate the performance of the methods at the object level we consider that a building is detected if its IoU (Intersection over Union) with the ground truth is greater than 0.5. This value corresponds to a misalignment of 2 pixels (60 cm) in both axes when considering the smallest shape (circle) in our dataset.
+
+
+
+
+
+
+In the Tanzania dataset, the removal of incorrect annotations considerably improves the precision of the method while maintaining the recall. When the method that used shape priors for adding new buildings annotations is applied, the recall considerably increases. This is at the cost of a slight decrease in precision because of some false positive predictions. However, the gain in recall is larger in the pixel-level evaluation, which is reflected in the improvement of the F-score. Overall in the Zimbabwe dataset the results of the aligned polygons and the result of removing and adding new polygons to the aligned polygons are equivalent. This happens because most of the buildings in the imagery are already well detected and considerably well delineated by the aligned annotations. Thus, few candidates are removed and new building candidates, as predicted by the proposed CNN, are already at their pre-annotated locations. Therefore, very few new candidate buildings are added.
+
+
+
+
+
+
+
+
+4.2 
+Analysis of shape priors
+
+
+
+
+
+In Tables 
+3
+ and  
+4
+ we also compare our proposed methods with the fully convolutional semantic segmentation approach proposed in 
+[
+5
+]
+ (line 
+‘Semantic segmentation’
+).
+As it can be observed, in both datasets the proposed methods achieve better performances than this baseline. Alternatively, one could also use a semantic segmentation method (e.g. 
+[
+5
+]
+) to add new building footprints after running 
+MRFGroups
+ and removing incorrect footprints: this result is reported in the last line of both tables (see 
+‘+ remove, then add (by semantic segmentation)’
+). In this case, we observe similar numerical performances to our proposed method in terms of F-score. Our proposed method is more precise, while this baseline obtains higher recall values (possibly related to oversegmentation). However, our method has the advantage of returning an output that can be easily converted into vectorial data. As it can be observed in the visual comparisons in Section 
+4.3.2
+ (Figure 
+9
+), our method obtains building predictions with shapes that fit better to the ground truth, not oversegmenting. Also, in cases of objects with shared or very close boundaries, the buildings outlines are easily disentangled, while they cannot be recovered from the semantic segmentation results, since both objects are included in a single blob.
+
+
+
+
+
+
+We also evaluate how accurate our method based on shape priors is in differentiating building shapes. To do so, we consider all the newly added buildings showing a considerable overlap (IoU 
+>
+0.3
+>0.3
+) with a building in the ground-truth map. Considering as classes the six basic primitive shapes, the predicted shapes obtains an accuracy of 90.0 %. If we consider as classes the 18 shapes (therefore shape 
+and
+ size of the object) an accuracy is 38.3 % is reached. Most common errors are cases where the correct shape is predicted, but not the correct size.
+
+
+
+
+
+
+For the evaluation of the geometrical accuracy of the new buildings, we use the average symmetric surface distance metric (ASSD). This metric computes the average distance between all the pixels in the boundary of the predicted object to the closest pixel in the boundary of the ground-truth object. A perfect building prediction will obtain an ASSD value of 0 (the lower the value the better it is). We have computed this metric for all the building predictions that have some overlap with the ground-truth. The average ASSD value for the predictions of the proposed method is 2.54 in the Tanzania dataset, while the method that add buildings based on semantic segmentation obtains an average ASSD value of 2.56.
+
+
+
+
+
+
+
+
+
+
+
+
+Example 1 - Correlation vs. MRF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(a) Image
+
+
+(b) CNN probability map
+
+
+(c) 
+CorrGroups
+
+
+(d) 
+MRFGroups
+
+
+
+
+Example 2 - Individual buildings vs. groups of buildings in the MRF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(e) Image
+
+
+(f) CNN probability map
+
+
+(g) 
+MRFBuildings
+
+
+(h) 
+MRFGroups
+
+
+
+
+Example 3 - Correlation of individual buildings vs. MRF.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(i) Image
+
+
+(j) CNN probability map
+
+
+(k) 
+CorrBuidings
+
+
+(l) 
+MRFGroups
+
+
+
+
+Example 4 - Absolute difference and Mutual information
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(m) Image
+
+
+(n) CNN probability map
+
+
+(o) 
+AbsDifference
+
+
+(p) 
+MutualInfo
+
+
+
+
+Example 5 - Deformable registration
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(q) Image
+
+
+(r) CNN probability map
+
+
+(s) Original OSM
+
+
+(t) 
+DeformableReg
+
+
+
+
+
+
+Figure 5: 
+Examples of alignment results (the original misaligned annotations are presented in yellow) from the Tanzania dataset.
+
+
+
+
+
+
+
+
+
+4.3 
+Visual comparisons
+
+
+
+
+
+4.3.1 
+Alignment of footprints
+
+
+
+
+
+Figure 
+5
+ presents five examples of groups of rural buildings from the Tanzania dataset. For each example, we show the image, the building probability maps obtained by the hypercolumn model, the original OSM annotations (in yellow) and the aligned annotations obtained by different methods (in other colors). For the proposed method, 
+MRFGroups
+, only the alignment is performed and no removal / addition component is considered in the figure.
+
+
+
+
+-
+ 
+
+
+
+Example 1 (first row). Figure 
+5
+c shows in green circles the aligned annotations obtained by 
+CorrGroups
+. The alignment results obtained by our proposed method (
+MRFGroups
+), blue circles in Figure 
+5
+d, are more accurate, despite missing the bottom building, since the component that adds new building footprints was not used in this case.
+
+
+
+
+-
+ 
+
+
+
+Example 2 (second row). Figure 
+5
+g shows the alignment results obtained by the MRF applied on individual buildings (
+MRFBuildings
+, orange circles). One of the buildings was moved to an incorrect location because the values of the probability map are high in a location where there are no buildings. This does not happen in the case of the MRF applied over groups of buildings (
+MRFGroups
+, blue circles in Figure 
+5
+h) because we applied the prior knowledge that buildings that are spatially close should be registered with the same alignment vector.
+
+
+
+
+-
+ 
+
+
+
+Example 3 (third row). Figure 
+5
+k presents the results obtained by the alignment method that uses the correlation on individual buildings (
+CorrBuildings
+, red circles). We can observe that some building annotations are moved to the same location of high building probability values. The proposed 
+MRFGroups
+, denoted by blue circles in Figure 
+5
+l, obtains a more desirable alignment, but still an inaccurate one (annotations are shifted to the left side of the buildings) because the building probability map itself is not accurate enough.
+
+
+
+
+-
+ 
+
+
+
+Example 4 (forth row).
+Figures 
+5
+o and  
+5
+p present the results obtained by 
+AbsDifference
+ and 
+MutualInfo
+, respectively. We can observe that for both methods the two building annotations are not well aligned with the objects in the imagery. As for the previous example, this happens mainly because of inaccurate probability maps.
+
+
+
+
+-
+ 
+
+
+
+Example 5 (fifth row).
+Figure 
+5
+t presents the result obtained by 
+DeformableReg
+ applied to correct the OSM annotation presented in Figure 
+5
+s. We can observe that the shape of the resulting annotation is inaccurate since it is registered to an object with an inaccurate shape in the building classification map.
+
+
+
+
+
+
+
+
+
+
+Although the proposed MRF based method is more robust to inaccurate building probability maps than the other alignment methods, the quality of the building probability map remains the main factor to compute accurate alignment vectors.
+
+
+
+
+
+
+Figure 
+6
+ illustrates the alignment results for the proposed 
+MRFGroups
+ in three examples. In the first case, no alignment is necessary, and 
+MRFGroups
+ result is equivalent to the original labels. In the two other cases, 
+MRFGroups
+ aligns the buildings correctly, and the removal and addition of footprints is not necessary. This is in line with expectations from this dataset, as we observe that the Zimbabwe dataset has better quality OSM annotations, only requiring geometric alignment. Missing building annotations or incorrect annotations after alignment are rare. This is also reflected in Table 
+2
+, in which the alignment of the original annotations considerably improved the performance, but the removal and addition of building annotations did not improve the final performance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Original
+
+
+Original
+
+
+Aligned
+
+
+Original
+
+
+Aligned
+
+
+
+
+annotations
+
+
+annotations
+
+
+annotations
+
+
+annotations
+
+
+annotations
+
+
+
+
+
+
+Figure 6: 
+Examples of alignment results in the Zimbabwe dataset using 
+MRFGroups
+.
+
+
+
+
+
+
+
+
+4.3.2 
+Including footprint removals and additions
+
+
+
+
+
+Figure 
+7
+ presents results of the methods for alignment (orange), removal of incorrect annotations (green) and addition of new annotations (blue) in the Tanzania and Zimbabwe datasets. For Tanzania dataset example, on the top row, an incomplete set of annotations (Figure 
+7
+b) is first geometrically aligned so that the large buildings correspond to structures in the image (Figure 
+7
+c); then, the small structure at the bottom is removed, since there is no evidence that a small building would be located there (Figure 
+7
+d). One could argue that the removed building corresponds to a small structure at the bottom, but given the relative configuration of the annotations, this is against the image evidence learned by the CNN model. Finally, the second CNN adding new footprints succeeds in adding the two missing large buildings in the right side (Figure 
+7
+e). For the example from the Zimbabwe dataset (Figure 
+7
+f), the original OSM annotations (Figure 
+7
+g) are already well aligned. As a consequence, the alignment correction (Figure 
+7
+h) and the removal of incorrect annotations (Figure 
+7
+i) do not change the location of the original annotations. However, two new footprints of missing buildings are correctly added using the second CNN (Figure 
+7
+j).
+
+
+
+
+
+
+Figure 
+8
+ compares the results obtained by our proposed method (
+MRFGroups
+ followed by the removal and addition of building annotations) with the result of a CNN-based method trained for building segmentation 
+[
+5
+]
+. We can observe that, despite detecting most buildings, the prediction of the CNN segmentation model is not precise, containing several false positive pixels, while our proposed method obtains a better result, more coherent with the shapes of the buildings to be detected.
+
+
+
+
+
+
+
+
+
+
+
+
+Tanzania dataset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(a) Image
+
+
+(b) Original
+
+
+(c) 
+MRFGroups
+
+
+(d) 
+MRFGroups
++
+
+
+(e) 
+MRFGroups
++
+
+
+
+
+annotations
+
+
+
+
+removal
+
+
+removal+addition
+
+
+
+
+Zimbabwe dataset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(f) Image
+
+
+(g) Original
+
+
+(h) 
+MRFGroups
+
+
+(i) 
+MRFGroups
++
+
+
+(j) 
+MRFGroups
++
+
+
+
+
+annotations
+
+
+
+
+removal
+
+
+removal+addition
+
+
+
+
+
+
+Figure 7: 
+Results of our method (the original misaligned annotations are presented in yellow) for the Tanzania and Zimbabwe dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(a) Image
+
+
+(b) Original OSM
+
+
+(c) 
+Semantic
+
+
+(d) 
+MRFGroups
++
+
+
+
+
+segmentation 
+[
+5
+]
+
+
+removal+addition
+
+
+
+
+
+
+Figure 8: 
+Results of our method compared with semantic segmentation 
+[
+5
+]
+: a) Imagery of groups of buildings b) Original OSM annotations (yellow circles) c) Results obtained by using a CNN model trained for building segmentation (orange circles) and d) Annotations, in blue circles, obtained using the propose method (MRF alignment followed by removal and addition of annotations)
+
+
+
+
+
+
+
+Figure 
+9
+ shows three examples of comparisons of the results of adding buildings using a semantic segmentation method 
+[
+5
+]
+ and our proposed method for adding building annotations, based on shape priors. The shape of the output of the semantic segmentation method can be very irregular, while our proposed methods obtain predictions that fits better to the ground truth (see examples 1 and 2). In some cases, the prediction of the semantic segmentation method can obtain higher values of IoU with the ground truth than our proposed method since it tends to predict more pixels as buildings (oversegmentation). However, it can also obtain some undesirable results like in Figure 
+9
+e. Overall, the proposed method leads to a more precise outlining of buildings, easily exportable to vector footprints, and also can disambiguate effectively with polygons with very close boundaries.
+
+
+
+
+
+
+
+
+
+
+
+
+Example 1
+
+
+
+
+
+
+
+
+
+
+
+
+(a) 
+MRFGroups
++
+
+
+(b) 
+Semantic
+
+
+(c) 
+MRFGroups
++
+
+
+
+
+removal
+
+
+segmentation
+
+
+removal+addition
+
+
+
+
+Example 2
+
+
+
+
+
+
+
+
+
+
+
+
+(d) 
+MRFGroups
++
+
+
+(e) 
+Semantic
+
+
+(f) 
+MRFGroups
++
+
+
+
+
+removal
+
+
+segmentation
+
+
+removal+addition
+
+
+
+
+Example 3
+
+
+
+
+
+
+
+
+
+
+
+
+(g) 
+MRFGroups
++
+
+
+(h) 
+Semantic
+
+
+(i) 
+MRFGroups
++
+
+
+
+
+removal
+
+
+segmentation
+
+
+removal+addition
+
+
+
+
+
+
+Figure 9: 
+Visual comparison of two methods for adding new building annotations, after the alignment and removal of annotations. 1) Add new buildings using the semantic segmentation method proposed in 
+[
+5
+]
+ and 2) the proposed method based on shape priors.
+
+
+
+
+
+
+
+
+
+
+
+
+
+5 
+Conclusion
+
+
+
+
+
+We presented a methodology for correcting rural building annotations in OpenStreetMap. Our methodology consists of three steps: alignment of the original annotations, removal of incorrect annotations, and addition of new annotations of buildings that appear for the first time in the updated imagery. In order to solve the problem of misaligned OSM annotations, we proposed an MRF-based method that encodes the dependency of the alignment vectors of neighboring buildings and maximizes the correlation of aligned annotations and a building probability map learned by a fully convolutional neural network. We used the evidence provided by a building probability map to remove annotations of buildings that no longer exist in the updated imagery. In order to add new building annotations, we learn a second CNN model that predicts building annotations with predefined shapes candidates. We evaluated our methodology in a region of Tanzania that contains misaligned and incomplete/inaccurate annotations and in a region in Zimbabwe that contains mostly misaligned annotations. We observed that the alignment process drastically improves the accuracy of the annotations in the two evaluated datasets. We observed, specially in the Tanzania dataset, that the proposed method for the removal of annotations improves the precision of the annotations and the proposed method for the addition of new annotations considerably improves the recall of the annotations. The proposed methodology will be helpful to reduce the large human effort required to correct existing rural building OSM annotations.
+As future work, we plan to improve the building delineation results by combining building probability maps learned by CNNs, graph-based segmentation methods, and shape priors.
+
+
+
+
+
+
+
+
+Acknowledgment
+
+
+
+
+
+This research was funded by FAPESP (grant 2016/14760-5, 2017/10086-0 and 2014/12236-1), the CNPq (grant 302970/2014-2) and by the Swiss National Science Foundation (grant PP00P2-150593).
+
+
+
+
+
+
+
+
+References
+
+
+
+
+
+
+
+References
+
+
+
+
+      
+
+[1]
+
+
+
+B. Sirmacek, C. Unsalan, Urban-area and building detection using sift keypoints
+and graph theory, IEEE Transactions on Geoscience and Remote Sensing 47 (4)
+(2009) 1156–1167.
+
+
+
+      
+
+[2]
+
+
+
+O. Benarchid, N. Raissouni, S. El Adib, A. Abbous, A. Azyat, N. Ben Achhab,
+M. Lahraoua, A. Chahboun, Building extraction using object-based
+classification and shadow information in very high resolution multispectral
+images, a case study: Tetuan, morocco, Canadian Journal on Image Processing
+and Computer Vision 4 (2013) 3–14.
+
+
+
+      
+
+[3]
+
+
+
+X. Zhu, D. Tuia, L. Mou, G. Xia, L. Zhang, F. Xu, F. Fraundorfer, Deep
+learning in remote sensing: A comprehensive review and list of resources,
+IEEE Geoscience and Remote Sensing Magazine 5 (4) (2017) 8–36.
+
+
+
+      
+
+[4]
+
+
+
+V. Mnih, G. E. Hinton, Learning to label aerial images from noisy data, in:
+International Conference on Machine Learning, 2012, pp. 567–574.
+
+
+
+      
+
+[5]
+
+
+
+E. Maggiori, Y. Tarabalka, G. Charpiat, P. Alliez, Convolutional neural
+networks for large-scale remote-sensing image classification, IEEE
+Transaction on Geoscience and Remote Sensing 55 (2) (2017) 645–657.
+
+
+
+      
+
+[6]
+
+
+
+S. Saito, T. Yamashita, Y. Aoki, Multiple object extraction from aerial imagery
+with convolutional neural networks, Electronic Imaging 2016 (10) (2016) 1–9.
+
+
+
+      
+
+[7]
+
+
+
+D. Marcos, D. Tuia, B. Kellenberger, L. Zhang, M. Bai, R. Liao, R. Urtasun,
+Learning deep structure active contours end-to-end, in: Computer Vision and
+Pattern Recognition (CVPR), 2018.
+
+
+
+      
+
+[8]
+
+
+
+I. Demir, K. Koperski, D. Lindenbaum, G. Pang, J. Huang, S. Basu, F. Hughes,
+D. Tuia, R. Raskar, Deepglobe 2018: A challenge to parse the earth through
+satellite images, in: Computer Vision and Pattern Recognition Workshops
+(CVPRW), 2018.
+
+
+
+      
+
+[9]
+
+
+
+M. Jilani, P. Corcoran, M. Bertolotto, Probabilistic graphical modelling for
+semantic labelling of crowdsourced map data, in: Intelligent Systems
+Technologies and Applications, 2016, pp. 213–224.
+
+
+
+      
+
+[10]
+
+
+
+H. Fan, A. Zipf, Q. Fu, Estimation of Building Types on OpenStreetMap Based
+on Urban Morphology Analysis, Springer International Publishing, Cham, 2014,
+pp. 19–35.
+
+
+
+      
+
+[11]
+
+
+
+P. Fleischmann, T. Pfister, M. Oswald, K. Berns, Using OpenStreetMap for
+autonomous mobile robot navigation, in: Intelligent Autonomous Systems 14,
+2017.
+
+
+
+      
+
+[12]
+
+
+
+Z. Wang, A. Zipf, Using OpenStreetMap Data to Generate Building Models with
+Their Inner Structures for 3d Maps, ISPRS Annals of Photogrammetry, Remote
+Sensing and Spatial Information Sciences (2017) 411–416.
+
+
+
+      
+
+[13]
+
+
+
+S. Srivastava, S. Lobry, D. Tuia, J. E. Vargas-Muñoz, Land-use
+characterisation using Google Street View pictures and OpenStreetMap, in:
+Proceedings of the Association of Geographic Information Laboratories in
+Europe Conference (AGILE), 2018.
+
+
+
+      
+
+[14]
+
+
+
+N. Audebert, B. L. Saux, S. Lefèvre, Joint learning from Earth Observation
+and OpenStreetMap data to get faster better semantic maps, in: Conference on
+Computer Vision and Pattern Recognition Workshops (CVPRW), 2017.
+
+
+
+      
+
+[15]
+
+
+
+P. Kaiser, J. D. Wegner, A. Lucchi, M. Jaggi, T. Hofmann, K. Schindler,
+Learning aerial image segmentation from online maps, IEEE Transactions on
+Geoscience and Remote Sensing 55 (11) (2017) 6054–6068.
+
+
+
+      
+
+[16]
+
+
+
+E. Maggiori, Y. Tarabalka, G. Charpiat, P. Alliez, Can semantic labeling
+methods generalize to any city? The Inria aerial image labeling benchmark,
+in: IEEE International Geoscience and Remote Sensing Symposium (IGARSS),
+IEEE, 2017.
+
+
+
+      
+
+[17]
+
+
+
+A. Basiri, M. Jackson, P. Amirian, A. Pourabdollah, M. Sester, A. Winstanley,
+T. Moore, L. Zhang, Quality assessment of OpenStreetMap data using
+trajectory mining, Geo-spatial Information Science 19 (1) (2016) 56–68.
+
+
+
+      
+
+[18]
+
+
+
+P. Hashemi, R. A. Abbaspour, Assessment of Logical Consistency in OpenStreetMap
+Based on the Spatial Similarity Concept, Springer, 2015, pp. 19–36.
+
+
+
+      
+
+[19]
+
+
+
+J. Estima, M. Painho, Exploratory analysis of OpenStreetMap for land use
+classification, in: ACM SIGSPATIAL International Workshop on Crowdsourced and
+Volunteered Geographic Information, New York, NY, 2013.
+
+
+
+      
+
+[20]
+
+
+
+C. Barron, P. Neis, A. Zipf, A comprehensive framework for intrinsic
+OpenStreetMap quality analysis, Transactions in GIS 18 (6) (2014) 877–895.
+
+
+
+      
+
+[21]
+
+
+
+C. C. Fonte, L. Bastin, L. See, G. Foody, F. Lupia, Usability of VGI for
+validation of land cover maps, International Journal of Geographic
+Information Science 29 (7) (2015) 1269–1291.
+
+
+
+      
+
+[22]
+
+
+
+E. Maggiori, G. Charpiat, Y. Tarabalka, P. Alliez, Recurrent neural networks to
+correct satellite image classification maps, IEEE Transaction on Geoscience
+and Remote Sensing 55 (9) (2017) 4962–4971.
+
+
+
+      
+
+[23]
+
+
+
+J. Chen, A. Zipf, DeepVGI: Deep Learning with Volunteered Geographic
+Information, in: Proceedings of the 26th International Conference on World
+Wide Web Companion, 2017, pp. 771–772.
+
+
+
+      
+
+[24]
+
+
+
+J. Besag, On the statistical analysis of dirty pictures, Journal of the Royal
+Statistical Society 68 (1986) 259–302.
+
+
+
+      
+
+[25]
+
+
+
+B. Glocker, A. Sotiras, N. Komodakis, N. Paragios, Deformable medical image
+registration: Setting the state of the art with discrete methods, Annual
+Review of Biomedical Engineering 12 (2011) 219–244.
+
+
+
+      
+
+[26]
+
+
+
+D. Marcos, R. Hamid, D. Tuia, Geospatial correspondences for multimodal
+registration, in: Conference on Computer Vision and Pattern Recognition
+(CVPR), 2016.
+
+
+
+      
+
+[27]
+
+
+
+M. Vakalopoulou, K. Karantzalos, N. Komodakis, N. Paragios, Graph-based
+registration, change detection, and classification in very high resolution
+multitemporal remote sensing data, IEEE Journal of Selected Topics in Applied
+Earth Observations and Remote Sensing 9 (7) (2016) 2940–2951.
+
+
+
+      
+
+[28]
+
+
+
+C. A. Glasbey, An analysis of histogram-based thresholding algorithms, CVGIP:
+Graphical models and image processing 55 (6) (1993) 532–537.
+
+
+
+      
+
+[29]
+
+
+
+M. Volpi, D. Tuia, Dense semantic labeling of subdecimeter resolution images
+with convolutional neural networks, IEEE Transactions on Geoscience and
+Remote Sensing 55 (2) (2017) 881–893.
+
+
+
+      
+
+[30]
+
+
+
+B. Hariharan, P. Arbeláez, R. Girshick, J. Malik, Hypercolumns for object
+segmentation and fine-grained localization, in: Conference on Computer Vision
+and Pattern Recognition (CVPR), 2015, pp. 447–456.
+
+
+
+      
+
+[31]
+
+
+
+D. Marcos, M. Volpi, B. Kellenberger, D. Tuia, Land cover mapping at very high
+resolution with rotation equivariant CNNs: towards small yet accurate
+models, ISPRS Journal of Photogrammetry and Remote Sensing.
+
+
+
+      
+
+[32]
+
+
+
+J. E. Vargas-Muñoz, D. Marcos, S. Lobry, J. A. dos Santos, A. X.
+Falcão, D. Tuia, Correcting misaligned rural building annotations in
+OpenStreetMap using convolutional neural networks evidence, in: IEEE
+International Geoscience and Remote Sensing Symposium (IGARSS), 2018.
+
+
+
+      
+
+[33]
+
+
+
+N. Otsu, A threshold selection method from gray-level histograms, IEEE
+Transactions on Systems, Man, and Cybernetics 9 (1) (1979) 62–66.
+
+
+
+      
+
+[34]
+
+
+
+S. U. Lee, S. Y. Chung, R. H. Park, A comparative performance study of several
+global thresholding techniques for segmentation, Computer Vision, Graphics,
+and Image Processing 52 (2) (1990) 171–190.
+
+
+
+      
+
+[35]
+
+
+
+S. Ren, K. He, R. Girshick, J. Sun, Faster R-CNN: Towards real-time object
+detection with region proposal networks, IEEE Transactions on Pattern
+Analysis and Machine Intelligence 39 (6) (2017) 1137–1149.
+
+
+
+      
+
+[36]
+
+
+
+B. D. de Vos, F. F. Berendsen, M. A. Viergever, M. Staring, I. Išgum,
+End-to-end unsupervised deformable image registration with a convolutional
+neural network, in: Deep Learning in Medical Image Analysis and Multimodal
+Learning for Clinical Decision Support, Springer, 2017, pp. 204–212.
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    Experimental support, please
+    
+view the build logs
+
+    for errors. Generated by
+    
+
+      
+
+        L
+        
+A
+
+        T
+        
+E
+
+      
+
+      
+xml
+
+      
+
+    
+.
+  
+
+  
+
+    
+Instructions for reporting errors
+
+    
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+    
+
+      
+Click the "Report Issue" 
+(
+
+            
+
+          
+)
+ button, located in the page header.
+
+    
+
+    
+Tip:
+ You can select the relevant text first, to include it in your report.
+
+    
+Our team has already identified 
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+    
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 
+list of packages that need conversion
+, and welcome 
+developer contributions
+.
+
+  
+
+
+
+  
+
+    
+
+      
+
+        We gratefully acknowledge support from
+        our 
+major funders
+,
+        
+member institutions
+, 
+,
+        and all contributors.
+      
+
+      
+
+        
+About
+
+        
+·
+
+        
+Help
+
+        
+·
+
+        
+Contact
+
+        
+·
+
+        
+Subscribe
+
+        
+·
+
+        
+Copyright
+
+        
+·
+
+        
+Privacy
+
+        
+·
+
+        
+Accessibility
+
+        
+·
+
+        
+Operational Status
+ (opens in new tab)
+
+      
+
+    
+
+
+    
+
+      
+Major funding support from
+
+      
+
+        
+
+          
+
+        
+
+        
+
+          
+
+        
+
+        
+
+          
+
+        
+
+      
+
+    
+
+  
+
+
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+
+
+

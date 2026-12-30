@@ -1,0 +1,14 @@
+用户请求检索“真值也会错，识别地物语义后跳过/忽略或纠正标注”的相关论文。本轮仅检索与出处/作者代码核验，无新实现/下载权重/训练。
+使用nature-academic-search的multi-source-search工作流。HF paper_search返回UNAVAILABLE，改用arXiv/CVF原文、作者项目页和GitHub连接器。CVF个别页面403时以官方索引、PDF及arXiv/作者代码交叉核验。
+
+已筛选6篇：
+1. Lad & Mueller, Estimating label quality and errors in semantic segmentation data via any model，ICML DMLR Workshop 2023（非ICML主会），arXiv2307.05080。cleanlab分割像素/图像质量评分；要求样本外语义类别概率。本项目应按地理组产生OOF概率，不能把当前校验器“当前/候选正确性”两通道直接当语义类别pred_probs。
+2. Penquitt等，Learning to Detect Label Errors by Making Them: A Method for Segmentation and Object Detection Datasets，arXiv2025，2508.17930，本轮未确认主会接收。合成漏标/类别错误/额外对象等，复合输入，用实例分割学习错标检测。作者代码已核实，原实现使用Detectron2/Cascade实例分割，不是现成轻量U-Net头。
+3. Rottmann & Reese，Automated Detection of Label Errors in Semantic Segmentation Datasets via Deep Learning and Uncertainty Quantification，WACV2023，3214–3223。连通分量级不确定性质检；未核实独立代码入口。
+4. Li等，SegEarth-OV: Towards Training-Free Open-Vocabulary Segmentation for Remote Sensing Images，CVPR2025，10545–10556，arXiv2410.01768，作者代码likyoo/SegEarth-OV已核实。可提供遥感语义证据，拟用于草地/跑道/屋顶冲突检测；该组合是本项目适配建议，不是论文已验证的BONAI运动场清洗方法。SimFeatUp需无标注图像预训练；training-free不等于没有预训练。
+5. Liu等，Adaptive Early-Learning Correction for Segmentation from Noisy Annotations，CVPR2022，2606–2616，arXiv2110.03740，Kangningthu/ADELE。按类别监测噪声记忆并纠正标签，带跨尺度一致性；是训练动态方法，不可直接用来解释冻结模型的推理轮间震荡。
+6. Liu等，AIO2: Online Correction of Object Labels for Deep Learning with Incomplete Annotation in Remote Sensing Image Segmentation，TGRS2024卷62，DOI10.1109/TGRS.2024.3373908，arXiv2403.01641，zhu-xlab/AIO2。EMA教师+ACT触发+对象级O2C纠正，主要建筑地基漏标；不等同屋顶/草地误标，EMA教师不是完全独立裁判。
+
+建议优先阅读：SegEarth-OV提供独立地物语义、cleanlab作评分基线、2025合成错误检测论文设计专用质检器；先做单模块语义冲突检出并忽略/排除，再验证候选改标。所有目标映射沿用用户口径，厂区非目标，不因通用teacher预测building就补入目标。现有人工标注继续只作留出比较。
+Active Label Correction for Semantic Segmentation with Foundation Models（2403.10820）也检到，但包含向人工标注者发起纠错查询，与当前自动化目标不同，不列主要推荐。
+结构化检索清单和BibTeX：纠错/分析/标注质检文献_20261108/papers.json、references.bib。出处及代码入口在清单中逐条保存。

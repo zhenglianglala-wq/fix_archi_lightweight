@@ -1,0 +1,13 @@
+{"epoch": 1, "loss": 1.96843, "val1024_cor_iou": 0.797085, "val1024_clean_iou": 0.938755, "val1024_rgb_iou": 0.563877, "score": 0.81438, "seconds": 742.5}
+{"epoch": 2, "loss": 1.93271, "val1024_cor_iou": 0.795284, "val1024_clean_iou": 0.956886, "val1024_rgb_iou": 0.564504, "score": 0.826627, "seconds": 763.3}
+{"epoch": 3, "loss": 1.89677, "val1024_cor_iou": 0.779894, "val1024_clean_iou": 0.911365, "val1024_rgb_iou": 0.574369, "score": 0.780944, "seconds": 732.4}
+{"epoch": 4, "loss": 1.82705, "val1024_cor_iou": 0.789071, "val1024_clean_iou": 0.994704, "val1024_rgb_iou": 0.557651, "score": 0.840479, "seconds": 769.0}
+{"epoch": 5, "loss": 1.78108, "val1024_cor_iou": 0.801232, "val1024_clean_iou": 0.970657, "val1024_rgb_iou": 0.55862, "score": 0.841417, "seconds": 728.7}
+{"epoch": 6, "loss": 1.74137, "val1024_cor_iou": 0.798746, "val1024_clean_iou": 0.971769, "val1024_rgb_iou": 0.587089, "score": 0.840386, "seconds": 778.4}
+{"epoch": 7, "loss": 1.72116, "val1024_cor_iou": 0.797799, "val1024_clean_iou": 0.966942, "val1024_rgb_iou": 0.576117, "score": 0.836056, "seconds": 731.0}
+{"epoch": 8, "loss": 1.69238, "val1024_cor_iou": 0.79869, "val1024_clean_iou": 0.973795, "val1024_rgb_iou": 0.571604, "score": 0.841864, "seconds": 767.8}
+{"epoch": 9, "loss": 1.66629, "val1024_cor_iou": 0.774246, "val1024_clean_iou": 0.936902, "val1024_rgb_iou": 0.590004, "score": 0.795861, "seconds": 731.3}
+{"epoch": 10, "loss": 1.63351, "val1024_cor_iou": 0.794339, "val1024_clean_iou": 0.962371, "val1024_rgb_iou": 0.588581, "score": 0.830033, "seconds": 768.4}
+{"epoch": 11, "loss": 1.61377, "val1024_cor_iou": 0.799509, "val1024_clean_iou": 0.966254, "val1024_rgb_iou": 0.571842, "score": 0.836822, "seconds": 733.0}
+{"epoch": 12, "loss": 1.59116, "val1024_cor_iou": 0.78052, "val1024_clean_iou": 0.925212, "val1024_rgb_iou": 0.586383, "score": 0.791799, "seconds": 764.7}
+{"epoch": 13, "loss": 1.59086, "val1024_cor_iou": 0.78663, "val1024_clean_iou": 0.950018, "val1024_rgb_iou": 0.592281, "score": 0.814986, "seconds": 725.0}

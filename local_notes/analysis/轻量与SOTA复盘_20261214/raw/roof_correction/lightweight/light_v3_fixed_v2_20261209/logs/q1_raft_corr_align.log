@@ -1,0 +1,39 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [q1_raft_corr_align] variant=q1_raft_corr params=16.12M (<20M OK) device=cuda:0
+[q1_raft_corr_align ep 1/60] loss=5.1006 val1024_cor=74.87% clean=90.13% rgb=41.92% score=0.7500 (1339.7s)
+[q1_raft_corr_align ep 2/60] loss=3.7971 val1024_cor=77.13% clean=93.28% rgb=45.20% score=0.7906 (1322.9s)
+[q1_raft_corr_align ep 3/60] loss=3.5050 val1024_cor=78.74% clean=97.22% rgb=50.10% score=0.8322 (1330.4s)
+[q1_raft_corr_align ep 4/60] loss=3.2745 val1024_cor=79.42% clean=96.60% rgb=51.87% score=0.8326 (1326.2s)
+[q1_raft_corr_align ep 5/60] loss=3.0888 val1024_cor=78.06% clean=93.77% rgb=52.19% score=0.8012 (1298.8s)
+[q1_raft_corr_align ep 6/60] loss=2.8796 val1024_cor=78.72% clean=93.30% rgb=52.82% score=0.8026 (1348.7s)
+[q1_raft_corr_align ep 7/60] loss=2.7863 val1024_cor=80.07% clean=96.20% rgb=53.83% score=0.8346 (1311.8s)
+[q1_raft_corr_align ep 8/60] loss=2.6233 val1024_cor=80.44% clean=97.37% rgb=54.86% score=0.8461 (1335.1s)
+[q1_raft_corr_align ep 9/60] loss=2.5826 val1024_cor=80.67% clean=97.41% rgb=54.55% score=0.8481 (1327.5s)
+[q1_raft_corr_align ep 10/60] loss=2.4872 val1024_cor=81.44% clean=97.36% rgb=55.62% score=0.8535 (1322.7s)
+[q1_raft_corr_align ep 11/60] loss=2.3689 val1024_cor=81.03% clean=97.93% rgb=55.41% score=0.8526 (1333.8s)
+[q1_raft_corr_align ep 12/60] loss=2.3280 val1024_cor=80.61% clean=97.66% rgb=56.90% score=0.8487 (1308.1s)
+[q1_raft_corr_align ep 13/60] loss=2.2242 val1024_cor=78.94% clean=95.71% rgb=57.30% score=0.8224 (1342.8s)
+[q1_raft_corr_align ep 14/60] loss=2.2238 val1024_cor=81.28% clean=97.59% rgb=56.59% score=0.8536 (1312.6s)
+[q1_raft_corr_align ep 15/60] loss=2.1708 val1024_cor=81.68% clean=97.73% rgb=57.65% score=0.8569 (1327.6s)
+[q1_raft_corr_align ep 16/60] loss=2.0366 val1024_cor=80.75% clean=96.13% rgb=57.97% score=0.8391 (1333.8s)
+[q1_raft_corr_align ep 17/60] loss=2.0578 val1024_cor=80.03% clean=94.84% rgb=58.42% score=0.8240 (1311.4s)
+[q1_raft_corr_align ep 18/60] loss=2.0796 val1024_cor=81.53% clean=96.69% rgb=57.29% score=0.8492 (1342.3s)
+[q1_raft_corr_align ep 19/60] loss=2.0766 val1024_cor=81.58% clean=96.94% rgb=58.63% score=0.8514 (1314.8s)
+[q1_raft_corr_align ep 20/60] loss=1.9970 val1024_cor=82.00% clean=97.42% rgb=57.60% score=0.8581 (1336.2s)
+[q1_raft_corr_align ep 21/60] loss=1.9457 val1024_cor=81.87% clean=97.40% rgb=58.17% score=0.8570 (1321.7s)
+[q1_raft_corr_align ep 22/60] loss=1.9355 val1024_cor=82.14% clean=98.06% rgb=58.87% score=0.8612 (1335.2s)
+[q1_raft_corr_align ep 23/60] loss=1.9182 val1024_cor=81.78% clean=98.00% rgb=59.10% score=0.8583 (1332.2s)
+[q1_raft_corr_align ep 24/60] loss=1.8463 val1024_cor=82.93% clean=98.91% rgb=58.37% score=0.8692 (1321.1s)
+[q1_raft_corr_align ep 25/60] loss=1.8845 val1024_cor=81.18% clean=97.87% rgb=59.28% score=0.8535 (1340.0s)
+[q1_raft_corr_align ep 26/60] loss=1.8361 val1024_cor=82.04% clean=97.72% rgb=59.20% score=0.8596 (1313.4s)
+[q1_raft_corr_align ep 27/60] loss=1.7889 val1024_cor=81.77% clean=97.33% rgb=59.37% score=0.8558 (1345.2s)
+[q1_raft_corr_align ep 28/60] loss=1.8145 val1024_cor=80.83% clean=96.19% rgb=59.66% score=0.8402 (1321.6s)
+[q1_raft_corr_align ep 29/60] loss=1.7644 val1024_cor=82.23% clean=97.30% rgb=59.75% score=0.8590 (1328.6s)
+>>> [q1_raft_corr_align] Early stopped at ep 29 (best ep=24, score=0.8692)
+>>> [DONE q1_raft_corr_align] params=16.12M best_ep=24 BONAI_cal=80.62%(cln=97.32%,rgb=55.02%) | 3DS_cal=88.20% | vis=35 panels

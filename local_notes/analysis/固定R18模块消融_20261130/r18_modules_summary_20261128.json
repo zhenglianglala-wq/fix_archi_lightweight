@@ -1,0 +1,137 @@
+[
+  {
+    "run_name": "m0_r18_base",
+    "modules": {
+      "use_warp": false,
+      "use_aspp": false,
+      "use_highfreq": false,
+      "use_conflict_fusion": false,
+      "boundary_weight": 1.0
+    },
+    "params": 15072529,
+    "nogate_corrupted_iou": 0.7109,
+    "nogate_clean_iou": 0.981527,
+    "gated_corrupted_iou": 0.710808,
+    "gated_clean_iou": 0.985398,
+    "rgb_only_iou": 0.53287,
+    "shift_iou": 0.684243,
+    "partial_iou": 0.811817,
+    "missing_iou": 0.657492,
+    "mixed_iou": 0.689679,
+    "net_errors_removed": 37199777,
+    "edit_precision": 0.714936,
+    "selected_rule": {
+      "add_minimum": 0.45,
+      "erase_minimum": 0.45,
+      "margin": 0.08
+    }
+  },
+  {
+    "run_name": "m1_r18_warp",
+    "modules": {
+      "use_warp": true,
+      "use_aspp": false,
+      "use_highfreq": false,
+      "use_conflict_fusion": false,
+      "boundary_weight": 1.0
+    },
+    "params": 15127876,
+    "nogate_corrupted_iou": 0.702367,
+    "nogate_clean_iou": 0.981165,
+    "gated_corrupted_iou": 0.701758,
+    "gated_clean_iou": 0.982085,
+    "rgb_only_iou": 0.528057,
+    "shift_iou": 0.675163,
+    "partial_iou": 0.802902,
+    "missing_iou": 0.651305,
+    "mixed_iou": 0.677662,
+    "net_errors_removed": 34652216,
+    "edit_precision": 0.703111,
+    "selected_rule": {
+      "add_minimum": 0.45,
+      "erase_minimum": 0.6,
+      "margin": 0.03
+    }
+  },
+  {
+    "run_name": "m2_r18_aspp",
+    "modules": {
+      "use_warp": false,
+      "use_aspp": true,
+      "use_highfreq": false,
+      "use_conflict_fusion": false,
+      "boundary_weight": 1.0
+    },
+    "params": 17303313,
+    "nogate_corrupted_iou": 0.710417,
+    "nogate_clean_iou": 0.975397,
+    "gated_corrupted_iou": 0.709493,
+    "gated_clean_iou": 0.985535,
+    "rgb_only_iou": 0.524894,
+    "shift_iou": 0.691068,
+    "partial_iou": 0.808584,
+    "missing_iou": 0.651924,
+    "mixed_iou": 0.686394,
+    "net_errors_removed": 38372565,
+    "edit_precision": 0.741276,
+    "selected_rule": {
+      "add_minimum": 0.6,
+      "erase_minimum": 0.6,
+      "margin": 0.03
+    }
+  },
+  {
+    "run_name": "m3_r18_highfreq_boundary",
+    "modules": {
+      "use_warp": false,
+      "use_aspp": false,
+      "use_highfreq": true,
+      "use_conflict_fusion": false,
+      "boundary_weight": 2.5
+    },
+    "params": 15076609,
+    "nogate_corrupted_iou": 0.706882,
+    "nogate_clean_iou": 0.988555,
+    "gated_corrupted_iou": 0.705471,
+    "gated_clean_iou": 0.989229,
+    "rgb_only_iou": 0.529274,
+    "shift_iou": 0.685294,
+    "partial_iou": 0.808719,
+    "missing_iou": 0.646597,
+    "mixed_iou": 0.681276,
+    "net_errors_removed": 36938633,
+    "edit_precision": 0.737522,
+    "selected_rule": {
+      "add_minimum": 0.45,
+      "erase_minimum": 0.45,
+      "margin": 0.03
+    }
+  },
+  {
+    "run_name": "m4_r18_conflict_attn",
+    "modules": {
+      "use_warp": false,
+      "use_aspp": false,
+      "use_highfreq": false,
+      "use_conflict_fusion": true,
+      "boundary_weight": 1.0
+    },
+    "params": 18573910,
+    "nogate_corrupted_iou": 0.715365,
+    "nogate_clean_iou": 0.9916,
+    "gated_corrupted_iou": 0.712486,
+    "gated_clean_iou": 0.991486,
+    "rgb_only_iou": 0.526623,
+    "shift_iou": 0.696521,
+    "partial_iou": 0.810689,
+    "missing_iou": 0.65477,
+    "mixed_iou": 0.687965,
+    "net_errors_removed": 38166809,
+    "edit_precision": 0.717104,
+    "selected_rule": {
+      "add_minimum": 0.45,
+      "erase_minimum": 0.6,
+      "margin": 0.03
+    }
+  }
+]

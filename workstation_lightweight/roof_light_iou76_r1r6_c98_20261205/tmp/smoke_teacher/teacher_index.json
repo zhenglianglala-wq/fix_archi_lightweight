@@ -1,0 +1,9 @@
+{
+  "checkpoint": "/home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/best.pt",
+  "stride": 2,
+  "count": 2,
+  "files": {
+    "beijing_arg__L18_99024_215696__0_0.png": "beijing_arg__L18_99024_215696__0_0_s2.png",
+    "beijing_arg__L18_99024_215696__0_1024.png": "beijing_arg__L18_99024_215696__0_1024_s2.png"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "scope": "Returned integer counters and derived metrics, not full raw prediction recomputation",
+  "stages": [
+    {
+      "stage": "calibrate_crop",
+      "rows": 1440,
+      "modes": {
+        "shift": 288,
+        "partial": 288,
+        "missing": 288,
+        "mixed": 288,
+        "clean": 288
+      },
+      "routes_verified": [
+        "B",
+        "C_0",
+        "C_1",
+        "C_2",
+        "C_3",
+        "C_4",
+        "C_5"
+      ],
+      "integer_counter_comparisons": 7490,
+      "selected_route": "C_2",
+      "macro_last": 0.6750461779573677,
+      "clean_last": 0.9911592665621181,
+      "actual_single_round_damage": 24441503,
+      "candidate_four_round_damage": 2272702,
+      "correct_damage_reduction": 0.9070146381750746,
+      "correct_edit_reduction": 0.697964769407668,
+      "recorded_wrong_denominator": 104555139,
+      "corrected_checks": {
+        "gain_pass": true,
+        "stable_pass": true,
+        "clean_pass": true,
+        "damage_reduction_pass": true,
+        "fewer_edits_pass": true,
+        "lock_pass": true
+      },
+      "corrected_all_pass": true,
+      "all_pass_used_for_selection": true,
+      "files": {
+        "metrics.json": {
+          "bytes": 6363022,
+          "sha256": "da7f2cc7e63fcf2472016cdb43331b567423b1935f0702ea12c2c2257575fc68"
+        },
+        "per_case.jsonl": {
+          "bytes": 76014533,
+          "sha256": "78aaa9d16264977133191d698ba769bcb3e7b05014c9bc060209acc5cedf2cdb"
+        }
+      }
+    },
+    {
+      "stage": "audit_crop",
+      "rows": 1440,
+      "modes": {
+        "shift": 288,
+        "partial": 288,
+        "missing": 288,
+        "mixed": 288,
+        "clean": 288
+      },
+      "routes_verified": [
+        "A",
+        "B",
+        "C_2",
+        "old_gate",
+        "protected",
+        "shadow"
+      ],
+      "integer_counter_comparisons": 6420,
+      "selected_route": "C_2",
+      "macro_last": 0.6719891143388439,
+      "clean_last": 0.9867094728082358,
+      "actual_single_round_damage": 26243544,
+      "candidate_four_round_damage": 2385220,
+      "correct_damage_reduction": 0.9091121229663188,
+      "correct_edit_reduction": 0.7266691422420047,
+      "recorded_wrong_denominator": 105401056,
+      "corrected_checks": {
+        "gain_pass": true,
+        "stable_pass": true,
+        "clean_pass": false,
+        "damage_reduction_pass": true,
+        "fewer_edits_pass": true,
+        "lock_pass": true
+      },
+      "corrected_all_pass": false,
+      "all_pass_used_for_selection": true,
+      "files": {
+        "metrics.json": {
+          "bytes": 337352,
+          "sha256": "8a175f80162421d49c6ecbd8fb5ecd443a535a55175b9eea782c389c5786dac0"
+        },
+        "per_case.jsonl": {
+          "bytes": 65965675,
+          "sha256": "e4fe600d9381f872db7693b7f35a86ae19263d492f34fcb44bec2203ca4f20ad"
+        }
+      }
+    },
+    {
+      "stage": "calibrate_native",
+      "rows": 1440,
+      "modes": {
+        "shift": 288,
+        "partial": 288,
+        "missing": 288,
+        "mixed": 288,
+        "clean": 288
+      },
+      "routes_verified": [
+        "B",
+        "C_0",
+        "C_1",
+        "C_2",
+        "C_3",
+        "C_4",
+        "C_5"
+      ],
+      "integer_counter_comparisons": 7490,
+      "selected_route": "C_0",
+      "macro_last": 0.6865535396256257,
+      "clean_last": 0.9946499710177718,
+      "actual_single_round_damage": 96809251,
+      "candidate_four_round_damage": 8579835,
+      "correct_damage_reduction": 0.9113738107528587,
+      "correct_edit_reduction": 0.7132573425754702,
+      "recorded_wrong_denominator": 399200230,
+      "corrected_checks": {
+        "gain_pass": true,
+        "stable_pass": true,
+        "clean_pass": true,
+        "damage_reduction_pass": true,
+        "fewer_edits_pass": true,
+        "lock_pass": true
+      },
+      "corrected_all_pass": true,
+      "all_pass_used_for_selection": true,
+      "files": {
+        "metrics.json": {
+          "bytes": 6424045,
+          "sha256": "c0d2300e6a50e763c508c08fb9fbf9d53aebafdc3948ff7e03e9143dac5decb4"
+        },
+        "per_case.jsonl": {
+          "bytes": 79239545,
+          "sha256": "658c4c9b6ed291b8f9d5680572859decaf9eb1418cc09c434fbf739db0ed08ab"
+        }
+      }
+    },
+    {
+      "stage": "audit_native",
+      "rows": 1440,
+      "modes": {
+        "shift": 288,
+        "partial": 288,
+        "missing": 288,
+        "mixed": 288,
+        "clean": 288
+      },
+      "routes_verified": [
+        "A",
+        "B",
+        "C_0",
+        "old_gate",
+        "protected",
+        "shadow"
+      ],
+      "integer_counter_comparisons": 6420,
+      "selected_route": "C_0",
+      "macro_last": 0.6778844325526951,
+      "clean_last": 0.9956375272094067,
+      "actual_single_round_damage": 101214576,
+      "candidate_four_round_damage": 8059216,
+      "correct_damage_reduction": 0.9203749467863206,
+      "correct_edit_reduction": 0.745967842544409,
+      "recorded_wrong_denominator": 404600434,
+      "corrected_checks": {
+        "gain_pass": true,
+        "stable_pass": true,
+        "clean_pass": true,
+        "damage_reduction_pass": true,
+        "fewer_edits_pass": true,
+        "lock_pass": true
+      },
+      "corrected_all_pass": true,
+      "all_pass_used_for_selection": true,
+      "files": {
+        "metrics.json": {
+          "bytes": 340053,
+          "sha256": "c60df15f2afe993ae3deda9a9bad7543730eb84ef414b8838fa36cd399593d58"
+        },
+        "per_case.jsonl": {
+          "bytes": 68841868,
+          "sha256": "bd3dba65b07922e61aaff3e70fdc3ff31c33549c68a7f290f8e81a1ffd23e2ee"
+        }
+      }
+    },
+    {
+      "stage": "manual_holdout",
+      "rows": 80,
+      "modes": {
+        "clean": 16,
+        "shift": 16,
+        "partial": 16,
+        "missing": 16,
+        "mixed": 16
+      },
+      "routes_verified": [
+        "A",
+        "B",
+        "C_locked",
+        "old_gate",
+        "protected",
+        "shadow"
+      ],
+      "integer_counter_comparisons": 6420,
+      "selected_route": "C_locked",
+      "macro_last": 0.4534049159891194,
+      "clean_last": 0.8779071721232018,
+      "actual_single_round_damage": 2889232,
+      "candidate_four_round_damage": 103637,
+      "correct_damage_reduction": 0.9641299141086628,
+      "correct_edit_reduction": 0.9525488871998607,
+      "recorded_wrong_denominator": null,
+      "corrected_checks": {
+        "gain_pass": true,
+        "stable_pass": true,
+        "clean_pass": false,
+        "damage_reduction_pass": true,
+        "fewer_edits_pass": true,
+        "lock_pass": false
+      },
+      "corrected_all_pass": false,
+      "all_pass_used_for_selection": false,
+      "files": {
+        "metrics.json": {
+          "bytes": 3368638,
+          "sha256": "b0503b4d3476c06a590897c315d3e886e34811be2bb646ed1d93dd1bfe379fc1"
+        },
+        "per_case.jsonl": {
+          "bytes": 3834714,
+          "sha256": "b3b0bea4bba74b421b5c6b74160016953b878412f41c2034e42406cf175e51fd"
+        }
+      },
+      "net_counts_from_initial": {
+        "repaired": 55737,
+        "damaged": 103501
+      },
+      "clean_counts": {
+        "tp": 339614,
+        "fp": 47231,
+        "fn": 0
+      }
+    }
+  ],
+  "raw_prediction_files_recomputed": 0,
+  "total_case_rows": 5840,
+  "not_independent_samples": true
+}

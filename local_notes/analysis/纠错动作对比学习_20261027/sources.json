@@ -1,0 +1,59 @@
+[
+  {
+    "image": "case_1.png",
+    "selection": "固定弯曲屋顶示例",
+    "case": 70,
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    },
+    "mode": "shift"
+  },
+  {
+    "image": "case_2.png",
+    "selection": "相对对照改善最多的示例",
+    "case": 211,
+    "source": {
+      "index": 19,
+      "image": "images/trainval/images/chengdu_google__L18_107584_206672__0_1024.png",
+      "group": "L18_107584_206672",
+      "image_id": 30,
+      "annotation": "bonai_chengdu_trainval.json",
+      "crop_xywh": [
+        169,
+        408,
+        256,
+        256
+      ]
+    },
+    "mode": "missing"
+  },
+  {
+    "image": "case_3.png",
+    "selection": "相对对照下降最多的示例",
+    "case": 299,
+    "source": {
+      "index": 43,
+      "image": "images/trainval/images/jinan_arg__L18_102344_216248__1024_1024.png",
+      "group": "L18_102344_216248",
+      "image_id": 12,
+      "annotation": "bonai_jinan_trainval.json",
+      "crop_xywh": [
+        768,
+        0,
+        256,
+        256
+      ]
+    },
+    "mode": "mixed"
+  }
+]

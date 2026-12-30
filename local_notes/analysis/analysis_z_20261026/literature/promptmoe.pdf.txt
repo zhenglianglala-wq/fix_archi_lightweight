@@ -1,0 +1,983 @@
+
+PAGE 1
+PromptMoE: A Segmentation Reﬁnement Framework Leveraging Mixture of
+Experts for Improved Prompting
+Stephen Price Danielle L. Cote Elke A. Rundensteiner
+Worcester Polytechnic Institute
+{sprice, dlcote2, rundenst }@wpi.edu
+Abstract
+High-quality segmentations are critical in vision tasks
+where boundary accuracy is important (e.g., medical di-
+agnostics, quality control, etc.). Recently, promptable vi-
+sion models have emerged as effective backbones for seg-
+mentation reﬁnement frameworks. However , their perfor-
+mance not only hinges on prompt quality, they also must
+overcome noisy input masks and semantically ambiguous
+outputs from promptable models. Existing prompt-based
+reﬁners rely on ﬁxed prompt rules, making them brittle to
+changing failure modes and new tasks or domains. We pro-
+pose PromptMoE, a model-agnostic MoE-driven prompting
+reﬁner effective in segmentation reﬁnement across tasks and
+domains. PromptMoE features three collaborative modules
+to reﬁne an initial mask: our MoE-based Image-Informed
+Prompting framework (IIP) takes an image and coarse mask
+and produces a set of expert score maps to guide prompt
+generation, the Dynamic Expert Selector (DES) activates
+only the most relevant experts and fuses their maps to
+avoid dense evaluation and signal dilution, and the Prompt-
+Placement Explorer (PPE) explores the fused guidance map
+to place high-conﬁdence spatially diverse point prompts.
+Across ﬁve benchmark datasets (BIG, VOC, DA VIS585, EC-
+SSD, MSRA-B), PromptMoE achieves statistically signif-
+icant gains over SOTA methods CascadePSP , SegReﬁner ,
+and SAMReﬁner on semantic, instance, and salient tasks,
+with mean improvements of +6.24 IoU / +8.99 BIoU.
+1. Introduction
+Motivation. Automated vision systems are increasingly de-
+ployed across domains ranging from autonomous driving
+and robotics to quality control [ 12, 19, 48]. Many of these
+applications require precise pixel-level masks [ 23, 35]. For
+example, in cancer diagnostics, small boundary errors or
+missed regions can impact lesion margins and volume es-
+timates, possibly altering a diagnosis and even resulting in
+a misdiagnosis [ 4, 44]. In photo-editing, imprecise masks
+cause background leakage or clipped limbs, requiring te-
+Figure 1. Consuming coarse unreﬁned mask (left), PromptMoE
+produces reﬁned segmentation (ours) with improved boundary.
+dious manual correction [26, 50]. Despite rapid advances in
+image processing tasks from classiﬁcation [ 11] to detection
+[53] and large-scale pretraining [ 13, 31], producing high-
+quality segmentation remains challenging [ 9, 45].
+Segmentation Reﬁnement. Consequently, segmenta-
+tion reﬁnement has emerged as a growing ﬁeld of study
+[9, 24, 29, 35, 45]. For that, a coarse mask produced
+by a base predictor is passed to a secondary model dedi-
+cated to reﬁning the segmentation quality [ 9, 45], as shown
+in Fig. 1. However, the current reﬁnement approaches
+tend to be predictor-dependent (tied to a speciﬁc backbone)
+[10, 24, 52], task-dependent (designed for a speciﬁc seg-
+mentation task, e.g., semantic vs. instance) [ 27, 28], or
+tuned to a speciﬁc domain (e.g., medical [42] or urban [41]).
+Since its recent release, Segment-Anything Model
+(SAM) has seen rapid adoption across vision domains and
+tasks [ 22, 33, 51]. More recently, works such as SAMRe-
+ﬁner [ 29] and DualSight [ 35] show that SAM’s zero-shot
+prompting can achieve segmentation reﬁnement quality be-
+yond that produced by classical reﬁners (such as those listed
+above). This re-frames reﬁnement as a prompt generation
+task rather than a new reﬁner architecture design problem.
+Challenges. These recent prompt-based methods, while
+powerful, face numerous challenges, as listed below:
+C1. Semantic Ambiguity: Promptable vision models are
+semantically ambiguous, maximizing mask–prompt
+alignment rather than class-speciﬁc semantics [ 47]. In
+This CVPR paper is the Open Access version, provided by the Computer Vision Foundation.
+ Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+6325
+
+
+PAGE 2
+Fig. 2, near-identical prompts (green dot) can segment
+a full person, jacket, shirt, or tie. As a result, it is difﬁ-
+cult to construct prompts that sufﬁciently constrain the
+model to reliably segment the intended object.
+Figure 2. C1 (Semantic Ambiguity): Near-identical prompts seg-
+ment vastly different subregions (jacket, shirt, tie, or full person).
+C2. Intra-Prompt Interaction: While more detailed
+prompts may help resolve C1, simply adding more
+components is not always beneﬁcial. Even when com-
+ponents perform well independently, their combination
+can bias the model to speciﬁc regions, suppressing true
+structures (Fig. 3). Thus, reﬁners must account for per-
+component quality and intra-prompt interactions.
+Figure 3. C2 (Intra-Prompt Interaction): Prompts A, B, and
+C perform well in isolation, yet overemphasize subregions (here,
+front middle of car) when aggregated, suppressing true structures.
+C3. Noisy Inputs: Unreﬁned masks are often corrupted by
+holes, missing parts, or background leakage. If the re-
+ﬁner cannot detect and suppress this noise, it can prop-
+agate through reﬁnement into the ﬁnal mask (Fig. 4).
+Figure 4. C3 (Noisy Inputs): Initial segmentation of a donut with
+a false center misleads edge-distance map in placing an inclusion
+point at the center. This degrades the ﬁnal mask when prompted.
+C4. Diverse Image Characteristics: For a general-purpose
+reﬁner to be effective, it must adapt across scenes.
+However, image characteristics used to guide prompt-
+ing are highly context-dependent (Supp. Sec. E). Cues
+that work well in some scenes may fail in others, mak-
+ing it challenging for a reﬁner to adapt the prompt-
+generation without access to ground-truth labels.
+State-of-the-Art And Their Limitations . Promptable
+reﬁnement frameworks, being in their infancy, don’t ad-
+dress these complex challenges well. SAMReﬁner [29] aims
+to handle noise by pairing a box and soft-mask prompt
+with a distance-guided inclusion point and optional exclu-
+sion point (C3). However, as we will show, a single pos-
+itive point is often insufﬁcient to resolve semantic ambi-
+guity (C1), and a ﬁxed edge-distance heuristic is brittle in
+complex scenes, particularly for hollow or thin branched
+structures (C3; Fig. 4). By contrast, DualSight [35] in-
+creases the number of points albeit in a heuristic fash-
+ion. It unfortunately ignores the initial mask and exclusion
+points, both found to improve prompt performance [ 29].
+While maximizing point separation to improve coverage
+and reduce intra-prompt interaction (C1/C2), this content-
+agnostic strategy often fails by pushing points to the perime-
+ter, where placements are likely to be incorrect, as we
+demonstrate in Sec. 4.2.
+Our PromptMoE and Its Innovations. We design
+PromptMoE, the ﬁrst mixture-of-experts (MoE) driven
+framework for segmentation reﬁnement that addresses the
+above challenges. To handle noisy input masks (C3) and di-
+verse inputs (C4), we replace ﬁxed-distance heuristics with
+Image-Informed Prompting (IIP) , a set of ten diverse per-
+pixel visual knowledge cues. These complementary ex-
+perts fuse learning-based and classical-vision cues, includ-
+ing photometric, geometric, depth, and region-level struc-
+ture coverage, yielding a context-aware adaptive prompting
+framework robust to noise and generalizable across tasks
+and domains. To address semantic ambiguity (C1) and
+harmful intra-prompt interactions (C2), we introduce the
+Prompt-Placement Explorer (PPE), which balances broader
+coverage with high-conﬁdence placement guided by our ex-
+perts. Since experts vary by context and can be counterpro-
+ductive when fused (C4), we design the Dynamic Expert Se-
+lector (DES), a lightweight sparse router that predicts per-
+expert utility and multi-expert interaction, activating only a
+subset of experts for a given mask to avoid signal dilution
+and reduce computation.
+Key Findings: Our experimental study demonstrates
+consistent performance improvements by PromptMoE;
+yielding average gains of +6.24 IoU / +8.99 BIoU on public-
+benchmark data sets BIG, VOC, DA VIS585, ECSSD, and
+MSRA-B across semantic, instance, and salient segmenta-
+tion tasks, with statistically signiﬁcant improvements over
+SOTA. An ablation of the proposed innovations conﬁrmed
+our IIP and PPE strategies improved boundary alignment
+and suppressed background leakage. DES reduces latency
+by 59.9% and improves accuracy by avoiding diluted ex-
+pert signals. Sensitivity analyses conﬁrm portability across
+SAM backbones and stratiﬁed gains across IoU bands.
+2. Related Works
+2.1. Segmentation Reﬁnement
+Early reﬁnement approaches are model-dependent; they
+augment the base predictor with additional layers to en-
+6326
+
+
+PAGE 3
+Figure 5. PromptMoE: Given an image x and coarse mask M0, a lightweight sparse router selects a high-utility subset of experts by
+maximizing individual utilities Ue and pairwise interactions Iei ,ej , and aggregates their score maps into a guidance map s. Prompt-
+Placement Exploration (PPE) then samples a set of high-conﬁdence, spatially diverse prompts {pt}. Combined with a bounding box from
+M0 and the coarse mask, SAM decoded the embedded image and prompts to a ﬁnal mask ˆM .
+hance output resolution. For example, PointRend [ 24] sam-
+ples uncertain regions and renders ﬁne detail at inference,
+while ReﬁneMask [ 52] injects extra heads to sharpen ob-
+ject perimeters. Encoder-decoder and shape-aware strate-
+gies such as ReﬁneNet [ 28], which fuse multi-scale fea-
+tures to sharpen boundaries, and PolyTransform [27], which
+deforms polygons to better match object contours, can be
+paired with different base predictors, but are trained end-
+to-end for a speciﬁc dataset or domain (e.g., medical [ 42]
+or urban scenes [ 41]). In contrast, model-agnostic reﬁners
+treat the coarse mask as input and post-process it irrespec-
+tive of the predictor. CascadePSP [ 9] performs coarse-to-
+ﬁne reﬁnement with boundary-aware cascades, SegReﬁner
+[45] solves reﬁnement with diffusion-based denoising to re-
+cover crisp edges, We compare against both in Sec. 4.2.
+2.2. Prompt-Driven Segmentation and Reﬁnement
+Recently, promptable foundation models have re-framed re-
+ﬁnement as prompt generation rather than architecture de-
+sign. SAM [ 25] can decode points, boxes, and seed masks
+into high-quality masks, enabling powerful zero-shot per-
+formance [33, 36]. However, SAM optimizes mask–prompt
+afﬁnity rather than class semantics, which can bias solu-
+tions toward high-conﬁdence subregions under ambiguous
+prompts [22, 47]. Therefore, recent reﬁners have developed
+policies for prompt generation. SAMReﬁner [29] empha-
+sizes noise-tolerant prompting by pairing a bounding box
+and soft mask with a central positive point (plus an optional
+negative), reducing false prompts when inputs are noisy.
+DualSight [35] instead spreads multiple points to increase
+spatial coverage and mitigate subregion collapse. However,
+these methods use ﬁxed strategies that are content-agnostic,
+making them brittle to changes in failure modes or image
+domain, as we demonstrate experimentally in Sec. 4.2.
+2.3. Mixture-of-Experts in Computer Vision
+Mixture-of-Experts (MoE) architectures combine multiple
+specialized experts under a learned gating function, en-
+abling conditional computation and modular specialization
+[15, 18, 39]. In their sparse form, only a small subset of ex-
+perts is activated per input, allowing model capacity to scale
+without a proportional increase in computation [ 15, 39]. In
+computer vision, sparse MoE has been used to scale back-
+bone encoders, improving the accuracy–compute trade-off
+by activating a few experts per image [38, 49]. Additionally,
+works have extended MoE to complex prediction tasks like
+semantic segmentation by inserting expert modules inside a
+shared backbone and gating them at the token level [ 49].
+Recently, MoE began to be explored for SAM-based
+frameworks. Wei et al. [ 46] proposed Mixture-of-
+Shape-Experts (MoSE), a dictionary of learned shape-priors
+to synthesize a single-prompt mask for medical image-
+6327
+
+
+PAGE 4
+segmentation. Zhoa et al. proposed Sparse-MoE-SAM
+[54], inserting sparse MoE blocks into the SAM decoder
+to improve plant-disease segmentation. However, both ap-
+proaches use MoE to modify SAM’s architecture (shape
+dictionaries or decoder-level MoE blocks) and boost its
+initial mask predictions in speciﬁc domains. In con-
+trast, PromptMoE is model-agnostic and applies MoE at
+the prompt-generation level, routing over per-pixel image-
+processing experts to generate prompts that reﬁne coarse
+masks rather than modifying SAM’s architecture.
+3. Our PromptMoE Solution
+Fig. 5A (top) illustrates the overall PromptMoE pipeline,
+with magniﬁed views of its core components highlighted at
+the bottom (Fig. 5B–D). As shown in Fig. 5 A, the input
+to our framework is an image x and a coarse binary mask
+M0 from an arbitrary base predictor. We encode both and
+concatenate their embeddings into a joint context vector h
+that summarizes the image-mask pair. This context drives
+our Image-Informed Prompting (IIP) framework, which has
+two key modules: the Dynamic Expert Selector (DES) and
+the Prompt-Placement Explorer (PPE), as in Fig. 5C and
+Fig. 5D, respectively. DES uses this context h to evaluate
+each expert’s expected utility for an image-mask. In paral-
+lel, DES’s interaction head predicts the expected additional
+gain from selecting multiple experts jointly rather than us-
+ing each in isolation. Based on these scores, DES selects
+a small subset of experts that are both high-utility and mu-
+tually complementary for the current image–mask pair and
+routes computation only through them.
+We then fuse their individual guidance maps (Eq. 6) into
+a single guidance map, representing a weighted consensus
+of how similar each pixel is to the target object. PPE takes
+this fused guidance map and converts it into concrete visual
+prompts by iteratively selecting high-score pixels as inclu-
+sion points (Fig 5D). By enforcing a minimum spatial sep-
+aration between points, PPE encourages prompts that cover
+the full object rather than collapsing onto a single high-
+conﬁdence subregion. PPE then selects a single exclusion
+point in a low-scoring background region of the map to sup-
+press background leakage. We combine the inclusion and
+exclusion points with a tight bounding box around M0 and
+a softly encoded version of M0. We feed all prompts into
+SAM’s prompt encoder to obtain the reﬁned mask ˆM .
+3.1. Image-Informed Prompting (IIP)
+To overcome the brittle nature of ﬁxed-heuristic prompters,
+we introduce Image-Informed Prompting (IIP) with a rich
+set of image-processing experts to handle a variety of input
+tasks and image scenes. We deﬁne the collection of comple-
+mentary experts E = {f1,...,f |E| }, each encoding a dis-
+tinct signal derived from x and M0. For each expert ei →E ,
+we compute a normalized per-pixel guidance map over the
+image, conditioned on the coarse mask, where larger values
+indicate pixels that are more likely to belong to the target
+object according to expert ei.
+rei = fei (x, M0) → [0, 1]H→W (1)
+This expert set spans (i) appearance (color, brightness,
+texture), (ii) geometry (distance to boundary), (iii) depth
+consistency, and (iv) region- or proposal-level structure, of-
+fering a diverse range of signals to guide prompting. To-
+gether, these experts combine traditional image-processing
+cues (color, luminance, distance-to-boundary) with signals
+from learned models such as monocular depth estimation
+(with Marigold [21] and SAM-based region proposals. Due
+to space constraints, a complete description of each expert
+and its implementation details is provided in Supp. Sec. F.
+3.2. Dynamic Expert Selection (DES)
+Given our set of experts ( E), a simple approach would be to
+fuse every expert’s score map, producing a dense mixture.
+However, evaluating all experts on every image would be
+both costly and, at times, detrimental to performance. Mis-
+aligned cues can dilute the signal and risk decreasing seg-
+mentation accuracy. To tackle challenge (C4), we instead
+propose DES, a strategy for creating a sparse mixture that
+only activates a small subset of experts for each image [ 39].
+Given (x, M0), DES predicts per-expert utilities Uei (Eq. 3)
+and their interaction Iei ,ej (Eq. 4) seen below to select the
+subset of experts with the highest expected performance.
+3.2.1. Single-Expert Utility
+As shown in Fig. 5C, we ﬁrst learn a per-expert utility that
+predicts the expected reﬁnement quality of each expert for
+an image–mask pair, allowing DES to rank experts by their
+expected effectiveness without evaluating all expert maps.
+To predict the expected utility of an expert ei →E , denoted
+Uei , we reuse the context vector h → Rdctx that summarizes
+the image x and coarse mask M0. For each expert ei →E ,
+we learn an embedding vei → RD , where D is the embed-
+ding dimension. We stack these embeddings row-wise to
+form an embedding matrix V → R|E|→D . To score an expert
+ei, we concatenate the context-expert alignment ( h ↑ vei ),
+the context (h), and the learned embedding representing the
+expert (vei ), forming ωei (Eq. 2). We then map ωei with a
+small MLP , MLPU , to obtain a scalar utility Uei , normal-
+ized to [0, 1] such that higher values correspond to larger
+expected reﬁnement gains. Sec. 3.2.3 has training details.
+ωei =
+[
+h ↑ vei ,h ,v ei
+]
+→ R3D (2)
+Uei = MLPU (ωei ) → [0, 1]. (3)
+3.2.2. Pairwise-Interaction Head
+As shown in Fig. 5, our DES module also estimates the in-
+teraction between experts, i.e., the additional gain achiev-
+6328
+
+
+PAGE 5
+able by selecting multiple experts together, over their in-
+dividual value. To model this interaction, we take inspira-
+tion from heuristic matching layers used in natural language
+inference [6] and construct pairwise-features. We concate-
+nate the element-wise sum, Hadamard (element-wise) prod-
+uct, and absolute difference of the two expert embeddings,
+capturing aggregate capacity, co-activation, and contrast, as
+well as the context vector ( h) to obtain εei ,ej .
+εei ,ej =
+[
+vei + vej ,v ei ↑ vej , |vei ↓ vej |,h
+]
+→ R4D
+A second MLP , MLPI , maps the pair-feature vector
+εei ,ej to an interaction score in [0, 1]. This estimates the
+additional gain from using experts ei and ej together rather
+than either one alone. We train the interaction head jointly
+with the utility head, as described in Sec. 3.2.3.
+Iei ,ej = MLPI (εei ,ej ) → [0, 1]. (4)
+Finally, we compute a paired-expert utility that combines
+the single-expert utilities with their joint interaction:
+Sei ,ej = Uei + Uej + Iei ,ej . (5)
+At inference, we evaluate Sei ,ej over all unordered
+pairs with ei <e j and select the best pair (eiω ,e jω )=
+arg maxei <ej Sei ,ej , using only these experts to guide the
+subsequent fusion and prompting. We then take the guid-
+ance maps reiω and rejω deﬁned in Sec. 3.1 and fuse
+them into a single guidance map, blending their comple-
+mentary cues. We convert the selected utilities Ueiω and
+Uejω into mixture weights via a softmax,
+[
+wiω ,w jω
+]
+=
+softmax
+(
+[ Ueiω ,U ejω ]
+)
+. We use these weights to fuse the
+guidance map (Eq. 6) passed to PPE.
+reiω ,ejω = wiω reiω + wjω rejω (6)
+3.2.3. Dynamic Expert Selector Training Strategy
+To train our DES, we use a single router with two heads:
+single-expert utility ( Ue) and pairwise-expert interaction
+(Iei ,ej ). We train it in three stages: Stage 1 (Expert
+Utilities). For each image-mask pair, we compute qe =
+1
+2 (IoUe + BIoUe) for all experts e and set qω = maxe qe as
+the best single-expert score. We deﬁne regret re = qω ↓ qe
+and minimize the per-example error between predicted and
+actual regret, i.e., |ˆre ↓ re|. Stage 2 (Expert Interactions).
+We then freeze U and train Iei ,ej to predict the gain from
+using a pair versus just either of the two experts individu-
+ally: !ei ,ej = qei ,ej ↓ max(qei ,q ej ). Stage 3 (Joint ﬁne-
+tuning). Finally, we jointly ﬁne-tune both heads.
+To prevent expert collapse early on, we regularized with
+gating-entropy penalties (per-sample and batch-average) to
+spread usage. Additionally, we impose a soft orthogonality
+prior on the expert-embedding matrix V, penalizing devia-
+tions of its Gram matrix from identity:
+Lortho = ϑortho↔VV↑ ↓ I↔2F . (7)
+3.3. Prompt-Placement Exploration (PPE)
+Given the fused guidance map reiω ,ejω from Eq. 6 and
+r0 := reiω ,ejω → [0, 1]H→W , we place the ﬁrst point at its
+global maximum, p0 = arg maxp↓! r0(p). For subsequent
+points, the simplest approach would be to place k points
+at the top- k highest remaining pixels. However, this tends
+to concentrate points within the same high-conﬁdence re-
+gion, yielding little utility and, in some cases, hurting per-
+formance by overemphasizing the center while neglecting
+peripheral structures (C2; Fig. 3). To address this, we pro-
+pose (PPE), a lightweight module that enforces spatial di-
+versity with an adaptive suppression radius and a binary
+exclusion mask that prevents selection near existing points.
+At time step t ↗ k, we let Et ↘ ” denote the set of pixels
+excluded so far, and Mt = M0 \ Et denote the remaining
+eligible pixels, so that Et and Mt partition the mask region.
+Let ϖ → (0, 1] be the suppression factor, a tunable parameter
+that governs the adaptive suppression radius. After placing
+pt, let n =
+⌈
+ϖ |Mt|
+⌉
+, the ϖ-th pixel distance away from pt,
+and ϱt =d i s tMt
+(
+n, pt
+)
+, the distance to n from pt in Mt.
+We then suppress all pixels within ϱt of pt and update the
+exclusion set (Eq. 8). We next select pt+1 as the highest-
+scoring pixel in the updated guidance map rt+1 (Eq. 9).
+Et+1 = Et ≃{ q → Mt : ↔q ↓ pt↔2 ↗ ϱt } (8)
+rt+1(q)=
+{
+0,q → Et+1,
+rt(q),q → Mt+1,
+⇐ q → ” (9)
+By setting ϱt to this ϖ-quantile distance from pt, PPE
+achieves shape-aware suppression. The exclusion radius
+expands along thin or elongated structures and contracts
+in compact interiors, yielding stable behavior across differ-
+ent mask geometries (Supp. Sec. G). This encourages early
+broad coverage and later ﬁne-grained placement while pre-
+venting over-suppression of the remaining detail.
+4. Experiments
+4.1. Implementation Details
+DES Training. All pre-training of our DES was done
+on one dataset: VOC 2012 train set (1,464 images, split
+80:20) [ 14], with coarse masks from DeepLabV3 [ 5],
+FCN–ResNet-50 [ 16, 32], and LR-ASPP–MobileNetV3
+[17]. Both router heads are 3-layer MLPs (384 neurons,
+10% dropout). We trained for 8, 20, and 2 epochs on
+the single-expert utility, pairwise-interaction, and joint ﬁne-
+tuning stages, respectively, with gating-entropy weights
+0.01/0.02 and an orthogonality weight 10↔3.
+Datasets. For a comprehensive evaluation, we compare all
+methods on ﬁve benchmark datasets. For in-distribution
+evaluation, we use VOC 2012 V al [14] held out from DES
+training. For out-of-distribution (OOD), we use four stan-
+dard benchmarks from reﬁnement literature. For semantic
+6329
+
+
+PAGE 6
+Table 1. Comparative study with state-of-the-art reﬁnement methods across 5 benchmark datasets reporting !IoU/!BIoU over unreﬁned
+base masks. Positive values indicate improvement and negative indicate degradation of mask quality. Our method is highlighted green.
+Method BIG DA VIS585 ECSSD MSRA-B VOC Mean !IoU / !BIoU
+Unreﬁned 78.25 / 70.11 80.05 / 83.00 81.41 / 70.23 75.15 / 61.88 66.73 / 60.08 76.32 / 69.06
+CascadePSP-Fast [9] +4.29 / +4.18 →6.21 / →6.99 →0.99 / →1.21 →1.01 / →1.01 +0 .42 / →1.30 →0.70 / →1.27
+CascadePSP-Slow [9] +4.97 / +6.27 →1.29 / →1.47 +0 .62 / +0.98 +0 .93 / +2.71 +1 .71 / +0.73 +1.39 / +1.85
+SegReﬁner-LR [45] +2.96 / +2.35 →15.34 / →18.92 →13.81 / →21.77 →10.68 / →17.25 →3.82 / →6.16 →8.14 / →12.35
+SegReﬁner-HR [45] +9.55 / +12.51 →10.85 / →9.10 →15.01 / →21.37 →10.67 / →16.16 →3.86 / →3.05 →6.17 / →7.43
+DualSight [35] +3.89 / +4.63 +1 .48 / →0.57 +1 .99 / +4.50 +2 .08 / +6.79 +3 .29 / +6.29 +2.55 / +4.33
+SAMReﬁner [29] +6.84 / +9.50 +3 .33 / +2.03 +5 .10 / +9.69 +4 .67 / +10.35 +7 .05 / +9.74 +5.40 / +8.26
+PromptMoE (Ours) +8.54 / +11.01 +3.64 / +2.35 +5.99 / +10.67 +5.10 / +10.48 +7.94 / +10.43 +6.24 / +8.99
+segmentation, we use BIG dataset to test performance on
+high-resolution images where ﬁne boundary detail is crit-
+ical [ 9]. For instance segmentation, DA VIS585 [7] lever-
+ages frozen frames from videos [ 34] and includes two pre-
+set failure cases. For salient segmentation, ECSSD [ 40]
+and MSRA-B [ 20, 30] test the model’s handling of diverse
+scales and cluttered backgrounds.
+Metrics. Following prior work, we report the popular
+Intersection-over-Union (IoU) metric [ 9, 29, 45]. To pro-
+vide a scale-normalized assessment of boundary quality, we
+also report Boundary IoU (BIoU) [ 8], which computes IoU
+over a thin boundary band (2% of image diagonal).
+Base Predictor Methods. To ensure identical inputs across
+all reﬁners, coarse masks from base predictors were gener-
+ated once and cached. For semantic segmentation, we used
+outputs from DeepLabV3 [ 5], FCN–ResNet-50 [ 16, 32],
+and LR-ASPP–MobileNetV3 [ 17]. For salient segmenta-
+tion, we selected RMBG1.4 [1], RMBG2 [2], and Bi-refnet-
+matting [ 55]. For instance segmentation, we used the pro-
+vided SP and STM perturbed masks of DA VIS585 [7].
+State-of-the-art (SOTA) Reﬁnement Methods. To bench-
+mark our method, we compare against traditional SOTA
+reﬁners like CascadePSP [ 9] and SegReﬁner [ 45]. For a
+more complete evaluation, we include both models variants:
+CascadePSP-Fast/Slow (tailoring the number of cascading
+reﬁnement layers) and SegReﬁner-LR/HR (ﬁne-tuned on
+high-resolution images to perform well on datasets like
+BIG). We also evaluate two SAM-based reﬁnement strate-
+gies, namely, DualSight [ 35] and SAMReﬁner [ 29], using
+identical SAM backbones to PromptMoE (ViT-H).
+4.2. Comparative Study with SOTA Methods
+A comparative study of PromptMoE against the state-of-
+the-art (SOTA) reﬁners is in Table 1. Overall, Prompt-
+MoE has the highest average IoU/BIoU improvement at
+!+6.24/!+8.99 over the initial predictions. Comparing
+per-dataset, PromptMoE outperformed all other methods on
+four of the ﬁve datasets, scoring second best on the ﬁfth
+dataset (BIG) to SegReﬁner-HR. This performance on BIG
+is expected, given SegReﬁner-HR’s specialization for high-
+resolution reﬁnement and ﬁne-tuning tailored to BIG.W e
+note PromptMoE still produced substantial IoU/BIoU gains
+at +8.54 / +11.01 over the base predictors for BIG.
+PromptMoE’s performance over SAMReﬁner highlights
+a consistent gain driven by our IIP and PPE strategies,
+yielding improvements on all ﬁve datasets. On average,
+we observed IoU/BIoU gains of +0.84 / +0.73 with the
+largest observed gains on BIG at +1.70 / +1.51. Even on
+DA VIS585, the primary dataset used for SAMReﬁner’s de-
+velopment, we observe positive gains of +0.31 / +0.32.
+Statistical Signiﬁcance. We assessed statistical signiﬁ-
+cance using nonparametric bootstrapping with 95% conﬁ-
+dence intervals (See Tab. 6 and 7 of Supplementary). For
+each reﬁner compared against, we estimated the interval for
+the mean !!IoU/BIoU, indicating the average change in
+improvement of PromptMoE relative to that method. In-
+tervals with both bounds > 0 indicate a statistically signif-
+icant gain for PromptMoE. These results conﬁrm a statis-
+tically signiﬁcant improvement over nearly all methods on
+each dataset. The exception was SegReﬁner-HR on BIG,
+which, while trending negative with a !!IoU interval of
+[↓3.61, +1.51], was not statistically signiﬁcant. In con-
+trast, overall, there was a statistically signiﬁcant mean in-
+crease over SAMReﬁner across all datasets, with a !!IoU
+of [+0.38, +1.30] and a !!BIoU of [+0.26, +1.19].
+Case Study of Failure Cases. In Fig. 6, we examine typi-
+cal failure cases across instance (rows 1 and 2), salient (row
+3), and semantic segmentation settings (row 4). Compared
+to SOTA, PromptMoE (last column) consistently (i) recov-
+ers missing parts under occlusion, (ii) removes spurious re-
+gions, and (iii) preserves thin/porous structures. For exam-
+ple, in row 1, PromptMoE recovers the largest portion of the
+leg occluded by the bicycle. In row 2, PromptMoE was the
+only method to both remove the secondary object and cor-
+rectly reopen the inter-leg gap. In row 3, PromptMoE pro-
+duced signiﬁcantly improved foreground–background sep-
+aration compared to CascadePSP , SegReﬁner, and SAMRe-
+ﬁner. In row 4, PromptMoE correctly ﬁlled the chair’s seat
+while preserving backrest perforations, outperforming Cas-
+cadePSP , SegReﬁner, and DualSight.
+6330
+
+
+PAGE 7
+Figure 6. Qualitative comparison of PromptMoE with the ground truth, unreﬁned prediction, CascadePSP-Slow, SegReﬁner-HR, Dual-
+Sight, and SAMReﬁner. Numbers under each prediction correspond to IoU/BIoU against the ground truth.
+4.3. Ablation Study of PromptMoE Components
+To quantify the contribution of each PromptMoE compo-
+nent, our ablation study systematically evaluates perfor-
+mance when removing modules. We report the mean im-
+provement over all ﬁve datasets (weighted evenly) in Tab. 2
+and per-dataset numbers in Tab. 10 of Supplementary. This
+analysis conﬁrms individual contributions of each module.
+By removing DES, IoU/BIoU improvement decreased from
++6.24/ +8 .99 to +6.00/ +8 .83 (row 6), further decreased
+to +5.63/ +8 .50 when PPE was removed (row 5), and fur-
+ther decreased to +5.48/ +8 .42 when the additional inclu-
+sion points were removed (row 4). Evaluating more tradi-
+tional prompt components, we see a continued decline in
+performance to +4.71/ +7 .81 when the exclusion point is
+removed (row 3), ↓0.71/ +3 .62 when the coarse mask is
+removed (row 2), and ↓18.82/ ↓ 15.14 when the bound-
+ing box is removed (row 1). These results align with prior
+works regarding the importance of standard prompt compo-
+nents [29, 35], while demonstrating that our proposed DES
+and PPE strategies yield signiﬁcant additional gains.
+Table 2. Ablation of PromptMoE innovations: Mean !IoU /
+!BIoU over ﬁve benchmarks. Last row is full PromptMoE.
+Modules !IoU !BIoU
+1 PP (PP: Positive Point) -18.82 -15.14
+1 PP + B (B: Bounding Box) -0.71 +3.62
+1 PP + B + M (M: Coarse Mask) +4.71 +7.81
+1 PP + 1 NP + B + M (NP: Negative Point) +5.48 +8.42
+5 PP + 1 NP + B + M +5.63 +8.50
+5 PP + 1 NP + B + M + PPE +6.00 +8.83
+5 PP + 1 NP + B + M + PPE + DES +6.24 +8.99
+4.4. Dynamic Expert Selection (DES) Alternatives
+To accelerate reﬁnement and avoid signal dilution, our DES
+dynamically selects a subset of the available experts for
+prompt generation. We compare these results against a
+series of alternative selection strategies, including worst-
+case oracle (lower bound), best single-expert oracle, aver-
+age single-expert (mean over all 10), random single-expert
+(mean over ﬁve randomly sampled experts), dense mixture
+(all experts), and a set of learned DES variants. This in-
+cluded an evaluation with 1, 2, 3, and 4 experts to evaluate
+the impact of activation budget on performance (Tab. 3).
+In these results, our PromptMoE using the worst-case
+oracle (lowest performing single-expert for that image-
+mask) still achieved an average IoU/BIoU improvement of
++3.47/ +5 .95 over the initial predictions. This demon-
+strates that our expert set E is knowledgeable about “core
+image characteristics” and is well-chosen for our target
+problem. That is, even the least helpful expert within our
+expert set still aids reﬁnement on average. The random
+and average oracles performed similarly ( +5.91/ +8 .70
+vs.+5.90/ +8 .71), and the dense mixture was only slightly
+better. Our DES with two active experts achieved the best
+overall IoU/BIoU (+6.24/+8.99), outperforming the dense
+mixture and DES variants with 1, 3, or 4 active experts
+(Tab. 3). This increase, followed by a decrease as experts
+are added, underscores the problem is not simply solved by
+additional experts - rather a more careful selection is critical
+for additional gains. Complete analysis in Supp. Sec. K.
+4.5. Evaluating Parameter Robustness
+In addition to component and DES ablations, we ablated
+our PPE parameters ( ϖ and k) to evaluate robustness (Supp.
+6331
+
+
+PAGE 8
+Table 3. Analysis of DES routing strategies vs. baselines, report-
+ing mean !IoU/!BIoU improvements across ﬁve datasets.
+Method Mean !IoU Mean !BIoU
+Unreﬁned 76.32 69.06
+Worst single-expert (oracle) +3.47 +5.95
+Random Single-Expert +5.91 +8.70
+Average Single-Expert +5.90 +8.71
+Dense (All Experts) +6.01 +8.80
+DES (Single) +5.90 +8.80
+DES (Pair) +6.24 +8.99
+DES (Triplet) +5.92 +8.68
+DES (Quadruplet) +5.87 +8.66
+Best Single-Expert (oracle) +7.90 +11.13
+Sec. L). These results suggest that while parameter tun-
+ing yields further gains, many sub-optimal conﬁgurations
+match or exceed SOTA reﬁners. Additionally, a strati-
+ﬁed evaluation of performance (Supp. Sec. M) conﬁrms
+PromptMoE yields consistent gains across IoU bands.
+4.6. Testing Architecture Portability
+Finally, to evaluate portability, we compared PromptMoE
+across backbones. Integrating PromptMoE with the ad-
+vanced architecture from SAM-HQ [22] yielded further im-
+provements, scoring an average IoU/BIoU of +7.20/+9.74,
+even outperforming SegReﬁner-HR on the BIG dataset
+(+10.65/+13.21). Additionally, portability was conﬁrmed
+across SAM backbones. Performance scaled with model
+capacity, but PromptMoE delivered consistent gains even
+with the smallest ViT-B model (Supp. Sec. N).
+4.7. Reﬁnement Quality vs Efﬁciency Trade-Offs
+PromptMoE adopts several sophisticated and, potentially,
+computationally expensive, innovations to achieve state-of-
+the-art reﬁnement. Thus, we explore strategies for decreas-
+ing the latency of PromptMoE. First, our DES accelerates
+reﬁnement by activating only a subset of experts, reducing
+reﬁnement time by about 59.9% while also improving ac-
+curacy (Tab. 19 of Supplementary). Second, we propose
+PromptMoE-Lite, restricting DES to the six most efﬁcient
+experts, retaining nearly all of the performance gains of
+PromptMoE (+6.16 vs. +6.24!IoU) while reducing latency
+by 37.9% (Tabs. 19–20 of Supplementary). Compared to
+SAMReﬁner, PromptMoE-Lite maintains statistically sig-
+niﬁcant IoU gains on all ﬁve benchmarks while incurring
+less than a 20% increase in runtime on average. Finally,
+transitioning to a smaller SAM backbone (ViT-B/L) can fur-
+ther reduce latency (Tab. 21 of Supplementary).
+4.8. Analysis of Expert Selection Frequency
+To assess that custom image-processing cues are needed
+for different scenarios (C4), an evaluation of single best-
+expert frequency showed that the most frequently optimal
+expert was optimal only 16.06% of the time, while the
+least frequently optimal expert was still optimal 7.45%,
+as well as substantial variation across datasets (Tab. 23 of
+Supp. Sec. Q). This broad distribution together with the
+strong dataset-to-dataset variations highlights the core ad-
+vantage of PromptMoE. Instead of hard-coding one partic-
+ular heuristic, PromptMoE dynamically selects the experts
+most suitable for a given image and coarse mask. Analyzing
+PromptMoE’s activated experts, signiﬁcant shifts in selec-
+tion frequency across datasets are observed, underscoring
+the router’s context-aware expert selection (Supp. Sec. Q).
+4.9. Limitation: Thin Porous Structures
+While SAM is a highly capable segmentor, it is known
+to struggle in certain scenarios, such as thin porous struc-
+tures [ 22]. Leveraging SAM’s mask decoder, Prompt-
+MoE and other SAM-based reﬁners carry a similar limita-
+tion, whereas SegReﬁner-HR, explicitly tailored for high-
+resolution thin structures, performs better in this use case
+(Fig. 7). While constrained by SAM’s mask decoder, better
+prompts can still improve performance, with PromptMoE
+outscoring SAMReﬁner 58.34 to 55.70 (IoU) on the bike.
+Figure 7. Example of SAM’s mask decoder limitations on thin,
+porous structures compared to SegReﬁner-HR, and highlighting
+how a good prompt can partially overcome this limitation.
+5. Conclusion
+We introduce PromptMoE, a model-agnostic MoE-driven
+reﬁnement framework for improving segmentation quality.
+We propose Image-Informed Prompting , leveraging com-
+plementary experts to form a per-pixel guidance map, and
+Prompt-Placement Exploration to sample high-conﬁdence
+spatially-diverse points. Our Dynamic Expert Selector ac-
+tivates only the most relevant experts per image, improv-
+ing performance over a dense mixture while reducing run
+time. Across semantic, instance, and salient segmenta-
+tion tasks on ﬁve prevalent benchmark datasets (BIG, VOC,
+DA VIS585, ECSSD, and MSRA-B), PromptMoE achieves
+statistically signiﬁcant improvement over state-of-the-art
+reﬁners from literature. An ablation study conﬁrms that all
+core components provide independent improvements. Fur-
+ther analysis validates our DES, offers strategies for balanc-
+ing runtime, and demonstrates portability across backbones.
+6332
+
+
+PAGE 9
+6. Acknowledgments
+This research was supported in part by the National Sci-
+ence Foundation under Grant NRT-HDR-2021871, and in
+part by the National Science Foundation Graduate Research
+Fellowship Grant 2024369094.
+References
+[1] BRIA AI. Rmbg-1.4: Bria background removal v1.4. Hug-
+ging Face Model Repository, . 6
+[2] BRIA AI. Rmbg-2.0: Bria background removal v2.0. Hug-
+ging Face Model Repository, . 6
+[3] Nicolas Carion, Laura Gustafson, Y uan-Ting Hu, Shoub-
+hik Debnath, Ronghang Hu, Didac Suris, Chaitanya Ryali,
+Kalyan V asudev Alwala, Haitham Khedr, Andrew Huang,
+et al. Sam 3: Segment anything with concepts. arXiv preprint
+arXiv:2511.16719, 2025. 21
+[4] Nicolas F Chaves-de Plaza, Prerak Mody, Klaus Hildebrandt,
+Marius Staring, Eleftheria Astreinidou, Mischa de Ridder,
+Huib de Ridder, Anna Vilanova, and Ren ´e van Egmond. Im-
+plementation of delineation error detection systems in time-
+critical radiotherapy: Do ai-supported optimization and hu-
+man preferences meet? Cognition, Technology & Work, 27
+(1):41–57, 2025. 1
+[5] Liang-Chieh Chen, George Papandreou, Florian Schroff, and
+Hartwig Adam. Rethinking atrous convolution for seman-
+tic image segmentation. arXiv preprint arXiv:1706.05587 ,
+2017. 5, 6
+[6] Qian Chen, Xiaodan Zhu, Zhenhua Ling, Si Wei, Hui Jiang,
+and Diana Inkpen. Enhanced lstm for natural language infer-
+ence. arXiv preprint arXiv:1609.06038, 2016. 5
+[7] Xi Chen, Zhiyan Zhao, Yilei Zhang, Manni Duan, Donglian
+Qi, and Hengshuang Zhao. Focalclick: Towards prac-
+tical interactive image segmentation. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 1300–1309, 2022. 6, 17
+[8] Bowen Cheng, Ross Girshick, Piotr Doll ´ar, Alexander C
+Berg, and Alexander Kirillov. Boundary iou: Improving
+object-centric image segmentation evaluation. In Proceed-
+ings of the IEEE/CVF conference on computer vision and
+pattern recognition, pages 15334–15342, 2021. 6
+[9] Ho Kei Cheng, Jihoon Chung, Y u-Wing Tai, and Chi-Keung
+Tang. Cascadepsp: Toward class-agnostic and very high-
+resolution segmentation via global and local reﬁnement. In
+Proceedings of the IEEE/CVF conference on computer vi-
+sion and pattern recognition , pages 8890–8899, 2020. 1, 3,
+6, 17, 18, 21
+[10] Tianheng Cheng, Xinggang Wang, Lichao Huang, and
+Wenyu Liu. Boundary-preserving mask r-cnn. In European
+conference on computer vision , pages 660–676. Springer,
+2020. 1
+[11] Mostafa Dehghani, Josip Djolonga, Basil Mustafa, Piotr
+Padlewski, Jonathan Heek, Justin Gilmer, Andreas Peter
+Steiner, Mathilde Caron, Robert Geirhos, Ibrahim Alabdul-
+mohsin, et al. Scaling vision transformers to 22 billion pa-
+rameters. In International conference on machine learning ,
+pages 7480–7512. PMLR, 2023. 1
+[12] Jan Diers and Christian Pigorsch. A survey of methods for
+automated quality control based on images. International
+Journal of Computer Vision, 131(10):2553–2581, 2023. 1
+[13] Alexey Dosovitskiy. An image is worth 16x16 words:
+Transformers for image recognition at scale. arXiv preprint
+arXiv:2010.11929, 2020. 1, 20
+[14] Mark Everingham, SM Ali Eslami, Luc V an Gool, Christo-
+pher KI Williams, John Winn, and Andrew Zisserman. The
+pascal visual object classes challenge: A retrospective. Inter-
+national journal of computer vision, 111(1):98–136, 2015. 5,
+17
+[15] William Fedus, Barret Zoph, and Noam Shazeer. Switch
+transformers: Scaling to trillion parameter models with sim-
+ple and efﬁcient sparsity. Journal of Machine Learning Re-
+search, 23(120):1–39, 2022. 3
+[16] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Deep residual learning for image recognition. In Proceed-
+ings of the IEEE conference on computer vision and pattern
+recognition, pages 770–778, 2016. 5, 6
+[17] Andrew Howard, Mark Sandler, Grace Chu, Liang-Chieh
+Chen, Bo Chen, Mingxing Tan, Weijun Wang, Y ukun Zhu,
+Ruoming Pang, Vijay V asudevan, et al. Searching for mo-
+bilenetv3. In Proceedings of the IEEE/CVF international
+conference on computer vision , pages 1314–1324, 2019. 5,
+6
+[18] Robert A Jacobs, Michael I Jordan, Steven J Nowlan, and
+Geoffrey E Hinton. Adaptive mixtures of local experts. Neu-
+ral computation, 3(1):79–87, 1991. 3
+[19] Guangfeng Jiang, Jun Liu, Y uzhi Wu, Wenlong Liao, Tao
+He, and Pai Peng. Mwsis: Multimodal weakly supervised in-
+stance segmentation with 2d box annotations for autonomous
+driving. In Proceedings of the AAAI Conference on Artiﬁcial
+Intelligence, pages 2507–2515, 2024. 1
+[20] Huaizu Jiang, Jingdong Wang, Zejian Y uan, Y ang Wu, Nan-
+ning Zheng, and Shipeng Li. Salient object detection: A
+discriminative regional feature integration approach. In Pro-
+ceedings of the IEEE conference on computer vision and pat-
+tern recognition, pages 2083–2090, 2013. 6, 17
+[21] Bingxin Ke, Kevin Qu, Tianfu Wang, Nando Metzger,
+Shengyu Huang, Bo Li, Anton Obukhov, and Konrad
+Schindler. Marigold: Affordable adaptation of diffusion-
+based image generators for image analysis, 2025. 4, 15
+[22] Lei Ke, Mingqiao Y e, Martin Danelljan, Y u-Wing Tai, Chi-
+Keung Tang, Fisher Y u, et al. Segment anything in high qual-
+ity. Advances in Neural Information Processing Systems, 36:
+29914–29934, 2023. 1, 3, 8, 20
+[23] Moshe Kimhi, David V ainshtein, Chaim Baskin, and Dotan
+Di Castro. Robot instance segmentation with few annota-
+tions for grasping. In 2025 IEEE/CVF Winter Conference on
+Applications of Computer Vision (WACV), pages 7939–7949.
+IEEE, 2025. 1
+[24] Alexander Kirillov, Y uxin Wu, Kaiming He, and Ross Gir-
+shick. Pointrend: Image segmentation as rendering. In Pro-
+ceedings of the IEEE/CVF conference on computer vision
+and pattern recognition, pages 9799–9808, 2020. 1, 3
+[25] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,
+Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-
+6333
+
+
+PAGE 10
+head, Alexander C Berg, Wan-Y en Lo, et al. Segment any-
+thing. In Proceedings of the IEEE/CVF International Con-
+ference on Computer Vision, pages 4015–4026, 2023. 3, 20
+[26] Anat Levin, Dani Lischinski, and Y air Weiss. A closed-form
+solution to natural image matting. IEEE transactions on
+pattern analysis and machine intelligence , 30(2):228–242,
+2007. 1
+[27] Justin Liang, Namdar Homayounfar, Wei-Chiu Ma, Y uwen
+Xiong, Rui Hu, and Raquel Urtasun. Polytransform: Deep
+polygon transformer for instance segmentation. In Proceed-
+ings of the IEEE/CVF conference on computer vision and
+pattern recognition, pages 9131–9140, 2020. 1, 3
+[28] Guosheng Lin, Anton Milan, Chunhua Shen, and Ian
+Reid. Reﬁnenet: Multi-path reﬁnement networks for high-
+resolution semantic segmentation. In Proceedings of the
+IEEE conference on computer vision and pattern recogni-
+tion, pages 1925–1934, 2017. 1, 3
+[29] Y uqi Lin, Hengjia Li, Wenqi Shao, Zheng Y ang, Jun Zhao,
+Xiaofei He, Ping Luo, and Kaipeng Zhang. Samreﬁner:
+Taming segment anything model for universal mask reﬁne-
+ment. arXiv preprint arXiv:2502.06756 , 2025. 1, 2, 3, 6, 7,
+14, 17, 18, 21
+[30] Tie Liu, Zejian Y uan, Jian Sun, Jingdong Wang, Nanning
+Zheng, Xiaoou Tang, and Heung-Y eung Shum. Learning to
+detect a salient object. IEEE Transactions on Pattern analy-
+sis and machine intelligence , 33(2):353–367, 2010. 6, 17
+[31] Ze Liu, Y utong Lin, Y ue Cao, Han Hu, Yixuan Wei, Zheng
+Zhang, Stephen Lin, and Baining Guo. Swin transformer:
+Hierarchical vision transformer using shifted windows. In
+Proceedings of the IEEE/CVF international conference on
+computer vision, pages 10012–10022, 2021. 1
+[32] Jonathan Long, Evan Shelhamer, and Trevor Darrell. Fully
+convolutional networks for semantic segmentation. In Pro-
+ceedings of the IEEE conference on computer vision and pat-
+tern recognition, pages 3431–3440, 2015. 5, 6
+[33] Jun Ma, Y uting He, Feifei Li, Lin Han, Chenyu Y ou, and
+Bo Wang. Segment anything in medical images. Nature
+Communications, 15(1):654, 2024. 1, 3
+[34] Federico Perazzi, Jordi Pont-Tuset, Brian McWilliams, Luc
+V an Gool, Markus Gross, and Alexander Sorkine-Hornung.
+A benchmark dataset and evaluation methodology for video
+object segmentation. In Proceedings of the IEEE conference
+on computer vision and pattern recognition , pages 724–732,
+2016. 6
+[35] Stephen Price, Kiran Judd, Kyle Tsaknopoulos, Rodica
+Neamtu, and Danielle L Cote. Dualsight: multi-stage in-
+stance segmentation framework for improved precision. Sci-
+entiﬁc Reports, 15(1):27521, 2025. 1, 2, 3, 6, 7, 14, 18, 21
+[36] Stephen Price, Elke Rundensteiner, and Danielle L. Cote.
+Mastering SAM prompts: A large-scale empirical study in
+segmentation reﬁnement for scientiﬁc imaging. Transactions
+on Machine Learning Research, 2025. 3
+[37] Nikhila Ravi, V alentin Gabeur, Y uan-Ting Hu, Ronghang
+Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman
+R¨adle, Chloe Rolland, Laura Gustafson, et al. Sam 2:
+Segment anything in images and videos. arXiv preprint
+arXiv:2408.00714, 2024. 21
+[38] Carlos Riquelme, Joan Puigcerver, Basil Mustafa, Maxim
+Neumann, Rodolphe Jenatton, Andr ´e Susano Pinto, Daniel
+Keysers, and Neil Houlsby. Scaling vision with sparse mix-
+ture of experts. Advances in Neural Information Processing
+Systems, 34:8583–8595, 2021. 3
+[39] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy
+Davis, Quoc Le, Geoffrey Hinton, and Jeff Dean. Outra-
+geously large neural networks: The sparsely-gated mixture-
+of-experts layer. arXiv preprint arXiv:1701.06538, 2017. 3,
+4
+[40] Jianping Shi, Qiong Y an, Li Xu, and Jiaya Jia. Hierarchical
+image saliency detection on extended cssd. IEEE transac-
+tions on pattern analysis and machine intelligence , 38(4):
+717–729, 2015. 6, 17
+[41] Jee-Y oung Sun, Seung-Wook Kim, Sang-Won Lee, Y e-
+Won Kim, and Sung-Jea Ko. Reverse and boundary at-
+tention network for road segmentation. In Proceedings of
+the IEEE/CVF international conference on computer vision
+workshops, 2019. 1, 3
+[42] Hao Tang, Xingwei Liu, Shanlin Sun, Xiangyi Y an, and Xi-
+aohui Xie. Recurrent mask reﬁnement for few-shot medical
+image segmentation. In Proceedings of the IEEE/CVF inter-
+national conference on computer vision , pages 3918–3928,
+2021. 1, 3
+[43] St´efan van der Walt, Johannes L. Sch ¨onberger, Juan Nunez-
+Iglesias, Franc ¸ois Boulogne, Joshua D. Warner, Neil Yager,
+Emmanuelle Gouillart, Tony Yu, and the scikit-image con-
+tributors. scikit-image: image processing in Python. PeerJ,
+2:e453, 2014. 15
+[44] Martin Visser, DMJ M ¨uller, RJM V an Duijn, Marion Smits,
+Niels V erburg, EJ Hendriks, RJA Nabuurs, JCJ Bot, RS Ei-
+jgelaar, M Witte, et al. Inter-rater agreement in glioma seg-
+mentations on longitudinal mri. NeuroImage: Clinical , 22:
+101727, 2019. 1
+[45] Mengyu Wang, Henghui Ding, Jun Hao Liew, Jiajun Liu,
+Y ao Zhao, and Y unchao Wei. Segreﬁner: Towards model-
+agnostic segmentation reﬁnement with discrete diffusion
+process. Advances in Neural Information Processing Sys-
+tems, 36, 2024. 1, 3, 6, 17, 18, 21
+[46] Jia Wei, Xiaoqi Zhao, Jonghye Woo, Jinsong Ouyang,
+Georges El Fakhri, Qingyu Chen, and Xiaofeng Liu.
+Mixture-of-shape-experts (mose): End-to-end shape dictio-
+nary framework to prompt sam for generalizable medical
+segmentation. In Proceedings of the Computer Vision and
+Pattern Recognition Conference, pages 6448–6458, 2025. 3
+[47] Zhaoyang Wei, Pengfei Chen, Xuehui Y u, Guorong Li,
+Jianbin Jiao, and Zhenjun Han. Semantic-aware sam for
+point-prompted instance segmentation. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 3585–3594, 2024. 1, 3
+[48] Jay M Wong, Vincent Kee, Tiffany Le, Syler Wagner, Gian-
+Luca Mariottini, Abraham Schneider, Lei Hamilton, Rahul
+Chipalkatty, Mitchell Hebert, David MS Johnson, et al.
+Segicp: Integrated deep semantic segmentation and pose es-
+timation. In 2017 IEEE/RSJ International Conference on
+Intelligent Robots and Systems (IROS) , pages 5784–5789.
+IEEE, 2017. 1
+6334
+
+
+PAGE 11
+[49] Y uqi Y ang, Peng-Tao Jiang, Qibin Hou, Hao Zhang, Jinwei
+Chen, and Bo Li. Multi-task dense prediction via mixture
+of low-rank experts. In Proceedings of the IEEE/CVF con-
+ference on computer vision and pattern recognition , pages
+27927–27937, 2024. 3
+[50] Zuyao Y ou, Lingyu Kong, Lingchen Meng, and Zuxuan Wu.
+Focus: Towards universal foreground segmentation. In Pro-
+ceedings of the AAAI Conference on Artiﬁcial Intelligence ,
+pages 9580–9588, 2025. 1
+[51] Chaoning Zhang, Dongshen Han, Y u Qiao, Jung Uk Kim,
+Sung-Ho Bae, Seungkyu Lee, and Choong Seon Hong.
+Faster segment anything: Towards lightweight sam for mo-
+bile applications. arXiv preprint arXiv:2306.14289 , 2023.
+1
+[52] Gang Zhang, Xin Lu, Jingru Tan, Jianmin Li, Zhaoxiang
+Zhang, Quanquan Li, and Xiaolin Hu. Reﬁnemask: To-
+wards high-quality instance segmentation with ﬁne-grained
+features. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition , pages 6861–6869,
+2021. 1, 3
+[53] Hao Zhang, Feng Li, Shilong Liu, Lei Zhang, Hang Su, Jun
+Zhu, Lionel M Ni, and Heung-Y eung Shum. Dino: Detr
+with improved denoising anchor boxes for end-to-end object
+detection. arXiv preprint arXiv:2203.03605, 2022. 1
+[54] Benhan Zhao, Xilin Kang, Hao Zhou, Ziyang Shi, Lin Li,
+Guoxiong Zhou, Fangying Wan, Jiangzhang Zhu, Y ongming
+Y an, Leheng Li, et al. Sparse-moe-sam: A lightweight
+framework integrating moe and sam with a sparse atten-
+tion mechanism for plant disease segmentation in resource-
+constrained environments. Plants, 14(17):2634, 2025. 4
+[55] Peng Zheng, Dehong Gao, Deng-Ping Fan, Li Liu, Jorma
+Laaksonen, Wanli Ouyang, and Nicu Sebe. Bilateral refer-
+ence for high-resolution dichotomous image segmentation.
+arXiv preprint arXiv:2401.03407, 2024. 6
+6335

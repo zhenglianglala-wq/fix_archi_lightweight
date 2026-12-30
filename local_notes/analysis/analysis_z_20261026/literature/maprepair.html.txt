@@ -1,0 +1,1787 @@
+
+
+
+
+
+
+Map-Repair: Deep cadastre Maps Alignment and Temporal Inconsistencies Fix in Satellite Images
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+
+
+
+
+
+Skip to main content
+
+
+
+  
+
+    
+
+      
+Report GitHub Issue
+
+      
+×
+
+    
+
+
+    
+
+      
+Title:
+
+      
+
+
+      
+Content selection saved. Describe the issue below:
+
+
+      
+Description:
+
+      
+
+    
+
+
+    
+
+      
+Submit without GitHub
+
+      
+Submit in GitHub
+
+    
+
+  
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+    
+
+  
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+    
+Why HTML?
+
+    
+
+      
+Report Issue
+
+    
+    
+
+      
+Back to Abstract
+
+    
+
+    
+
+      
+Download PDF
+
+    
+    
+
+      
+Contents
+
+    
+
+    
+
+      
+Reading mode
+
+    
+
+    
+
+      
+Colour theme
+
+    
+
+
+
+
+
+
+
+
+
+
+Abstract
+
+
+1 
+Introduction
+
+
+2 
+Methodology
+
+
+
+
+2.1 
+Similarity map estimation and instance warping
+
+
+2.2 
+Segmentations and regularization
+
+
+2.3 
+Network models
+
+
+
+
+3 
+Experimental Setup
+
+
+
+
+3.1 
+Dataset
+
+
+3.2 
+Self-supervised training
+
+
+
+
+4 
+Results
+
+
+5 
+Conclusions
+
+
+References
+
+
+
+
+
+
+
+
+
+  
+
+    License: arXiv.org perpetual non-exclusive license
+  
+
+  
+
+arXiv:2007.12470v1 [cs.CV] 24 Jul 2020
+
+
+
+
+
+
+\defglsdisplayfirst
+
+
+[acronym]
+#1#4
+
+
+
+
+Map-Repair: Deep cadastre Maps Alignment and Temporal Inconsistencies Fix in Satellite Images
+
+
+
+
+
+
+Stefano Zorzi
+
+
+
+  
+
+
+Ksenia Bittner
+
+
+
+  
+
+
+Friedrich Fraundorfer
+
+
+
+
+Abstract
+
+    
+
+In the fast developing countries it is hard to trace new buildings construction or old structures destruction and, as a result, to keep the up-to-date cadastre maps.
+Moreover, due to the complexity of urban regions or inconsistency of data used for cadastre maps extraction, the errors in form of misalignment is a common problem.
+In this work, we propose an end-to-end deep learning approach which is able to solve inconsistencies between the input intensity image and the available building footprints by correcting label noises and, at the same time, misalignments if needed.
+The obtained results demonstrate the robustness of the proposed method to even severely misaligned examples that makes it potentially suitable for real applications, like 
+OpenStreetMap
+ correction.
+
+  
+
+
+
+
+
+Index Terms: 
+
+deep learning, segmentation, building footprint, remote sensing, high-resolution aerial images, cadastre map alignment
+
+
+†
+†
+address: 
+1 
+Institute of Computer Graphics and Vision, Graz University of Technology, Graz, Austria 
+
+(stefano.zorzi, fraundorfer)@icg.tugraz.at 
+
+2 
+Remote Sensing Technology Institute, German Aerospace Center (DLR), Wessling, Germany 
+
+ksenia.bittner@dlr.de 
+
+
+
+
+1 
+Introduction
+
+
+
+
+
+Semantic segmentation is still a challenging problem in Remote Sensing.
+Automatic detection and extraction of precise object outlines, such as human constructions, is in the interest of many cartographic and engineering applications.
+The most effective way to deal with this problem is the use of 
+Convolutional Neural Networks
+ trained in a supervised manner.
+Accurate ground truth annotations allows to achieve great detection and segmentation accuracies, however, these good annotations are hard to come by because they might be misaligned due to multiple causes e.g. human errors or imprecise digital terrain model.
+Furthermore, the maps may not be temporally synchronized with the satellite images failing to take into account variations in the constructions, i.e. new buildings may have been built or destroyed.
+
+
+
+
+
+
+Several related works tackle this problem with different approaches.
+Good alignment performance are achieved in 
+[
+1
+]
+ by training a CNN to predict a displacement field between a map and an image.
+The same authors proposed in 
+[
+2
+]
+ a multi-rounds training scheme which ameliorates ground truth annotations at each round to fine-tune the model.
+More recently, a method that performs a sequential annotation adjustment using a combination of consistency and self-supervised losses has been published 
+[
+3
+]
+.
+
+
+
+
+
+
+In this paper we propose an end-to-end self-supervised deep learning method for the generation of aligned and temporally coherent cadastre annotation in satellite and airborne imagery.
+The aim of the method is to align in one single shot all the object instances present in the intensity image and, at the same time, detect obsolete footprints and segment constructions that lack annotations.
+
+
+
+
+
+
+Figure 1
+: 
+MapRepair
+ result. Misaligned annotations in red, corrected map in cyan. 
+
+
+
+
+
+
+
+
+2 
+Methodology
+
+
+
+
+
+
+
+
+
+#
+
+
+
+
+
+
+
+
+
+(a)
+ 
+Noisy input
+
+
+
+
+
+
+Noisy map
+Intensity image
+Generator
+Warping
+Regularization
+Missing
+To remove
+Similarity map
+Aligned map
+Final map
+Regularized map
+
+
+
+
+(b)
+ 
+Final prediction
+
+
+
+
+Figure 2
+: 
+Workflow of the proposed 
+MapRepair
+ method. The intensity image and the noisy annotations are given to a network that generates a transformation map and segments missing and obsolete footprints. The aligned cadastre layer is produced by a warping function while the segmentation is improved by a regularization network. The final refined annotations are obtained merging the results from the regularization branch and the warping branch. Noisy and refined annotations overlaid to the RGB image are shown on the right side.
+
+
+
+
+
+
+Our goal is to train a deep neural network which can not only generate an aligned cadastre map, but can also remove obsolete footprints and detect new buildings.
+The overall network model is shown in Figure 
+2
+, and it is composed of two different branches.
+The first branch estimates and performs a projection for every building instance in order to produce a map perfectly registered with the intensity image.
+During this process, obsolete footprints are discarded.
+If a building does not have a footprint in the map, the second branch segments and regularizes the construction providing an accurate and visually pleasing building boundary.
+The results from two paths are then merged to produce the final corrected map.
+
+
+
+
+
+
+2.1 
+Similarity map estimation and instance warping
+
+
+
+
+
+In order to better align individual object instances to the image content, a generator network 
+G
+G
+ is exploited to predict a similarity transformation map 
+T
+∈
+ℝ
+4
+×
+H
+×
+W
+T\in\mathbb{R}^{4\times H\times W}
+ where the channels store translation (along 
+x
+x
+ and 
+y
+y
+ axis), rotation and scale values for each pixel location.
+The model receives as input the intensity image 
+I
+∈
+ℝ
+3
+×
+H
+×
+W
+I\in\mathbb{R}^{3\times H\times W}
+ and a binary mask 
+y
+=
+{
+0
+,
+1
+}
+H
+×
+W
+y=\{0,1\}^{H\times W}
+ which represents the noisy or misaligned annotations.
+
+
+
+
+
+
+
+
+
+
+
+
+
+T
+=
+G
+⁡
+(
+I
+,
+y
+)
+T=G(I,y)
+
+
+
+
+(1)
+
+
+
+
+
+
+
+
+A similarity transformation is then computed independently for every building averaging the values of the tensor 
+T
+T
+ under the area described by the object instance.
+The transformation for the 
+i
+i
+-th instance can be written as:
+
+
+
+
+
+
+
+
+
+
+
+
+
+t
+i
+=
+1
+N
+i
+​
+∑
+p
+∈
+ω
+i
+T
+p
+t_{i}=\frac{1}{N_{i}}\sum_{p\in\omega_{i}}T_{p}
+
+
+
+
+(2)
+
+
+
+
+where 
+N
+i
+N_{i}
+ and 
+ω
+i
+\omega_{i}
+ are the number of points and the set of points of the instance 
+i
+i
+-th, respectively.
+The four values of 
+t
+i
+t_{i}
+ define a 
+ℝ
+2
+→
+ℝ
+2
+\mathbb{R}^{2}\xrightarrow{}\mathbb{R}^{2}
+ similarity transformation.
+
+
+
+
+
+
+The refined annotation for the 
+i
+i
+-th object instance 
+y
+^
+i
+\hat{y}_{i}
+ is expressed as the transformed version 
+y
+^
+i
+=
+warp
+​
+(
+y
+i
+,
+t
+i
+)
+\hat{y}_{i}=\text{warp}(y_{i},t_{i})
+ of the noisy instance annotation 
+y
+i
+y_{i}
+ by the predicted transformation 
+t
+i
+t_{i}
+.
+
+
+
+
+
+
+The predicted aligned annotations 
+y
+^
+\hat{y}
+ for the binary image 
+y
+y
+ is then calculated as the combination of the single instance transformations and can be expressed as:
+
+
+
+
+
+
+
+
+
+
+
+
+
+y
+^
+=
+∑
+i
+=
+1
+M
+warp
+​
+(
+y
+i
+,
+t
+i
+)
+\hat{y}=\sum_{i=1}^{M}\text{warp}(y_{i},t_{i})
+
+
+
+
+(3)
+
+
+
+
+where 
+y
+i
+y_{i}
+ represents the 
+i
+i
+-th instance of the noisy binary mask and 
+M
+M
+ is the number of object instances in the sample image.
+
+
+
+
+
+
+The loss function used to train the model to generate the similarity transformation map is a combination of the mean squared error and the mean absolute error between the predicted binary annotations 
+y
+^
+\hat{y}
+ and the ground truth annotations.
+
+
+
+
+
+
+
+
+2.2 
+Segmentations and regularization
+
+
+
+
+
+Maps may not be temporally synchronized with the satellite or airborne data, failing to take into account variations in human constructions, i.e. removed or new buildings.
+
+
+
+
+
+
+In order to solve this problem, the model 
+G
+G
+ also predicts two segmentation masks: the first represents footprints of buildings that lack of annotation in 
+y
+y
+, while the second shows the annotations that must be removed because obsolete.
+
+
+
+
+
+
+The missing footprints predicted by 
+G
+G
+ have round corners and an irregular shape due to the lack of geometric constraints during the prediction.
+In order to ameliorate the segmentation result we post-process the result with the regularization model proposed in 
+[
+4
+]
+.
+This network for footprint refinement is capable of generating regular and visually pleasing building boundaries without losing segmentation accuracy.
+
+
+
+
+
+
+The segmentation of the obsolete annotations is instead used by the warping function to filter out-of-date or wrong instances.
+
+
+
+
+
+
+During training the ground truth of both the missing instances and the obsolete instances is known and binary cross-entropy losses are computed for these two segmentation branches.
+
+
+
+
+
+
+The generator network 
+G
+G
+ is used both for the alignment task and for the detection task, therefore it is trained using a linear combination of the alignment losses and the segmentation losses.
+
+
+
+
+
+
+
+
+2.3 
+Network models
+
+
+
+
+
+The convolutional neural network used as generator 
+G
+G
+ is a recurrent residual U-Net 
+[
+5
+]
+ modified to produce three outputs: two segmentation masks and the similarity transformation map.
+The network we adopted is a simple but yet precise segmentation model which guarantees high building segmentation accuracy.
+The input image has 4 channels, since it is the concatenation of the intensity image 
+I
+I
+ and the noisy annotation mask 
+y
+y
+.
+The outputs have values that ranges in 
+[
+0
+,
+1
+]
+[0,1]
+ for the segmentation masks and in 
+[
+−
+1
+,
+1
+]
+[-1,1]
+ for the similarity transformation map since we use 
+sigmoid
+\operatorname{sigmoid}
+ and 
+tanh
+\operatorname{tanh}
+ activation functions, respectively.
+
+
+
+
+
+
+The annotation instances are warped using a 
+Spatial Transformer Network
+ 
+[
+6
+]
+ that ensures to have differentiable warping operations and allows gradient flow during back-propagation. The warping function performs scale and rotation with respect to the barycenter of the selected annotation instance.
+It is noted that the generator 
+G
+G
+ does not receive any information about the separation in instances and about the location of the barycenter of the buildings present in the input mask.
+The network, in fact, learns to identify building instances and understands the transformation rules during training.
+
+
+
+
+
+
+The regularization network used to refine the segmentation is pre-trained and it is only used during inference.
+
+
+
+
+
+
+
+
+
+
+3 
+Experimental Setup
+
+
+
+
+
+3.1 
+Dataset
+
+
+
+
+
+The generator network 
+G
+G
+ and the regularization model are trained in the Inria Aerial Image Labeling Dataset 
+[
+7
+]
+ composed of 180 images
+(
+5000
+×
+5000
+5000\times 5000
+ 
+ 
+px
+\text{\,}\mathrm{px}
+ resolution) of 5 cities from US to Europe.
+Two of these images are used as test set.
+During training we consider the annotation masks provided in the dataset as ground truth even if some of these images contain misalignments.
+
+
+
+
+
+
+
+
+3.2 
+Self-supervised training
+
+
+
+
+
+The network must receive misaligned and incorrect annotations in order to learn.
+Since the dataset is assumed to be made of aligned image pairs some synthetic misalignments and errors must be introduced to alter the ground truth images.
+The noise is therefore enhanced by introducing global and instance random translations, rotations and scales.
+Random translations have a maximum absolute value of 
+64
+64
+ pixels, while random rotations ranges between 
+−
+30
+ 
+°
+-30\text{\,}\mathrm{\SIUnitSymbolDegree}
+ and 
+30
+ 
+°
+30\text{\,}\mathrm{\SIUnitSymbolDegree}
+.
+In order to create the ground truth for the segmentation branches some footprints have also been randomly removed and some others have been injected in the annotation masks.
+
+
+
+
+
+
+
+
+
+
+4 
+Results
+
+
+
+
+
+Figure 3
+: 
+Alignment result in kitsap36. Synthetic misaligned annotations on the left. 
+MapRepair
+ prediction on the right.
+
+
+
+
+
+
+Figure 4
+: 
+Alignment result in bloomington22. Noisy OSM annotations are overlaid in red. 
+MapRepair
+ prediction is in cyan. Removed annotations are yellow and segmented buildings are pink.
+
+
+
+
+8
+8
+16
+16
+24
+24
+32
+32
+40
+40
+48
+48
+56
+56
+64
+64
+0
+0
+0.2
+0.2
+0.4
+0.4
+0.6
+0.6
+0.8
+0.8
+1
+1
+Maximum absolute displacement [pixel]
+Interection over Union
+Synth. noise
+N. Girard et al. 
+[
+2
+]
+MapRepair
+
+
+Figure 5
+: 
+IoU measured with the manually aligned annotations of kitsap36 from the Inria dataset. The plot shows the score of the synthetically misaligned annotations (red) and the score achieved after the correction (blue). The annotations are misaligned with gradually increasing random displacements and with random rotations and scales.
+
+
+
+
+
+
+Table 1
+: 
+Results in bloomington22 using OSM annotations.
+
+
+
+
+
+
+
+
+
+
+Alignment
+
+
+Align & detect
+
+
+
+
+
+
+IoU
+
+
+Acc
+
+
+IoU
+
+
+Acc
+
+
+
+
+
+
+
+
+Misaligned OSM
+
+
+0.5235
+
+
+0.9372
+
+
+0.4739
+
+
+0.9234
+
+
+
+
+N. Girard et al. 
+[
+2
+]
+
+
+0.8302
+
+
+0.9813
+
+
+0.7369
+
+
+0.9674
+
+
+
+
+MapRepair
+ align
+
+
+0.8281
+
+
+0.9812
+
+
+0.7341
+
+
+0.9673
+
+
+
+
+MapRepair
+ full
+
+
+-
+
+
+-
+
+
+0.7914
+
+
+0.9740
+
+
+
+
+
+
+
+
+
+
+The method has been evaluated in two Inria images: kitsap36 and bloomington22.
+The two images have a resolution of 
+5000
+×
+5000
+5000\times 5000
+ pixels and in order to evaluate the full image we split them into 
+448
+×
+448
+448\times 448
+ patches.
+Each patch is individually processed by the network and a 
+64
+64
+ pixels border is discarded due to lack of context information that can lead to the generation of aligned annotations with errors and artifacts.
+
+
+
+
+
+
+The kitsap36 image contains 1252 building instances having a wide range of shapes and sizes.
+The ground truth provided by the dataset contains several misalignments that are manually corrected in order to evaluate the algorithm prediction.
+In this image 
+MapRepair
+ correcs the original misaligned ground truth increasing the Intersection over Union (IoU) score from 
+0.71
+0.71
+ to 
+0.82
+0.82
+.
+Several experiments with synthetic misalignments are conducted in the same test image showing the robustness of the method to heavy annotation displacements.
+Building annotations are randomly rotated between 
+−
+30
+​
+°
+-30\degree
+ and 
+30
+​
+°
+30\degree
+ and translated by increasing absolute displacements from 
+8
+8
+ to 
+64
+64
+ pixels.
+
+
+
+
+
+
+The results in Figure 
+5
+ show that all the synthetic annotations aligned by 
+MapRepair
+ achieve IoU scores around 
+0.8
+0.8
+.
+The best performance in reached with a maximum absolute displacement of 
+56
+56
+ pixels where the network improves the IoU score from 
+0.23
+0.23
+ to 
+0.77
+0.77
+ (Figure 
+3
+).
+The efficiency starts dropping with an annotations misalignment of 
+64
+64
+ pixels.
+
+
+
+
+
+
+Bloomington22 is an image of the test-set of the Inria dataset, therefore the ground truth is not provided.
+For this region OSM provides 
+771
+771
+ building footprints, most of them with severe misalignments.
+Furthermore, several construction do not have an OSM annotation.
+In order to measure the effectiveness of the correction we manually aligned the footprints and we annotated the unlabelled buildings.
+The quantitative and qualitative results in this image are shown in Table 
+1
+ and Figure 
+4
+, respectively.
+
+
+
+
+
+
+
+
+5 
+Conclusions
+
+
+
+
+
+We presented 
+MapRepair
+, an approach for cadastre map refinement in satellite images composed of a multi-purpose neural network trained in a self-supervised manner.
+The model is capable of generating an aligned cadastre mask predicting a similarity transformation map and warping each object instance independently.
+Furthermore, it solves temporal synchronization errors removing unused footprints or segmenting new buildings in the scene.
+
+MapRepair
+ achieves comparable or even higher alignment performance with respect to state-of-the-art methods, dealing effectively with heavily distorted annotations.
+
+
+
+
+
+
+author3hash=GNfamily=Girard,
+familyi=G.,
+given=Nicolas,
+giveni=N.,
+hash=CGfamily=Charpiat,
+familyi=C.,
+given=Guillaume,
+giveni=G.,
+hash=TYfamily=Tarabalka,
+familyi=T.,
+given=Yuliya,
+giveni=Y.,
+
+
+
+
+
+
+author3hash=GNfamily=Girard,
+familyi=G.,
+given=Nicolas,
+giveni=N.,
+hash=CGfamily=Charpiat,
+familyi=C.,
+given=Guillaume,
+giveni=G.,
+hash=TYfamily=Tarabalka,
+familyi=T.,
+given=Yuliya,
+giveni=Y.,
+
+
+
+
+
+
+author4hash=CHfamily=Chen,
+familyi=C.,
+given=Honglie,
+giveni=H.,
+hash=XWfamily=Xie,
+familyi=X.,
+given=Weidi,
+giveni=W.,
+hash=VAfamily=Vedaldi,
+familyi=V.,
+given=Andrea,
+giveni=A.,
+hash=ZAfamily=Zisserman,
+familyi=Z.,
+given=Andrew,
+giveni=A.,
+
+
+
+
+
+
+author2hash=ZSfamily=Zorzi,
+familyi=Z.,
+given=S.,
+giveni=S.,
+hash=FFfamily=Fraundorfer,
+familyi=F.,
+given=F.,
+giveni=F.,
+
+
+
+
+
+
+author5hash=AMZfamily=Alom,
+familyi=A.,
+given=Md Zahangir,
+giveni=M.Z.,
+hash=HMfamily=Hasan,
+familyi=H.,
+given=Mahmudul,
+giveni=M.,
+hash=YCfamily=Yakopcic,
+familyi=Y.,
+given=Chris,
+giveni=C.,
+hash=TTMfamily=Taha,
+familyi=T.,
+given=Tarek M,
+giveni=T.M.,
+hash=AVKfamily=Asari,
+familyi=A.,
+given=Vijayan K,
+giveni=V.K.,
+
+
+
+
+
+
+author3hash=JMfamily=Jaderberg,
+familyi=J.,
+given=Max,
+giveni=M.,
+hash=SKfamily=Simonyan,
+familyi=S.,
+given=Karen,
+giveni=K.,
+hash=ZAfamily=Zisserman,
+familyi=Z.,
+given=Andrew,
+giveni=A.,
+
+
+
+
+
+
+author4hash=MEfamily=Maggiori,
+familyi=M.,
+given=Emmanuel,
+giveni=E.,
+hash=TYfamily=Tarabalka,
+familyi=T.,
+given=Yuliya,
+giveni=Y.,
+hash=CGfamily=Charpiat,
+familyi=C.,
+given=Guillaume,
+giveni=G.,
+hash=APfamily=Alliez,
+familyi=A.,
+given=Pierre,
+giveni=P.,
+
+
+
+
+
+
+
+
+References
+
+
+
+
+      
+
+[1]
+
+
+“Aligning and updating cadaster maps with aerial images by
+multi-task, multi-resolution deep learning”
+
+
+
+In 
+Asian Conference on Computer Vision
+, 2018, pp. 675–690
+
+
+
+Springer
+
+
+      
+
+[2]
+
+
+“Noisy Supervision for Correcting Misaligned Cadaster Maps
+Without Perfect Ground Truth Data”
+
+
+
+In 
+IGARSS 2019-2019 IEEE International Geoscience and Remote
+Sensing Symposium
+, 2019, pp. 10103–10106
+
+
+
+IEEE
+
+
+      
+
+[3]
+
+
+“AutoCorrect: Deep Inductive Alignment of Noisy Geometric
+Annotations”
+
+
+
+In 
+arXiv preprint arXiv:1908.05263
+, 2019
+
+
+      
+
+[4]
+
+
+“Regularization of Building Boundaries in Satellite Images
+Using Adversarial and Regularized Losses”
+
+
+
+In 
+IGARSS 2019 - 2019 IEEE International Geoscience and
+Remote Sensing Symposium
+, 2019, pp. 5140–5143
+
+
+      
+
+[5]
+
+
+“Recurrent residual convolutional neural network based on
+u-net (R2U-net) for medical image segmentation”
+
+
+
+In 
+arXiv preprint arXiv:1802.06955
+, 2018
+
+
+      
+
+[6]
+
+
+“Spatial transformer networks”
+
+
+
+In 
+Advances in neural information processing systems
+, 2015, pp. 2017–2025
+
+
+      
+
+[7]
+
+
+“Can Semantic Labeling Methods Generalize to Any City? The
+Inria Aerial Image Labeling Benchmark”
+
+
+
+In 
+IEEE International Geoscience and Remote Sensing
+Symposium (IGARSS)
+, 2017
+
+
+
+IEEE
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    Experimental support, please
+    
+view the build logs
+
+    for errors. Generated by
+    
+
+      
+
+        L
+        
+A
+
+        T
+        
+E
+
+      
+
+      
+xml
+
+      
+
+    
+.
+  
+
+  
+
+    
+Instructions for reporting errors
+
+    
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+    
+
+      
+Click the "Report Issue" 
+(
+
+            
+
+          
+)
+ button, located in the page header.
+
+    
+
+    
+Tip:
+ You can select the relevant text first, to include it in your report.
+
+    
+Our team has already identified 
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+    
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 
+list of packages that need conversion
+, and welcome 
+developer contributions
+.
+
+  
+
+
+
+  
+
+    
+
+      
+
+        We gratefully acknowledge support from our 
+major funders
+,
+        
+member institutions
+, 
+,
+        and all contributors.
+      
+
+      
+
+        
+About
+ 
+·
+
+        
+Help
+ 
+·
+
+        
+Contact
+ 
+·
+
+        
+Subscribe
+ 
+·
+
+        
+Copyright
+ 
+·
+
+        
+Privacy
+ 
+·
+
+        
+Accessibility
+ 
+·
+
+        
+Operational Status
+ (opens in new tab)
+
+      
+
+    
+
+  
+
+
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+
+
+

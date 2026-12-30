@@ -1,0 +1,10 @@
+Mon Dec 14 10:37:43 CST 2026
+index, utilization.gpu [%], memory.used [MiB]
+1, 46 %, 14373 MiB
+    PID    PPID     ELAPSED COMMAND
+3021505  249979    03:45:57 /run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture/convery/architecture_correction/env/bin/python /home/sxzx409/roof_correction/lightweight/bench_baselines_sota_3ds_20261209/code/benchmark_3ds_baselines_sota.py --work-root /home/sxzx409/roof_correction/lightweight/bench_baselines_sota_3ds_20261209 --cache /run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture/convery/architecture_correction/prepared/native_full_v1 --multi-data-manifest /home/sxzx409/roof_datasets_20261202/prepared_whu_inria_train_eval/bonai_only_empty_manifest.json --run-name sota_cascadepsp_cvpr2020_3ds --min-epochs 10 --patience 5 --max-epochs 60 --clean-min-calib 0.983 --model sota_cascadepsp --pretrained-file /home/sxzx409/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth --batch-per-gpu 9 --grad-accum 2 --eval-batch-1024 2 --lr 1.5e-4
+{"epoch": 33, "loss": 0.4590693316074894, "val_corrupted_iou": 0.855389, "val_clean_iou": 0.986089, "score": 0.888064, "seconds": 374.1}
+{"epoch": 34, "loss": 0.4533465850764691, "val_corrupted_iou": 0.857385, "val_clean_iou": 0.988527, "score": 0.8901705, "seconds": 386.0}
+{"epoch": 35, "loss": 0.44916390453868393, "val_corrupted_iou": 0.853101, "val_clean_iou": 0.975764, "score": 0.8837667499999999, "seconds": 382.6}
+best.pt
+history.jsonl

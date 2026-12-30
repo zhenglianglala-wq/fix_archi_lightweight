@@ -1,0 +1,436 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Model v3_dual_shift initialized: 15.507M params | multi_ds=False ===
+Pretrained slice-load report: {'loaded_tensors': 180, 'total_lite_params': 15272448}
+[OOM-FALLBACK] stage1_proposal epoch=1: batch 16x1 -> 8x2
+[stage1_proposal 1/30] n=4824 loss=1.1177 corrupted=0.7435 clean=0.9987 rgb=0.4536 score=0.8711 (270.9s)
+[stage1_proposal 2/30] n=4824 loss=0.7529 corrupted=0.7662 clean=0.9913 rgb=0.5178 score=0.8787 (269.2s)
+[stage1_proposal 3/30] n=4824 loss=0.6528 corrupted=0.7861 clean=0.9833 rgb=0.5308 score=0.8847 (266.2s)
+[stage1_proposal 4/30] n=4824 loss=0.6075 corrupted=0.7934 clean=0.9852 rgb=0.5488 score=0.8893 (265.2s)
+[stage1_proposal 5/30] n=4824 loss=0.5713 corrupted=0.7940 clean=0.9880 rgb=0.5645 score=0.8910 (267.4s)
+[stage1_proposal 6/30] n=4824 loss=0.5504 corrupted=0.8012 clean=0.9802 rgb=0.5670 score=0.8907 (266.7s)
+[stage1_proposal 7/30] n=4824 loss=0.5341 corrupted=0.8022 clean=0.9826 rgb=0.5769 score=0.8924 (267.6s)
+[stage1_proposal 8/30] n=4824 loss=0.5206 corrupted=0.8015 clean=0.9880 rgb=0.5822 score=0.8947 (268.3s)
+[stage1_proposal 9/30] n=4824 loss=0.5084 corrupted=0.8066 clean=0.9847 rgb=0.5824 score=0.8956 (267.1s)
+[stage1_proposal 10/30] n=4824 loss=0.5000 corrupted=0.8133 clean=0.9757 rgb=0.5897 score=0.8945 (266.8s)
+[stage1_proposal 11/30] n=4824 loss=0.4938 corrupted=0.8136 clean=0.9788 rgb=0.5904 score=0.8962 (270.8s)
+[stage1_proposal 12/30] n=4824 loss=0.4838 corrupted=0.8091 clean=0.9876 rgb=0.5982 score=0.8983 (269.9s)
+[stage1_proposal 13/30] n=4824 loss=0.4768 corrupted=0.8149 clean=0.9788 rgb=0.5980 score=0.8969 (263.5s)
+[stage1_proposal 14/30] n=4824 loss=0.4691 corrupted=0.8173 clean=0.9818 rgb=0.5997 score=0.8995 (265.9s)
+[stage1_proposal 15/30] n=4824 loss=0.4678 corrupted=0.8169 clean=0.9807 rgb=0.5996 score=0.8988 (266.7s)
+[stage1_proposal 16/30] n=4824 loss=0.4631 corrupted=0.8195 clean=0.9817 rgb=0.6009 score=0.9006 (266.8s)
+[stage1_proposal 17/30] n=4824 loss=0.4563 corrupted=0.8215 clean=0.9771 rgb=0.6036 score=0.8993 (268.2s)
+[stage1_proposal 18/30] n=4824 loss=0.4517 corrupted=0.8181 clean=0.9842 rgb=0.6033 score=0.9011 (267.0s)
+[stage1_proposal 19/30] n=4824 loss=0.4504 corrupted=0.8226 clean=0.9748 rgb=0.6121 score=0.8987 (266.7s)
+[stage1_proposal 20/30] n=4824 loss=0.4420 corrupted=0.8194 clean=0.9772 rgb=0.6074 score=0.8983 (270.2s)
+[stage1_proposal 21/30] n=4824 loss=0.4376 corrupted=0.8233 clean=0.9756 rgb=0.6100 score=0.8994 (270.4s)
+[stage1_proposal] 连续 3 轮未提升 (best=0.9011)，触发早停。
+[stage2_accept 1/6] n=4824 loss=0.0151 corrupted=0.8115 clean=0.9892 rgb=0.6033 score=0.9003 (167.3s)
+[stage2_accept 2/6] n=4824 loss=0.0143 corrupted=0.8131 clean=0.9882 rgb=0.6033 score=0.9006 (178.6s)
+[stage2_accept 3/6] n=4824 loss=0.0139 corrupted=0.8116 clean=0.9891 rgb=0.6033 score=0.9003 (170.0s)
+[stage2_accept 4/6] n=4824 loss=0.0140 corrupted=0.8132 clean=0.9882 rgb=0.6033 score=0.9007 (179.8s)
+[stage2_accept 5/6] n=4824 loss=0.0133 corrupted=0.8130 clean=0.9882 rgb=0.6033 score=0.9006 (174.0s)
+[stage2_accept] 连续 3 轮未提升 (best=0.9006)，触发早停。
+=== 3-Dataset Audit & Latency === {
+  "run_name": "v3_dual_shift",
+  "input_mode": "mild85",
+  "train_protocol": "BONAI_only_mild85 (25% clean + 75% mild85 ~85% IoU)",
+  "eval_datasets": [
+    "BONAI_1024_mild85"
+  ],
+  "model_config": {
+    "backbone_mode": "lite",
+    "lite_depths": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "lite_mlp_ratio": 2.0,
+    "neck_dim": 64,
+    "use_local_branch": true,
+    "use_o1_birth": false,
+    "use_o2_center_fg": false,
+    "use_o3_prototype": false,
+    "logit_scale": 8.0,
+    "detach_accept_inputs": true
+  },
+  "total_parameters": 15507261,
+  "latency_1024_bf16": {
+    "device": "cuda:0",
+    "precision": "bfloat16",
+    "resolution": "1024x1024",
+    "round1_median_ms": 50.83,
+    "round1_mean_ms": 50.88,
+    "round1_peak_vram_mib": 852.0,
+    "round2_median_ms": 76.46,
+    "round2_mean_ms": 76.55,
+    "round2_peak_vram_mib": 877.0
+  },
+  "clean_threshold_met_on_calib": true,
+  "selected_rule": {
+    "add_minimum": 0.45,
+    "erase_minimum": 0.75,
+    "margin": 0.08
+  },
+  "calibrate_1024_mild85_nogate": {
+    "initial_corrupted_macro_iou": 0.757879,
+    "round1_corrupted_macro_iou": 0.826374,
+    "final_corrupted_macro_iou": 0.827549,
+    "corrupted_gain_pp": 6.967,
+    "final_corrupted_boundary_f1_2px": 0.769229,
+    "clean_iou": 0.987776,
+    "rgb_only_iou": 0.598972,
+    "selection_score": 0.907662,
+    "corrupted_repaired_pixels": 26057588,
+    "corrupted_damaged_pixels": 9838197,
+    "corrupted_net_errors_removed": 16219391,
+    "corrupted_edit_precision": 0.725923,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.987587,
+        "final_iou": 0.987776,
+        "gain_pp": -1.2224,
+        "boundary_f1_2px": 0.986516,
+        "repaired_pixels": 0,
+        "damaged_pixels": 745049,
+        "net_errors_removed": -745049,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.756095,
+        "round1_iou": 0.840999,
+        "final_iou": 0.842035,
+        "gain_pp": 8.5941,
+        "boundary_f1_2px": 0.82788,
+        "repaired_pixels": 7541952,
+        "damaged_pixels": 2784839,
+        "net_errors_removed": 4757113,
+        "edit_precision": 0.730329
+      },
+      "mixed": {
+        "initial_iou": 0.76184,
+        "round1_iou": 0.817631,
+        "final_iou": 0.817076,
+        "gain_pp": 5.5236,
+        "boundary_f1_2px": 0.771427,
+        "repaired_pixels": 5499765,
+        "damaged_pixels": 2399009,
+        "net_errors_removed": 3100756,
+        "edit_precision": 0.696281
+      },
+      "partial": {
+        "initial_iou": 0.75658,
+        "round1_iou": 0.85215,
+        "final_iou": 0.854777,
+        "gain_pp": 9.8196,
+        "boundary_f1_2px": 0.808791,
+        "repaired_pixels": 8668159,
+        "damaged_pixels": 3197896,
+        "net_errors_removed": 5470263,
+        "edit_precision": 0.7305
+      },
+      "shift": {
+        "initial_iou": 0.757001,
+        "round1_iou": 0.794716,
+        "final_iou": 0.796307,
+        "gain_pp": 3.9306,
+        "boundary_f1_2px": 0.66882,
+        "repaired_pixels": 4347712,
+        "damaged_pixels": 1456453,
+        "net_errors_removed": 2891259,
+        "edit_precision": 0.749068
+      }
+    }
+  },
+  "calibrate_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.757879,
+    "round1_corrupted_macro_iou": 0.824564,
+    "final_corrupted_macro_iou": 0.824768,
+    "corrupted_gain_pp": 6.6889,
+    "final_corrupted_boundary_f1_2px": 0.772848,
+    "clean_iou": 0.990102,
+    "rgb_only_iou": 0.598972,
+    "selection_score": 0.907435,
+    "corrupted_repaired_pixels": 22928743,
+    "corrupted_damaged_pixels": 7287943,
+    "corrupted_net_errors_removed": 15640800,
+    "corrupted_edit_precision": 0.758811,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.990218,
+        "final_iou": 0.990102,
+        "gain_pp": -0.9898,
+        "boundary_f1_2px": 0.989285,
+        "repaired_pixels": 0,
+        "damaged_pixels": 602672,
+        "net_errors_removed": -602672,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.756095,
+        "round1_iou": 0.839701,
+        "final_iou": 0.83982,
+        "gain_pp": 8.3725,
+        "boundary_f1_2px": 0.833738,
+        "repaired_pixels": 6912893,
+        "damaged_pixels": 2209103,
+        "net_errors_removed": 4703790,
+        "edit_precision": 0.757827
+      },
+      "mixed": {
+        "initial_iou": 0.76184,
+        "round1_iou": 0.81644,
+        "final_iou": 0.816523,
+        "gain_pp": 5.4682,
+        "boundary_f1_2px": 0.779011,
+        "repaired_pixels": 4944229,
+        "damaged_pixels": 1807395,
+        "net_errors_removed": 3136834,
+        "edit_precision": 0.732302
+      },
+      "partial": {
+        "initial_iou": 0.75658,
+        "round1_iou": 0.852099,
+        "final_iou": 0.852731,
+        "gain_pp": 9.6151,
+        "boundary_f1_2px": 0.813472,
+        "repaired_pixels": 7794578,
+        "damaged_pixels": 2331977,
+        "net_errors_removed": 5462601,
+        "edit_precision": 0.769717
+      },
+      "shift": {
+        "initial_iou": 0.757001,
+        "round1_iou": 0.790014,
+        "final_iou": 0.789998,
+        "gain_pp": 3.2998,
+        "boundary_f1_2px": 0.665172,
+        "repaired_pixels": 3277043,
+        "damaged_pixels": 939468,
+        "net_errors_removed": 2337575,
+        "edit_precision": 0.777193
+      }
+    }
+  },
+  "audit_1024_mild85_nogate": {
+    "initial_corrupted_macro_iou": 0.752916,
+    "round1_corrupted_macro_iou": 0.813042,
+    "final_corrupted_macro_iou": 0.81302,
+    "corrupted_gain_pp": 6.0104,
+    "final_corrupted_boundary_f1_2px": 0.759837,
+    "clean_iou": 0.979343,
+    "rgb_only_iou": 0.558582,
+    "selection_score": 0.896182,
+    "corrupted_repaired_pixels": 23021995,
+    "corrupted_damaged_pixels": 10829453,
+    "corrupted_net_errors_removed": 12192542,
+    "corrupted_edit_precision": 0.680089,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.978981,
+        "final_iou": 0.979343,
+        "gain_pp": -2.0657,
+        "boundary_f1_2px": 0.980649,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1170093,
+        "net_errors_removed": -1170093,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.748142,
+        "round1_iou": 0.82246,
+        "final_iou": 0.821876,
+        "gain_pp": 7.3734,
+        "boundary_f1_2px": 0.820949,
+        "repaired_pixels": 6611842,
+        "damaged_pixels": 3058146,
+        "net_errors_removed": 3553696,
+        "edit_precision": 0.683749
+      },
+      "mixed": {
+        "initial_iou": 0.760853,
+        "round1_iou": 0.810504,
+        "final_iou": 0.809802,
+        "gain_pp": 4.8949,
+        "boundary_f1_2px": 0.764241,
+        "repaired_pixels": 5008544,
+        "damaged_pixels": 2633621,
+        "net_errors_removed": 2374923,
+        "edit_precision": 0.655383
+      },
+      "partial": {
+        "initial_iou": 0.753151,
+        "round1_iou": 0.841529,
+        "final_iou": 0.841177,
+        "gain_pp": 8.8027,
+        "boundary_f1_2px": 0.799084,
+        "repaired_pixels": 7844874,
+        "damaged_pixels": 3508736,
+        "net_errors_removed": 4336138,
+        "edit_precision": 0.690959
+      },
+      "shift": {
+        "initial_iou": 0.74952,
+        "round1_iou": 0.777673,
+        "final_iou": 0.779225,
+        "gain_pp": 2.9705,
+        "boundary_f1_2px": 0.655074,
+        "repaired_pixels": 3556735,
+        "damaged_pixels": 1628950,
+        "net_errors_removed": 1927785,
+        "edit_precision": 0.685876
+      }
+    }
+  },
+  "audit_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.752916,
+    "round1_corrupted_macro_iou": 0.812552,
+    "final_corrupted_macro_iou": 0.812525,
+    "corrupted_gain_pp": 5.9608,
+    "final_corrupted_boundary_f1_2px": 0.766979,
+    "clean_iou": 0.982787,
+    "rgb_only_iou": 0.558582,
+    "selection_score": 0.897656,
+    "corrupted_repaired_pixels": 20456313,
+    "corrupted_damaged_pixels": 8144208,
+    "corrupted_net_errors_removed": 12312105,
+    "corrupted_edit_precision": 0.715243,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.983072,
+        "final_iou": 0.982787,
+        "gain_pp": -1.7213,
+        "boundary_f1_2px": 0.984773,
+        "repaired_pixels": 0,
+        "damaged_pixels": 972308,
+        "net_errors_removed": -972308,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.748142,
+        "round1_iou": 0.822506,
+        "final_iou": 0.822509,
+        "gain_pp": 7.4367,
+        "boundary_f1_2px": 0.829441,
+        "repaired_pixels": 6124718,
+        "damaged_pixels": 2423927,
+        "net_errors_removed": 3700791,
+        "edit_precision": 0.716455
+      },
+      "mixed": {
+        "initial_iou": 0.760853,
+        "round1_iou": 0.810486,
+        "final_iou": 0.810464,
+        "gain_pp": 4.9611,
+        "boundary_f1_2px": 0.774197,
+        "repaired_pixels": 4512078,
+        "damaged_pixels": 2000424,
+        "net_errors_removed": 2511654,
+        "edit_precision": 0.692833
+      },
+      "partial": {
+        "initial_iou": 0.753151,
+        "round1_iou": 0.842841,
+        "final_iou": 0.842867,
+        "gain_pp": 8.9716,
+        "boundary_f1_2px": 0.807284,
+        "repaired_pixels": 7151021,
+        "damaged_pixels": 2570883,
+        "net_errors_removed": 4580138,
+        "edit_precision": 0.735558
+      },
+      "shift": {
+        "initial_iou": 0.74952,
+        "round1_iou": 0.774376,
+        "final_iou": 0.77426,
+        "gain_pp": 2.474,
+        "boundary_f1_2px": 0.656992,
+        "repaired_pixels": 2668496,
+        "damaged_pixels": 1148974,
+        "net_errors_removed": 1519522,
+        "edit_precision": 0.699022
+      }
+    }
+  },
+  "audit_1024_mild85_r1_nogate_tta4": {
+    "initial_corrupted_macro_iou": 0.752916,
+    "round1_corrupted_macro_iou": 0.815072,
+    "final_corrupted_macro_iou": 0.815072,
+    "corrupted_gain_pp": 6.2155,
+    "final_corrupted_boundary_f1_2px": 0.769931,
+    "clean_iou": 0.980323,
+    "rgb_only_iou": 0.564925,
+    "selection_score": 0.897697,
+    "corrupted_repaired_pixels": 22036269,
+    "corrupted_damaged_pixels": 9185182,
+    "corrupted_net_errors_removed": 12851087,
+    "corrupted_edit_precision": 0.705805,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.980323,
+        "final_iou": 0.980323,
+        "gain_pp": -1.9677,
+        "boundary_f1_2px": 0.98511,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1114048,
+        "net_errors_removed": -1114048,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.748142,
+        "round1_iou": 0.824631,
+        "final_iou": 0.824631,
+        "gain_pp": 7.6489,
+        "boundary_f1_2px": 0.831207,
+        "repaired_pixels": 6457552,
+        "damaged_pixels": 2678325,
+        "net_errors_removed": 3779227,
+        "edit_precision": 0.706834
+      },
+      "mixed": {
+        "initial_iou": 0.760853,
+        "round1_iou": 0.812322,
+        "final_iou": 0.812322,
+        "gain_pp": 5.1469,
+        "boundary_f1_2px": 0.775637,
+        "repaired_pixels": 4849000,
+        "damaged_pixels": 2264834,
+        "net_errors_removed": 2584166,
+        "edit_precision": 0.68163
+      },
+      "partial": {
+        "initial_iou": 0.753151,
+        "round1_iou": 0.844786,
+        "final_iou": 0.844786,
+        "gain_pp": 9.1635,
+        "boundary_f1_2px": 0.810995,
+        "repaired_pixels": 7525420,
+        "damaged_pixels": 2882454,
+        "net_errors_removed": 4642966,
+        "edit_precision": 0.723051
+      },
+      "shift": {
+        "initial_iou": 0.74952,
+        "round1_iou": 0.778548,
+        "final_iou": 0.778548,
+        "gain_pp": 2.9028,
+        "boundary_f1_2px": 0.661886,
+        "repaired_pixels": 3204297,
+        "damaged_pixels": 1359569,
+        "net_errors_removed": 1844728,
+        "edit_precision": 0.702101
+      }
+    }
+  }
+}

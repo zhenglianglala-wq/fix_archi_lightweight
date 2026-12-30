@@ -1,0 +1,32 @@
+{
+  "parameters": 14863582,
+  "backbone": "early_r50_0.75x_ffc(r50_sliced:265/338)",
+  "loss": {
+    "bonai": 4.946554660797119
+  },
+  "shapes": {
+    "bonai": [
+      2,
+      3,
+      1024,
+      1024
+    ]
+  },
+  "probe": {
+    "rules": {
+      "bonai": {
+        "blank": 0.7,
+        "edge": 0.65,
+        "keep": 0.2,
+        "clean": 1.0,
+        "iou": 0.7700687473604884,
+        "passed": true
+      }
+    },
+    "macro": 0.7700687473604884,
+    "min_clean": 1.0,
+    "passed": true,
+    "score": 0.7700687473604884
+  },
+  "peak_mib": 6776.06787109375
+}

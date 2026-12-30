@@ -1,0 +1,14 @@
+{"epoch": 1, "loss": 2.84238, "val1024_cor_iou": 0.792542, "val1024_clean_iou": 0.977577, "val1024_rgb_iou": 0.52756, "score": 0.838801, "seconds": 747.0}
+{"epoch": 2, "loss": 2.66059, "val1024_cor_iou": 0.782571, "val1024_clean_iou": 0.989099, "val1024_rgb_iou": 0.542072, "score": 0.834203, "seconds": 780.5}
+{"epoch": 3, "loss": 2.60648, "val1024_cor_iou": 0.800206, "val1024_clean_iou": 0.949792, "val1024_rgb_iou": 0.556134, "score": 0.824998, "seconds": 778.1}
+{"epoch": 4, "loss": 2.58066, "val1024_cor_iou": 0.803571, "val1024_clean_iou": 0.949126, "val1024_rgb_iou": 0.562485, "score": 0.827023, "seconds": 745.9}
+{"epoch": 5, "loss": 2.48022, "val1024_cor_iou": 0.802136, "val1024_clean_iou": 0.949785, "val1024_rgb_iou": 0.557812, "score": 0.826441, "seconds": 762.5}
+{"epoch": 6, "loss": 2.42404, "val1024_cor_iou": 0.805967, "val1024_clean_iou": 0.97259, "val1024_rgb_iou": 0.567747, "score": 0.846418, "seconds": 738.2}
+{"epoch": 7, "loss": 2.41925, "val1024_cor_iou": 0.807304, "val1024_clean_iou": 0.957282, "val1024_rgb_iou": 0.57609, "score": 0.83594, "seconds": 778.8}
+{"epoch": 8, "loss": 2.39502, "val1024_cor_iou": 0.810034, "val1024_clean_iou": 0.972663, "val1024_rgb_iou": 0.548148, "score": 0.849523, "seconds": 753.4}
+{"epoch": 9, "loss": 2.36993, "val1024_cor_iou": 0.806878, "val1024_clean_iou": 0.98022, "val1024_rgb_iou": 0.542128, "score": 0.850213, "seconds": 776.3}
+{"epoch": 10, "loss": 2.32323, "val1024_cor_iou": 0.801806, "val1024_clean_iou": 0.952492, "val1024_rgb_iou": 0.566117, "score": 0.828224, "seconds": 773.8}
+{"epoch": 11, "loss": 2.28172, "val1024_cor_iou": 0.799542, "val1024_clean_iou": 0.95349, "val1024_rgb_iou": 0.581166, "score": 0.827274, "seconds": 785.4}
+{"epoch": 12, "loss": 2.25887, "val1024_cor_iou": 0.795736, "val1024_clean_iou": 0.949781, "val1024_rgb_iou": 0.586764, "score": 0.821638, "seconds": 781.6}
+{"epoch": 13, "loss": 2.24849, "val1024_cor_iou": 0.800923, "val1024_clean_iou": 0.971164, "val1024_rgb_iou": 0.568423, "score": 0.841565, "seconds": 747.3}
+{"epoch": 14, "loss": 2.23086, "val1024_cor_iou": 0.805027, "val1024_clean_iou": 0.978831, "val1024_rgb_iou": 0.58704, "score": 0.848478, "seconds": 769.2}

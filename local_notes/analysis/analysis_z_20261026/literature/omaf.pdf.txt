@@ -1,0 +1,997 @@
+
+PAGE 1
+Revisiting the Necessity of Full Accuracy: Weakly Supervised Object-Level Offset
+Correction for Misaligned Building Labels
+Junda Xu1† Yanmeng Liu1 Xiangqiang Zeng1 Jinrong Wu1 Ying Qu1* Libao Zhang1*
+1Beijing Normal University
+{yingqu, libaozhang }@bnu.edu.cn
+Abstract
+Google Earth imagery, combined with building footprint
+databases, offers an efficient way to construct localized
+building datasets. However, the lack of orthorectification
+in these images leads to spatial misalignments between an-
+notations and their corresponding roof locations. Adopting
+such misaligned data directly for model training can severely
+degrade segmentation performance. To address the chal-
+lenge, we propose an Object-based Multi-stage Alignment
+Framework (OMAF) that generates high-quality corrected
+labels with minimal manual intervention. OMAF first em-
+ploys a prior-regularized self-alignment method to produce
+high-confidence, object-level offset pseudo-labels, which are
+then used to train an instance-level offset regression model
+for label refinement. Experimental results on the challeng-
+ing datasets demonstrate that OMAF effectively corrects
+misalignments and consistently boosts the mIoU of all base-
+line models by up to 40.6%. This work provides a practical
+and cost-effective solution for large-scale dataset construc-
+tion and domain adaptation. Our code and dataset are pub-
+licly available at https://github.com/dayunyan/
+OMAF-Building-Alignment.
+1. Introduction
+Building semantic segmentation of high-resolution remote
+sensing images enables precise extraction of spatial build-
+ing information through pixel-level classification, provid-
+ing essential support for a wide range of practical appli-
+cations, such as urban planning [ 22], disaster emergency
+response [ 54], and energy planning [ 46]. Although deep
+learning [9, 13, 47] has greatly improved segmentation accu-
+racy, existing approaches still struggle with generalization
+[22], due to the diversity of building styles, environmental
+†Work done during an internship at the Faculty of Geographical Science,
+Beijing Normal University.
+*Corresponding authors.
+Ground TruthOMAF
+Offset Label SegFormer
+Figure 1. Limitations of state-of-the-art semantic segmentation
+methods with offset labels. Networks produce incorrect predictions
+due to supervisory signals being located at inaccurate positions.
+variations, and varying imaging acquisition conditions. Con-
+sequently, when the models are applied to regions outside
+the training domain, domain shifts arising from these fac-
+tors may significantly degrade segmentation performance
+[26, 30, 49].
+Expanding the diversity of annotated data is a simple
+yet effective way to improve model generalization. Re-
+searchers have begun exploring more cost-effective strategies
+for dataset construction as an alternative to repetitive data la-
+beling [35, 41]. By leveraging high-resolution RGB imagery
+from platforms such as Google Earth and publicly available
+building footprint databases (e.g., Google Open Buildings
+[40]), the diversity of annotations can be readily expanded.
+This paradigm offers an efficient solution for model adapta-
+tion and is particularly beneficial for underdeveloped areas
+where publicly annotated data are scarce [25].
+However, freely available Google Earth imagery lacks
+Rational Polynomial Coefficients (RPC) metadata and high-
+precision Digital Surface Models (DSMs), making rigorous
+orthorectification mathematically infeasible. Consequently,
+the building footprints in the database and their corre-
+sponding roof locations in the images are inherently mis-
+aligned [51]. As illustrated in Fig. 1, for a segmentation
+This CVPR paper is the Open Access version, provided by the Computer Vision Foundation.
+ Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+34854
+
+
+PAGE 2
+Ground Truth
+Offset Label
+Ground Truth
+Offset Label
+Ground Truth
+Offset Label
+(a) Position Offset (b) Shape Mismatch (c) Spurious Addition
+Figure 2. Demonstration of three common labeling error scenarios.
+model trained with offset labels, such misalignments can
+intensify segmentation errors, especially in densely built en-
+vironments, ultimately hindering reliable real-world model
+performance [2, 33, 53].
+Most existing methods tackle this problem using a super-
+vised learning framework with simulated offsets [16, 17, 55],
+where controlled displacement noise is added to ground-truth
+annotations to mimic real-world shifts. However, reliance
+on synthetic data inherently limits its ability to generalize
+to real-world imagery. Alternatively, some methods employ
+template matching with cross-correlation metrics [ 52, 53].
+By performing a local grid search around the initial annota-
+tion, they identify the optimal alignment by maximizing the
+similarity between a predefined template and image patches.
+Despite the intuitive design, their performance critically de-
+pends on template selection. Simple templates—such as
+edge-based patterns—perform well only on buildings with
+regular textures [52], while complex urban scenes require
+labor-intensive template design, with each template typically
+effective for only a narrow category of structures [42].
+To address the challenge, we propose an Object-based
+Multi-stage Alignment Framework (OMAF) that aligns mis-
+aligned building annotations with imagery while minimizing
+dependence on manual labeling. The approach leverages
+object-level features and employs a progressive optimization
+strategy to iteratively refine annotation positions, effectively
+correcting misalignments caused by the lack of orthorectifi-
+cation. The main contributions of this work are threefold:
+1. We propose an object-based self-supervised alignment
+method, which adaptively corrects the prevalent offset in
+public datasets using minimal manual annotation. This
+enables effective utilization of large-scale, misaligned
+labels for downstream segmentation tasks and provides a
+practical solution for domain adaptation.
+2. Our approach effectively mitigates boundary delineation
+errors during segmentation by estimating object-level off-
+sets, while preserving the structural details of the building
+edge.
+3. To stabilize training, we propose a confidence-guided off-
+set fine-tuning scheme using an offset regression network.
+A small set of manually labeled priors is leveraged to en-
+hance fine-tuning, resulting in accurate offset correction.
+2. Related Work
+2.1. Building Semantic Segmentation in Remote
+Sensing Images and Domain Shift Challenges
+Building semantic segmentation is a fundamental task in re-
+mote sensing image understanding, providing critical support
+for applications such as urban planning and disaster response.
+Within the fully supervised learning framework, foundational
+architectures have been established by FCN [ 29], PSPNet
+[56], and U-Net [37]. Recent advances in supervised seman-
+tic segmentation have led to a methodological classification
+into three dominant paradigms: convolutional neural network
+(CNN)-based [ 23], Transformer-based [ 43], and Mamba-
+based [18] approaches. These paradigms have enabled the
+development of numerous influential models—such as U-Net
+[37] and the DeepLab series [5–8] within the CNN frame-
+work, SegFormer [ 48], PVT [ 45], and Swin-Transformer
+[28] under the Transformer paradigm, and VMamba [ 27]
+and VimMamba [ 57] as representative Mamba-driven ar-
+chitectures. Inspired by their success in natural scene un-
+derstanding, researchers have systematically adapted these
+models to remote sensing image analysis by incorporating
+targeted enhancements that address the unique characteris-
+tics of such data, including large-scale spatial variability,
+multi-resolution inputs, and complex land-cover patterns.
+This adaptation has produced a range of high-performance
+methods. For instance, UnetFormer [ 44] integrates the U-
+Net encoder-decoder structure with an attention mecha-
+nism to capture multi-scale long-range spatial dependen-
+cies; CCANet [12] employs class-aware attention modules
+to model inter-class contextual relationships across distant re-
+gions; and SCSM [31] utilizes spatial attention mechanisms
+to jointly construct local and global semantic representations,
+thereby enhancing the model’s ability to handle the structural
+complexity in remote sensing imagery.
+2.2. Label Geometric Misalignment Correction
+Methods
+Offsets between high-resolution images downloaded from
+Google Earth and open-source footprint databases typically
+manifest in three scenarios, as illustrated in Fig. 2. Scenarios
+(b) and (c) arise from temporal mismatches between image
+acquisition and footprint data generation, whereas scenario
+(a) results from the absence of orthorectification in the im-
+agery—this being the most prevalent case. For this common
+scenario, existing correction strategies are primarily catego-
+rized into two types.
+Noise Modeling. Several studies [24, 36] have modeled off-
+set labels as true underlying labels corrupted by implicit
+noise processes. For example, Pal et al. [36] introduced an
+34855
+
+
+PAGE 3
+Problem Formulation
+RSIs
+Offset Labels
+Footprint 
+Database
+dx
+dy
+How to fix 
+it?
+Prior-Regularized Self-Alignment Algorithm
+(1,1)
+(1,1)
+(0,1)
+(0,0)
+(0,-1)
+init(-1,-1)
+RSI Input
+Instance Box
+DT Maps
+argmin L
+Offset 
+Labels
+Phase 2
+Phase 1
+Phase k
+𝒗𝟎 = 𝒅𝒙, 𝒅𝒚
+= (𝟎, 𝟏)
+𝒗𝟏 𝒗𝟐 𝒗𝟑
+Offset Estimation
+Coarse-to-Fine Pyramid Optimization
+Confidence Estimation
+𝒗𝟏, 𝟎. 𝟗 𝒗𝟐, 𝟎. 𝟑𝟓 𝒗𝟑, 𝟎. 𝟖
+Soft Labels
+Train Set
+Posterior Update
+Offset LabelsAnnotation
+<<1%
+Offset Regression 
+Network
+Vision
+Encoder
+Instance
+Box
+ROI
+MLP
+𝒗𝒑𝒓𝒆𝒅,𝟏 𝒗𝒑𝒓𝒆𝒅,𝟐 𝒗𝒑𝒓𝒆𝒅,𝟑
+Align
+Segmentation
+Training
+Align Labels
+Generate
+CE
+Segmentation
+Network
+Optimization Goals
+Supervise
+𝑳𝑟𝑒𝑔 𝑣 = 𝑣 22
+𝑳𝑣𝑎𝑟 𝑣 =
+෍
+𝑐
+𝑉𝑎𝑟(𝐼𝑐(𝑀𝑣))
+𝑳𝑒𝑑𝑔𝑒 𝑣 =
+1
+𝜕𝑀𝑣
+෍ 𝐷𝐸(𝑥, 𝑦)
+𝒗𝟏 = 𝒅𝒙′, 𝒅𝒚′
+Figure 3. Architectural Diagram of the Object-Based Multi-Stage Alignment Framework.
+asymmetric Bernoulli noise model for information extraction
+tasks, while Kluckner and Bischof [24] implicitly addressed
+label noise using random forests to improve feature learning
+robustness. However, these methods focus primarily on ex-
+tracting meaningful patterns from noisy labels rather than
+explicitly correcting spatial label offsets. In contrast, Mnih et
+al. [33] proposed the TABN framework, which estimates la-
+bel offset variables via the Expectation-Maximization (EM)
+algorithm to perform explicit label correction. Similarly,
+Yuan and Cheriyadat [53] leveraged cross-correlation coeffi-
+cients to achieve global adjustment of label offsets. Despite
+their effectiveness, these correction-based approaches rely
+heavily on predefined template priors or strong modeling
+assumptions, limiting their generalizability and practical ap-
+plicability in complex, real-world settings.
+Learning-Based Correction. Vargas-Mu˜noz et al. [ 42]
+implemented group-level misalignment correction using
+Markov Random Fields (MRF), simultaneously addressing
+mislabeling and missing annotations; Bulatov [2] achieved
+unsupervised translation alignment by minimizing an energy
+function; Girard et al. [17] introduced an iterative training
+framework to correct complex deformations; Zampieri et al.
+[55] designed a multi-scale neural network to predict dense
+deformation fields; Chen et al.’s AutoCorrect framework [3]
+enabled instance-level sequential correction through con-
+sistency loss regularization. Nevertheless, these methods
+either require manual construction of accurate reference la-
+bels or assume that the majority of labels in the dataset are
+inherently unbiased—assumptions that severely limit their
+applicability to real-time geographic data processing under
+arbitrary spatio-temporal conditions.
+3. Method
+The goal of our proposed OMAF is to generate high-quality,
+spatially corrected building footprint annotations from raw
+and misaligned inputs with minimal human intervention. The
+core challenge arises from the spatial misalignment between
+non-orthorectified images and vectorized footprint data. In
+Sec. 3.1, we formalize the problem through mathematical
+modeling. In Sec. 3.2, we introduce a self-alignment algo-
+rithm based on edge and variance constraints. In Sec. 3.3, we
+present a regularization method that integrates prior knowl-
+edge to improve alignment accuracy. In Sec. 3.4, we describe
+an instance-level offset regression network training frame-
+work. Finally, in Sec. 3.5, we detail the training process of
+the semantic segmentation network using the refined annota-
+tions. The complete pipeline is illustrated in Fig. 3.
+3.1. Preliminaries and Problem Formulation
+High-resolution satellite images obtained directly from
+Google Earth frequently exhibit misalignment with open-
+source building footprint databases. For research purposes,
+this issue is formally defined as follows. Let I ∈ RH×W ×3
+be a non-orthorectified RGB image, and let Mraw ∈
+{0, 1}H×W be the binary mask of raw building footprints,
+which are misaligned with the corresponding buildings in
+I. We decompose Mraw into N disjoint instance masks
+{M iraw}Ni=1, where each M iraw corresponds to an individual
+building instance.
+Due to the absence of orthorectification, the true build-
+ing mask M i corresponding to M iraw is spatially shifted
+in the image I. We model this misalignment primarily
+as an instance-level 2D translation, as rotational and scal-
+34856
+
+
+PAGE 4
+ing discrepancies are typically negligible in this context.
+For each instance i, there exists an unknown offset vector
+vi = (dxi, dyi) such that the corrected mask M i can be
+obtained by applying a translation operator Tvi to the raw
+mask M iraw:
+M i(x, y) =Tvi (M iraw)(x, y)
+= M iraw(x − dxi, y− dyi). (1)
+The complete corrected segmentation map is then given by
+M = SNi=1 M i.
+Our primary goal is to train a semantic segmentation
+model fθ that, given an image I, produces a highly accurate
+segmentation map ˆM = fθ(I) closely approximating the
+true segmentation map M. However, training fθ directly on
+the misaligned pairs (I, Mraw) forces the model to learn
+incorrect spatial associations resulting in severe performance
+degradation.
+Therefore, we reformulate the problem as a two-stage
+process: (1) estimate the optimal offset vector ˆvi for each
+instance i to generate a corrected label set ˆMcorr =SN
+i=1 Tˆvi (M iraw); and (2) use the corrected data pairs
+(I, ˆMcorr) as high-quality training samples to train the final
+segmentation model fθ.
+3.2. Self-Alignment with Edge and Variance Con-
+straints
+We first propose a self-alignment algorithm to estimate the
+offset v = (dx, dy) for each building instance. This is formu-
+lated as an optimization problem in which we minimize an
+objective function Lalign via gradient descent. The design of
+the objective function is based on two key observations: (1)
+the boundary of a building footprint label should align with
+strong edges corresponding to roof outlines in the image;
+and (2) pixels within a single roof region typically exhibit
+consistent texture and color, resulting in low intensity vari-
+ance.
+Objective Function. We define the total alignment loss
+Lalign as a weighted sum of three components: an edge
+alignment loss Ledge, a variance consistency loss Lvar, and
+an L2 regularization term Lreg:
+Lalign(v) =λedgeLedge(v) +λvarLvar(v)
++ λregLreg(v). (2)
+The edge loss Ledge penalizes misalignment between the
+boundary of the translated mask and the underlying image
+edges. Let DE ∈ RH×W denote a spatial Distance Trans-
+form (DT) map, where each pixel value encodes its distance
+to the nearest edge in the image I. Ledge is then computed
+as the average distance from the boundary pixels∂Mv to the
+nearest detected edge:
+Ledge(v) = 1|∂Mv| X(x,y)∈∂Mv DE(x, y), (3)
+where Mv = Tv(Mraw) denotes the translated mask.
+The variance loss Lvar encourages the translated mask
+to cover a spatially homogeneous region. It is defined as the
+sum of intensity variances within the mask Mv across all
+color channels c ∈ {R, G, B}:
+Lvar(v) =
+X
+c∈{R,G,B}
+Var(Ic(Mv)) . (4)
+Finally, Lreg is an L2 regularization term that discourages
+excessively large offset values:
+Lreg(v) =||v||22 = dx2 + dy2. (5)
+Differentiable Optimization. The translation operation Tv
+in Eq. (1) involves indexing at non-integer coordinates,
+which is inherently non-differentiable. To enable gradient-
+based optimization, we employ a differentiable sampling
+mechanism. Specifically, we define a base coordinate grid
+G consisting of (x, y) positions for the mask Mraw. A new
+sampling grid is then computed as G′ = G − v. The trans-
+lated mask Mv is subsequently obtained by sampling from
+Mraw using G′ through bilinear interpolation:
+Mv = Samplebilinear (Mraw, G− v) . (6)
+This operation is fully differentiable with respect to v, en-
+abling the computation of the gradient ∇vLalign and allow-
+ing iterative updates of v via gradient descent.
+Coarse-to-Fine Pyramid Optimization.. To handle the
+complex and non-convex loss landscape inherent in remote
+sensing imagery, we adopt a coarse-to-fine optimization strat-
+egy. An image pyramid {Ik} is constructed by convolving
+the original image I with Gaussian kernels Gσk of decreasing
+sizes (i.e., σ1 > σ2 > · · ·> σK), and corresponding DT
+maps {DE,k } are computed at each level. Additional algo-
+rithmic details are provided in the supplemental material.
+Robust Initialization. The optimization process is highly
+sensitive to the initial values of v due to repetitive structures
+in urban areas, which give rise to numerous local minima.
+To mitigate this issue, we adopt a strategy inspired by non-
+maximum suppression. We initialize v from a 9-point set
+{0, ±d}2. The full coarse-to-fine optimization is performed
+for each of these nine initializations, resulting in nine local
+optima {ˆvj, Lalign(ˆvj)}. The final estimated offset ˆv∗ is
+selected as the solution that achieves the minimum alignment
+loss:
+ˆv∗ = arg min
+j∈{1,...,9}
+Lalign(ˆvj). (7)
+3.3. Confidence Estimation via Statistical Priors
+The self-alignment algorithm provides accurate estimates for
+most instances. However, it is prone to two primary failure
+modes: (1) converging to a structurally similar but incorrect
+location and (2) estimating an offset ˆv∗ that is correct in
+34857
+
+
+PAGE 5
+(a) (g)(b) (c) (d) (e) (f)
+Figure 4. Visual comparison of different stages of the algorithm. (a) Original image; (b) Ground Truth; (c) Offset label; (d) SA; (e) PR; (f)
+ORN (w/o pi); (g) ORN (w/ pi). Among them, yellow represents true positives, green represents false negatives, and red represents false
+positives in (d), (f), and (g). The various colors in (e) represent different confidence levels according to the legend on the left side of the
+figure.
+direction but excessive in magnitude. If used directly, such
+erroneous cases would severely mislead subsequent training.
+To address this issue, we introduce a method to estimate the
+confidence of each ˆv∗ by incorporating a statistical prior on
+the offset distribution.
+Prior Generation. We manually annotate a small but repre-
+sentative training set to obtain ground-truth offsets (≪ 1%
+of the full dataset). These raw footprints are then matched
+against the manual annotations to compute the true offset dis-
+tribution. To robustly handle labeling inconsistencies, such as
+missed or spurious footprints, we employ a sliding-window
+matching algorithm. This localized matching strategy con-
+fines potential errors and prevents their propagation across
+the image. From the resulting set of matched ground-truth
+offsets {vgt}, we model the prior offset distribution p(v) as
+a 2D Gaussian:
+p(v) =N (v|µp, Σp), (8)
+where µp and Σp denote the mean vector and covariance
+matrix estimated from {vgt}.
+Posterior Confidence. Using the prior described in Eq. (8),
+we can assess the plausibility of any estimated offset ˆv∗ ob-
+tained from the self-alignment algorithm (Sec. 3.2). Within
+a Bayesian framework, the posterior probability is propor-
+tional to the product of the likelihood and the prior. We
+assume a uniform likelihood, treating all candidate offsets as
+equally plausible, and define the instance-level confidence
+ci as the posterior probability, which simplifies to the prior
+density:
+ci = p(ˆv∗i ) =N (ˆv∗i |µp, Σp). (9)
+This scalar value ci quantifies the trustworthiness of the
+estimated offset ˆv∗i . Offsets that are statistically implausible
+receive low confidence scores, thereby effectively reducing
+their influence in downstream training.
+3.4. Instance-level Offset Regression Network
+We now have a dataset of instance-level pseudo-labels
+{(ˆv∗i , ci)}. Directly using these as soft pixel-level labels
+for a segmentation network is suboptimal, as the low confi-
+dence undermines boundary constraints and results in blurred
+edges. Instead, we train a network to regress the instance-
+level offsets directly, thereby avoiding the edge blurring
+inherent in pixel-level label prediction.
+Architecture. We adopt DeepLabV3+ [8] as the backbone
+for our regression network due to its strong performance on
+multi-scale remote sensing data. An input image I is passed
+through the backbone to extract a multi-scale feature map F .
+For each raw instance i with bounding box Bi, we
+extract the corresponding region-of-interest features from
+F using ROI (F, Bi), which are then pooled into a fixed-
+size feature vector froii. To incorporate relative spatial
+context, we compute the normalized centroid coordinates
+pi = (xc/W, yc/H) of the instance from M iraw. This posi-
+tional encoding is concatenated with the ROI features.
+Finally, the combined feature vector [froii , pi] is fed into
+an MLP-based regression head to predict the 2D offset:
+ˆvpred,i = MLP ([froii , pi]) . (10)
+Training. The regression network is trained using the
+pseudo-labels from Sec. 3.3. We employ a confidence-
+34858
+
+
+PAGE 6
+(a) (b) (c) (d) (e) (f) (g) (h) (i)
+Figure 5. Visual comparison with SOTA semantic segmentation models. (a) Original image; (b) Ground Truth; (c) Deeplabv3plus [ 8];
+(d) UNetFormer [44]; (e) SegFormer [48]; (f) FeedFormer [39]; (g) VWFormer [50]; (h) VMamba [27]; (i) SegMAN [14]. Among (c) to
+(i), each two columns form a group: the left column represents the control group trained on the offset labels Mraw, and the right column
+represents the experimental group trained on the corrected labels ˆMcorr. The yellow regions indicate true building regions, and the cyan
+regions denote building regions predicted by the models.
+weighted L1 loss:
+Lregress = 1P ci
+NX
+i=1
+ci · ||ˆvpred,i − ˆv∗i ||1. (11)
+By weighting the loss with ci, the network is encouraged to
+focus learning on high-confidence estimates, thereby effec-
+tively down-weighting or ignoring low-quality predictions
+identified by our prior.
+Table 1. Ablation Study of the OMAF Framework Components on
+Islahiye Dataset.
+SA PR ORN (w/o pi) ORN (w/ pi) mIoU ( %)
+X X X X 57.12
+✓ X X X 66.34(+9.22)
+✓ ✓ X X 67.50(+1.16)
+✓ ✓ ✓ X 72.50(+5.00)
+✓ ✓ X ✓ 73.32(+0.82)
+3.5. Final Label Generation and Segmentation
+Training
+After training the offset regression network, we perform
+inference on the entire training set to obtain corrected off-
+sets {ˆvpred,i}. These offsets are applied to the raw instance
+masks using the translation operator defined in Eq. (1):
+ˆMcorr =
+N[
+i=1
+Tˆvpred,i (M iraw). (12)
+The resulting dataset {(I, ˆMcorr)} provides high-quality,
+spatially aligned segmentation masks. We then train a stan-
+dard semantic segmentation model in a fully supervised
+manner.
+4. Experiments
+4.1. Experimental Setup
+Dataset and Evaluation Metrics. We evaluate our method
+on two self-constructed datasets, namely the Islahiye and
+Antakya datasets. The satellite imagery (0.5m resolution)
+for both datasets is obtained from Google Earth Pro. The Is-
+lahiye dataset covers 24.7 km (5,825 buildings), with labels
+derived from Microsoft’s Global ML Building Footprints
+[32], while the Antakya dataset covers 35.8 km (7,279 build-
+ings), with labels obtained from the BRIGHT dataset [ 4].
+Importantly, this imagery lacks strict orthorectification, re-
+sulting in an inherent 2D positional offset between building
+roofs in the images and their corresponding labels. All im-
+ages were partitioned into 1024 × 1024 pixel patches; after
+filtering out patches with fewer than 100 building pixels, we
+obtained 592 and 130 valid patches for Islahiye and Antakya,
+respectively. The data was split into training, validation, and
+test sets at a 9:0.5:0.5 ratio. To ensure accurate evaluation,
+the test set was meticulously curated and manually annotated
+to provide a reliable ground truth, covering diverse building
+types and geographic orientations. Finally, segmentation per-
+formance is assessed using mean Intersection over Union
+(mIoU), Area Under the Curve (AUC), and F1 score.
+34859
+
+
+PAGE 7
+Table 2. Comparison with SOTA Semantic Segmentation Methods.
+Method Architecture Label Islahiye Antakya
+AUC F1 mIoU AUC F1 mIoU
+Deeplabv3plus [8] CNN Mraw 90.6 66 .2 57 .8 76 .6 69 .8 53 .9
++OMAF CNN ˆMcorr 98.2(+7.6) 83.3(+17.1) 75.7(+17.9) 87.4(+10.8) 79.4(+9.6) 66.0(+12.1)
+UNetFormer [44] Transformer Mraw 86.6 45 .9 35 .8 73 .7 61 .5 45 .0
++OMAF Transformer ˆMcorr 98.6(+12.0) 83.0(+37.1) 76.4(+40.6) 90.1(+16.4) 81.0(+19.5) 68.2(+23.2)
+SegFormer-B [48] Transformer Mraw 83.6 66 .2 58 .1 77 .2 70 .6 54 .8
++OMAF Transformer ˆMcorr 98.6(+15.0) 84.6(+18.4) 77.3(+19.2) 88.8(+11.6) 80.6(+10.0) 67.7(+12.9)
+FeedFormer-B [39] Transformer Mraw 87.6 66 .3 58 .0 73 .9 68 .1 51 .9
++OMAF Transformer ˆMcorr 98.4(+10.8) 81.5(+15.2) 74.3(+16.3) 88.0(+14.1) 79.1(+11.0) 65.6(+13.7)
+VWFormer-B [50] Transformer Mraw 90.9 67 .3 59 .0 78 .4 71 .1 55 .4
++OMAF Transformer ˆMcorr 98.7(+7.8) 82.8(+15.5) 75.8(+16.8) 88.1(+9.7) 80.2(+9.1) 67.2(+11.8)
+VMamba-B [27] Mamba Mraw 91.3 66 .4 58 .0 79 .6 72 .7 57 .3
++OMAF Mamba ˆMcorr 98.8(+7.5) 82.9(+16.5) 76.3(+18.3) 89.5(+9.9) 81.2(+8.5) 68.5(+11.2)
+SegMAN-B [14] Mamba Mraw 92.7 65 .2 57 .5 79 .6 72 .0 56 .7
++OMAF Mamba ˆMcorr 98.9(+6.2) 82.0(+16.8) 75.6(+18.1) 89.0(+9.4) 80.7(+8.7) 67.8(+11.1)
+Implementation Details. We implement our method with
+the following key details. For self-alignment offset estima-
+tion, we use K = 3pyramid levels. The offset regression
+network is based on DeepLabV3+ [8] with a ResNet-D-101
+[20] backbone pretrained on ImageNet-1K [38]. To preserve
+the directional learning of systematic geometric deviations,
+we explicitly exclude rotational and flipping augmentations
+during training. Random 512 × 512 crops are used as in-
+put, filtered by a confidence threshold of 0.7. The network
+is trained for 1000 iterations using the AdamW optimizer
+and a cosine annealing learning rate scheduler. For the fi-
+nal segmentation network trained on corrected labels ˆMcorr,
+standard data augmentations are applied, including random
+scaling (0.5-2.0), rotation, and flipping. This model is trained
+for 2000 iterations with the AdamW optimizer. All exper-
+iments are conducted on two NVIDIA A800 GPUs, using
+implementations from [44] and [11]. Additional implemen-
+tation details are provided in the supplemental material.
+4.2. Ablation Study
+We conduct a phased ablation study on the Islahiye dataset
+to evaluate the contribution of each component. Quantitative
+results in terms of mIoU are reported in Tab. 1, with visual
+comparisons provided in Fig. 4.
+Effect of Self-Alignment (SA). Compared to training
+with the original misaligned labels ( 57.12% mIoU), self-
+alignment achieves a 9.22% improvement, reaching 66.34%
+mIoU. This demonstrates effective offset correction using
+only edge and variance consistency constraints.
+Effect of Prior-based Regularization (PR).To ensure a fair
+evaluation, standardized computation protocols are applied
+when calculating mIoU scores. Building upon SA, PR pro-
+vides an additional 1.16% gain, achieving 67.50% mIoU, by
+stabilizing predictions through confidence-based weighting.
+Effect of Offset Regression Network (ORN). Training the
+ORN (w/o pi) using the output from PR leads to a signifi-
+cant performance improvement of 5.00% (achieving 72.50%
+mIoU). As shown in Fig. 4, the predictions (f) exhibit su-
+perior correction of low-confidence offset estimates com-
+pared to the self-aligned estimation (e). This enhancement
+can be attributed to both the suppression of erroneous low-
+confidence estimations through PR and the inherent general-
+ization capacity of the network architecture.
+Effect of Centroid Positional Feature ( pi). Incorporat-
+ing centroid positional features leads to a final 0.82% gain,
+achieving 73.32% mIoU. The comparative analysis in Fig. 4
+(f) and (g) shows that this component significantly improves
+the correction accuracy for buildings with larger centroid
+deviations. However, since the majority of buildings in the
+dataset exhibit only minor centroid shifts, the overall perfor-
+mance gain relative to ORN remains limited.
+4.3. Comparison with State-of-the-Art Segmenta-
+tion Methods
+To demonstrate the necessity and effectiveness of our label
+correction, we compare state-of-the-art segmentation mod-
+els trained on the original misaligned labels (Mraw) versus
+those trained on our corrected labels ( ˆMcorr). To evaluate
+generalizability, we select representative models from three
+dominant architectural families: CNN [ 23], Transformer
+[43], and Mamba [18]. Specifically, we adopt Deeplabv3plus
+[8] (CNN-based); UNetFormer [ 44], SegFormer-B [ 48],
+FeedFormer-B [39], and VWFormer-B [50] (Transformer-
+based); and the recent VMamba-B [27] and SegMAN-B [14]
+34860
+
+
+PAGE 8
+(Mamba-based). Where available, higher-capacity variants
+are selected to ensure a fair comparison and reduce the risk
+of underfiting. Qualitative results are presented in Fig. 5,
+with quantitative metrics summarized in Tab. 2.
+As shown in Tab. 2, training with ˆMcorr leads to sub-
+stantial improvements over Mraw across all models, eval-
+uation metrics, and datasets. For instance, Deeplabv3plus
+[8] achieves mIoU gains of 17.9% on Islahiye and 12.1% on
+Antakya. Mamba-based models exhibit comparable improve-
+ments: VMamba-B [ 27] improves by 18.3% and 11.2%,
+while SegMAN-B [14] improves by 18.1% and 11.1% on
+the Islahiye and Antakya datasets, respectively.
+Among the Transformer-based models, UNetFormer [44]
+shows the most dramatic improvement. Its mIoU on the
+Islahiye dataset increases from 35.8% (trained on Mraw)
+to 76.4% (trained on ˆMcorr), representing a 40.6 percent-
+age point gain. This result strongly indicates that our label
+correction method provides highly reliable supervision, en-
+abling robust and effective learning even when starting from
+severely inaccurate initial labels.
+4.4. Comparison with Domain Adaptation Methods
+Given that our method requires only a minimal amount of
+manual annotation as prior information, we aim to inves-
+tigate whether the associated manual effort is justified. To
+ensure a fair comparison and enable domain adaptation meth-
+ods to achieve their full potential, we adopt the xBD dataset
+[19]—a publicly available building footprint dataset with
+high-precision annotations—as the source domain, while
+designating our Islahiye and Antakya datasets as target do-
+mains. Our approach employs SegFormer [ 48] as the seg-
+mentation network. Quantitative results in terms of mIoU
+are summarized in Tab. 3.
+Table 3. Comparison with Domain Adaptation Methods.
+Method Ratio Islahiye (%) Antakya (%)
+Unsupervised Domain Adaptation (UDA)
+DaFomer [21] 0% 60 .4 48 .6
+CLA [34] 0% 58 .7 42 .7
+BUS [10] 0% 62 .1 42 .0
+Semi-Supervised Domain Adaptation (SSDA)
+DSTC [15] 5% 67 .9 58 .1
+DSTC [15] 20% 70 .8 61 .6
+SemiDA ViL [1] 5% 63 .3 56 .1
+SemiDA ViL [1] 20% 65 .8 59 .6
+Our Method
+OMAF ≪1% 77.3 67.7
+Unsupervised Domain Adaptation. These methods oper-
+ate without any labels in the target domain by relying ex-
+clusively on joint training over both source and target do-
+mains. On the Islahiye dataset, BUS [10] achieves the highest
+mIoU (62.1%) among unsupervised methods. However, our
+method, which leverages additional shape and positional su-
+pervision, outperforms BUS [10] by 15.2% in mIoU. On the
+Antakya dataset, where other unsupervised methods under-
+perform, our approach achieves the best performance with
+an mIoU of 67.7%.
+Semi-supervised Domain Adaptation. These methods re-
+quire a certain proportion of manual annotations in the target
+domain. We evaluate DSTC [15] and SemiDA ViL [1] at 5%
+and 20% annotation ratios. Even when provided with 20%
+labeled data, the better-performing DSTC [15] still underper-
+forms compared to our approach, with performance gaps of
++6.5% on the Islahiye dataset and +6.1% on the Antakya
+dataset. Notably, our method requires less than 1% labeled
+data, demonstrating significantly higher cost-efficiency in
+practical deployment.
+5. Conclusion
+To address the challenge of label misalignment in building
+segmentation datasets, this paper presents a weakly super-
+vised OMAF framework. OMAF introduces an unsupervised
+self-alignment strategy based on edge and texture consis-
+tency constraints to correct label offsets at the object level.
+We then train an instance-level regression network to refine
+the estimated labels. The results are further enhanced with
+statistical priors and an instance-level offset regression net-
+work, significantly improving the robustness and effective-
+ness of the proposed approach. Comprehensive experiments
+on the Islahiye and Antakya datasets demonstrate the ad-
+vantages of the proposed method in both performance and
+cost-efficiency. This study establishes a practical paradigm
+for training segmentation networks with misaligned labels
+and facilitates practical deployment in real-world scenar-
+ios. While the method demonstrates strong empirical perfor-
+mance, it is limited to correcting handle non-translational
+noise (e.g., missing annotations or boundary deformations).
+Future work will focus on relaxing these morphological con-
+straints to accommodate more complex label noise and a
+broader range of object categories.
+Acknowledgments
+This work was supported in part by the National
+Key Research and Development Program of China,
+2023YFE0208000, and the National Natural Science Foun-
+dation of China under grant numbers 42293272, 42571096,
+42201368, and 62271060. We would like to thank the cre-
+ators of the Microsoft Global ML Building Footprints and
+the BRIGHT dataset for making their valuable data publicly
+available, which greatly facilitated this research.
+34861
+
+
+PAGE 9
+References
+[1] Hritam Basak and Zhaozheng Yin. Semidavil: Semi-
+supervised domain adaptation with vision-language guidance
+for semantic segmentation. In Proceedings of the Computer
+Vision and Pattern Recognition Conference, pages 9816–9828,
+2025. 8
+[2] Dimitri Bulatov. Alignment of building footprints using quasi-
+nadir aerial photography. In Scandinavian Conference on
+Image Analysis, pages 361–373. Springer, 2019. 2, 3
+[3] Honglie Chen, Weidi Xie, Andrea Vedaldi, and Andrew Zis-
+serman. Autocorrect: Deep inductive alignment of noisy geo-
+metric annotations. arXiv preprint arXiv:1908.05263, 2019.
+3
+[4] Hongruixuan Chen, Jian Song, Olivier Dietrich, Clifford
+Broni-Bediako, Weihao Xuan, Junjue Wang, Xinlei Shao,
+Yimin Wei, Junshi Xia, Cuiling Lan, Konrad Schindler,
+and Naoto Yokoya. Bright: A globally distributed multi-
+modal building damage assessment dataset with very-high-
+resolution for all-weather disaster response. arXiv preprint
+arXiv:2501.06019, 2025. 6
+[5] Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos,
+Kevin Murphy, and Alan L Yuille. Semantic image segmen-
+tation with deep convolutional nets and fully connected crfs.
+arXiv preprint arXiv:1412.7062, 2014. 2
+[6] Liang-Chieh Chen, George Papandreou, Iasonas Kokkinos,
+Kevin Murphy, and Alan L Yuille. Deeplab: Semantic image
+segmentation with deep convolutional nets, atrous convolu-
+tion, and fully connected crfs. IEEE transactions on pattern
+analysis and machine intelligence, 40(4):834–848, 2017.
+[7] Liang-Chieh Chen, George Papandreou, Florian Schroff, and
+Hartwig Adam. Rethinking atrous convolution for semantic
+image segmentation. arXiv preprint arXiv:1706.05587, 2017.
+[8] Liang-Chieh Chen, Yukun Zhu, George Papandreou, Florian
+Schroff, and Hartwig Adam. Encoder-decoder with atrous
+separable convolution for semantic image segmentation. In
+Proceedings of the European conference on computer vision
+(ECCV), pages 801–818, 2018. 2, 5, 6, 7, 8
+[9] Meng Chen, Ting Mao, Jianjun Wu, Ruohua Du, Bingyu
+Zhao, and Litao Zhou. Sau-net: A novel network for building
+extraction from high-resolution remote sensing images by
+reconstructing fine-grained semantic features. IEEE Journal
+of Selected Topics in Applied Earth Observations and Remote
+Sensing, 17:6747–6761, 2024. 1
+[10] Seun-An Choe, Ah-Hyung Shin, Keon-Hee Park, Jinwoo
+Choi, and Gyeong-Moon Park. Open-set domain adaptation
+for semantic segmentation. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition ,
+pages 23943–23953, 2024. 8
+[11] MMSegmentation Contributors. MMSegmentation: Openmm-
+lab semantic segmentation toolbox and benchmark. https:
+/ / github . com / open - mmlab / mmsegmentation,
+2020. 7
+[12] Guohui Deng, Zhaocong Wu, Chengjun Wang, Miaozhong
+Xu, and Yanfei Zhong. Ccanet: Class-constraint coarse-to-
+fine attentional deep network for subdecimeter aerial image
+semantic segmentation. IEEE Transactions on Geoscience
+and Remote Sensing, 60:1–20, 2021. 2
+[13] Xueyan Dong, Jiannong Cao, and Weiheng Zhao. Dense
+connected edge feature enhancement network for building
+edge detection from high resolution remote sensing imagery.
+Canadian Journal of Remote Sensing, 50(1):2298806, 2024.
+1
+[14] Yunxiang Fu, Meng Lou, and Yizhou Yu. Segman: Omni-
+scale context modeling with state space models and local
+attention for semantic segmentation. In Proceedings of the
+Computer Vision and Pattern Recognition Conference, pages
+19077–19087, 2025. 6, 7, 8
+[15] Yuan Gao, Zilei Wang, and Yixin Zhang. Delve into source
+and target collaboration in semi-supervised domain adaptation
+for semantic segmentation. In 2024 IEEE International Con-
+ference on Multimedia and Expo (ICME), pages 1–6. IEEE,
+2024. 8
+[16] Nicolas Girard, Guillaume Charpiat, and Yuliya Tarabalka.
+Aligning and updating cadaster maps with aerial images by
+multi-task, multi-resolution deep learning. In Asian Confer-
+ence on Computer Vision , pages 675–690. Springer, 2018.
+2
+[17] Nicolas Girard, Guillaume Charpiat, and Yuliya Tarabalka.
+Noisy supervision for correcting misaligned cadaster maps
+without perfect ground truth data. In IGARSS 2019-2019
+IEEE International Geoscience and Remote Sensing Sympo-
+sium, pages 10103–10106. IEEE, 2019. 2, 3
+[18] Albert Gu and Tri Dao. Mamba: Linear-time sequence mod-
+eling with selective state spaces. In First conference on lan-
+guage modeling, 2024. 2, 7
+[19] Ritwik Gupta, Bryce Goodman, Nirav Patel, Ricky Hosfelt,
+Sandra Sajeev, Eric Heim, Jigar Doshi, Keane Lucas, Howie
+Choset, and Matthew Gaston. Creating xbd: A dataset for
+assessing building damage from satellite imagery. InProceed-
+ings of the IEEE/CVF conference on computer vision and
+pattern recognition workshops, pages 10–17, 2019. 8
+[20] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Deep residual learning for image recognition. In Proceed-
+ings of the IEEE conference on computer vision and pattern
+recognition, pages 770–778, 2016. 7
+[21] Lukas Hoyer, Dengxin Dai, and Luc Van Gool. Daformer:
+Improving network architectures and training strategies for
+domain-adaptive semantic segmentation. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 9924–9935, 2022. 8
+[22] Bo Huang, Bei Zhao, and Yimeng Song. Urban land-use
+mapping using a deep convolutional neural network with
+high spatial resolution multispectral remote sensing imagery.
+Remote Sensing of Environment, 214:73–86, 2018. 1
+[23] Yoon Kim. Convolutional neural networks for sentence clas-
+sification. arXiv preprint arXiv:1408.5882, 2014. 2, 7
+[24] Stefan Kluckner and Horst Bischof. Semantic classification
+by covariance descriptors within a randomized forest. In
+2009 IEEE 12th International Conference on Computer Vision
+Workshops, ICCV Workshops, pages 665–672. IEEE, 2009. 2,
+3
+[25] Weijia Li, Conghui He, Jiarui Fang, Juepeng Zheng, Haohuan
+Fu, and Le Yu. Semantic segmentation-based building foot-
+print extraction using very high-resolution satellite images
+34862
+
+
+PAGE 10
+and multi-source gis data. Remote Sensing, 11(4):403, 2019.
+1
+[26] Yuang Liu, Wei Zhang, and Jun Wang. Source-free domain
+adaptation for semantic segmentation. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 1215–1224, 2021. 1
+[27] Yue Liu, Yunjie Tian, Yuzhong Zhao, Hongtian Yu, Lingxi
+Xie, Yaowei Wang, Qixiang Ye, Jianbin Jiao, and Yunfan
+Liu. Vmamba: Visual state space model. Advances in neural
+information processing systems, 37:103031–103063, 2024. 2,
+6, 7, 8
+[28] Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng
+Zhang, Stephen Lin, and Baining Guo. Swin transformer:
+Hierarchical vision transformer using shifted windows. In
+Proceedings of the IEEE/CVF international conference on
+computer vision, pages 10012–10022, 2021. 2
+[29] Jonathan Long, Evan Shelhamer, and Trevor Darrell. Fully
+convolutional networks for semantic segmentation. In Pro-
+ceedings of the IEEE conference on computer vision and
+pattern recognition, pages 3431–3440, 2015. 2
+[30] Xianping Ma, Xiaokang Zhang, Xingchen Ding, Man-On Pun,
+and Siwei Ma. Decomposition-based unsupervised domain
+adaptation for remote sensing image semantic segmentation.
+IEEE Transactions on Geoscience and Remote Sensing, 2024.
+1
+[31] Xiaowen Ma, Rongrong Lian, Zhenkai Wu, Renxiang Guan,
+Tingfeng Hong, Mengjiao Zhao, Mengting Ma, Jiangtao Nie,
+Zhenhong Du, Siyang Song, et al. A novel scene coupling se-
+mantic mask network for remote sensing image segmentation.
+ISPRS Journal of Photogrammetry and Remote Sensing, 221:
+44–63, 2025. 2
+[32] Microsoft. Global ml building footprints.
+https : / / github . com / microsoft /
+GlobalMLBuildingFootprints/, 2025. 6
+[33] V olodymyr Mnih and Geoffrey E Hinton. Learning to label
+aerial images from noisy data. In Proceedings of the 29th
+International conference on machine learning (ICML-12) ,
+pages 567–574, 2012. 2, 3
+[34] Huan Ni, Qingshan Liu, Haiyan Guan, Hong Tang, and Joce-
+lyn Chanussot. Category-level assignment for cross-domain
+semantic segmentation in remote sensing images.IEEE Trans-
+actions on Geoscience and Remote Sensing, 61:1–16, 2023.
+8
+[35] Wahidya Nurkarim and Arie Wahyu Wijayanto. Building foot-
+print extraction and counting on very high-resolution satel-
+lite imagery using object detection deep learning framework.
+Earth Science Informatics, 16(1):515–532, 2023. 1
+[36] Chris Pal, Gideon Mann, and Richard Minerich. Putting
+semantic information extraction on the map: Noisy label mod-
+els for fact extraction. In Proceedings of the Workshop on
+Information Integration on the Web at AAAI, 2007. 2
+[37] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-net:
+Convolutional networks for biomedical image segmentation.
+In International Conference on Medical image computing
+and computer-assisted intervention, pages 234–241. Springer,
+2015. 2
+[38] Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, San-
+jeev Satheesh, Sean Ma, Zhiheng Huang, Andrej Karpathy,
+Aditya Khosla, Michael Bernstein, et al. Imagenet large scale
+visual recognition challenge. International journal of com-
+puter vision, 115(3):211–252, 2015. 7
+[39] Jae-hun Shim, Hyunwoo Yu, Kyeongbo Kong, and Suk-Ju
+Kang. Feedformer: Revisiting transformer decoder for ef-
+ficient semantic segmentation. In Proceedings of the AAAI
+conference on artificial intelligence, pages 2263–2271, 2023.
+6, 7
+[40] Wojciech Sirko, Sergii Kashubin, Marvin Ritter, Abigail
+Annkah, Yasser Salah Eddine Bouchareb, Yann Dauphin,
+Daniel Keysers, Maxim Neumann, Moustapha Cisse, and
+John Quinn. Continental-scale building detection from high
+resolution satellite imagery. arXiv preprint arXiv:2107.12283,
+2021. 1
+[41] Samir Touzani and Jessica Granderson. Open data and deep
+semantic segmentation for automated extraction of building
+footprints. Remote sensing, 13(13):2578, 2021. 1
+[42] John E Vargas-Mu˜noz, Sylvain Lobry, Alexandre X Falc˜ao,
+and Devis Tuia. Correcting rural building annotations in
+openstreetmap using convolutional neural networks. ISPRS
+journal of photogrammetry and remote sensing, 147:283–293,
+2019. 2, 3
+[43] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-
+reit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia
+Polosukhin. Attention is all you need. Advances in neural
+information processing systems, 30, 2017. 2, 7
+[44] Libo Wang, Rui Li, Ce Zhang, Shenghui Fang, Chenxi Duan,
+Xiaoliang Meng, and Peter M. Atkinson. Unetformer: A
+unet-like transformer for efficient semantic segmentation of
+remote sensing urban scene imagery. ISPRS Journal of Pho-
+togrammetry and Remote Sensing, 190:196–214, 2022. 2, 6,
+7, 8
+[45] Wenhai Wang, Enze Xie, Xiang Li, Deng-Ping Fan, Kaitao
+Song, Ding Liang, Tong Lu, Ping Luo, and Ling Shao. Pyra-
+mid vision transformer: A versatile backbone for dense predic-
+tion without convolutions. In Proceedings of the IEEE/CVF
+international conference on computer vision, pages 568–578,
+2021. 2
+[46] Zihan Wang. Onls: Optimal noise level search in diffusion
+autoencoders without fine-tuning. In The Second Tiny Papers
+Track at ICLR 2024, 2024. 1
+[47] Guangming Wu, Zhiling Guo, Xiaodan Shi, Qi Chen, Yong-
+wei Xu, Ryosuke Shibasaki, and Xiaowei Shao. A boundary
+regulated network for accurate roof segmentation and outline
+extraction. Remote Sensing, 10(8):1195, 2018. 1
+[48] Enze Xie, Wenhai Wang, Zhiding Yu, Anima Anandkumar,
+Jose M Alvarez, and Ping Luo. Segformer: Simple and ef-
+ficient design for semantic segmentation with transformers.
+Advances in neural information processing systems, 34:12077–
+12090, 2021. 2, 6, 7, 8
+[49] Fengchao Xiong, Tianhan Li, Yi Yang, Jun Zhou, Jianfeng
+Lu, and Yuntao Qian. Wavelet siamese network with semi-
+supervised domain adaptation for remote sensing image
+change detection. IEEE Transactions on Geoscience and
+Remote Sensing, 2024. 1
+[50] Haotian Yan, Ming Wu, and Chuang Zhang. Multi-scale
+representations by varying window attention for semantic
+segmentation. arXiv preprint arXiv:2404.16573, 2024. 6, 7
+34863
+
+
+PAGE 11
+[51] Sijing Ye, Chao Zhang, Yuan Wang, Diyou Liu, Zhenbo Du,
+and Dehai Zhu. Design and implementation of automatic
+orthorectification system based on gf-1 big data. Transactions
+of the Chinese Society of Agricultural Engineering , 33(1):
+266–273, 2017. 1
+[52] Jiangye Yuan. Learning building extraction in aerial scenes
+with convolutional networks. IEEE transactions on pattern
+analysis and machine intelligence, 40(11):2793–2798, 2017.
+2
+[53] Jiangye Yuan and Anil M Cheriyadat. Learning to count
+buildings in diverse aerial scenes. In Proceedings of the 22nd
+ACM SIGSPATIAL international conference on advances in
+geographic information systems, pages 271–280, 2014. 2, 3
+[54] Qiangqiang Yuan, Huanfeng Shen, Tongwen Li, Zhiwei Li,
+Shuwen Li, Yun Jiang, Hongzhang Xu, Weiwei Tan, Qianqian
+Yang, Jiwen Wang, et al. Deep learning in environmental re-
+mote sensing: Achievements and challenges. Remote sensing
+of Environment, 241:111716, 2020. 1
+[55] Armand Zampieri, Guillaume Charpiat, Nicolas Girard, and
+Yuliya Tarabalka. Multimodal image alignment through a
+multiscale chain of neural networks with application to remote
+sensing. In Proceedings of the European Conference on
+Computer Vision (ECCV), pages 657–673, 2018. 2, 3
+[56] Hengshuang Zhao, Jianping Shi, Xiaojuan Qi, Xiaogang
+Wang, and Jiaya Jia. Pyramid scene parsing network. In
+Proceedings of the IEEE conference on computer vision and
+pattern recognition, pages 2881–2890, 2017. 2
+[57] Lianghui Zhu, Bencheng Liao, Qian Zhang, Xinlong Wang,
+Wenyu Liu, and Xinggang Wang. Vision mamba: Efficient
+visual representation learning with bidirectional state space
+model. arXiv preprint arXiv:2401.09417, 2024. 2
+34864

@@ -1,0 +1,73 @@
+{
+  "scope": "Trained correction model on development validation inputs; RGB+A→C, compared with unchanged public nominal H. Not RGB-only segmentation accuracy or independent manually verified truth.",
+  "results": {
+    "matched_control": {
+      "clean": {
+        "input_annotation_iou": 1.0,
+        "corrected_annotation_iou": 0.9640443176779359,
+        "correction_gain_pp": -3.595568232206414,
+        "pixel_counts": {
+          "initial_wrong": 0,
+          "initial_correct": 4162715,
+          "fixed": 0,
+          "introduced": 36003
+        },
+        "correction_edit_precision": 0.0,
+        "initial_error_repair_recall": null,
+        "previously_correct_pixel_damage_rate": 0.008648922638230097,
+        "net_errors_removed": -36003,
+        "note": "Edit precision/recall refer to actual A→C edits, not the auxiliary error head. Correct-pixel damage includes background; inspect clean roof IoU too."
+      },
+      "dirty": {
+        "input_annotation_iou": 0.5026837084657375,
+        "corrected_annotation_iou": 0.5344083264820201,
+        "correction_gain_pp": 3.172461801628257,
+        "pixel_counts": {
+          "initial_wrong": 2135783,
+          "initial_correct": 14515077,
+          "fixed": 219391,
+          "introduced": 137595
+        },
+        "correction_edit_precision": 0.6145647168236289,
+        "initial_error_repair_recall": 0.10272157798802593,
+        "previously_correct_pixel_damage_rate": 0.009479453674272621,
+        "net_errors_removed": 81796,
+        "note": "Edit precision/recall refer to actual A→C edits, not the auxiliary error head. Correct-pixel damage includes background; inspect clean roof IoU too."
+      }
+    },
+    "object_structure": {
+      "clean": {
+        "input_annotation_iou": 1.0,
+        "corrected_annotation_iou": 0.964046710015809,
+        "correction_gain_pp": -3.5953289984191006,
+        "pixel_counts": {
+          "initial_wrong": 0,
+          "initial_correct": 4162715,
+          "fixed": 0,
+          "introduced": 36001
+        },
+        "correction_edit_precision": 0.0,
+        "initial_error_repair_recall": null,
+        "previously_correct_pixel_damage_rate": 0.008648442182565946,
+        "net_errors_removed": -36001,
+        "note": "Edit precision/recall refer to actual A→C edits, not the auxiliary error head. Correct-pixel damage includes background; inspect clean roof IoU too."
+      },
+      "dirty": {
+        "input_annotation_iou": 0.5026837084657375,
+        "corrected_annotation_iou": 0.5344147064323641,
+        "correction_gain_pp": 3.1730997966626595,
+        "pixel_counts": {
+          "initial_wrong": 2135783,
+          "initial_correct": 14515077,
+          "fixed": 219432,
+          "introduced": 137660
+        },
+        "correction_edit_precision": 0.6144971043876648,
+        "initial_error_repair_recall": 0.10274077469480748,
+        "previously_correct_pixel_damage_rate": 0.0094839317765934,
+        "net_errors_removed": 81772,
+        "note": "Edit precision/recall refer to actual A→C edits, not the auxiliary error head. Correct-pixel damage includes background; inspect clean roof IoU too."
+      }
+    }
+  }
+}

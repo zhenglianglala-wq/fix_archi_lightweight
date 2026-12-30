@@ -1,0 +1,4 @@
+train {'bonai': {'pool': 2412, 'episodes': 2412, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}, 'whu': {'pool': 4701, 'episodes': 1600, 'batch': [4, 3, 512, 512], 'flow': [4, 3, 128, 128]}, 'inria': {'pool': 2085, 'episodes': 800, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}}
+calib {'bonai': {'pool': 288, 'episodes': 1440, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}, 'whu': {'pool': 120, 'episodes': 600, 'batch': [4, 3, 512, 512], 'flow': [4, 3, 128, 128]}, 'inria': {'pool': 139, 'episodes': 695, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}}
+audit {'bonai': {'pool': 288, 'episodes': 1440, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}, 'whu': {'pool': 300, 'episodes': 1500, 'batch': [4, 3, 512, 512], 'flow': [4, 3, 128, 128]}, 'inria': {'pool': 292, 'episodes': 1460, 'batch': [1, 3, 1024, 1024], 'flow': [1, 3, 256, 256]}}
+CPU preflight passed

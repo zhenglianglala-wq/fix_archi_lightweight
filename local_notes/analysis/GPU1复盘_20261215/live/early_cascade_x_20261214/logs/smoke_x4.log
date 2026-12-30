@@ -1,0 +1,4 @@
+>>> [smoke_x4] variant=x4 params=14.86M (<20M OK) backbone=early_r50_0.75x_ffc(r50_sliced:265/338) device=cuda:0
+[smoke_x4 ep 1/2] loss=4.0955 val1024_cor=20.40% clean=34.12% aux=0.00% score=-0.0786 (1.4s)
+[smoke_x4 ep 2/2] loss=3.6035 val1024_cor=37.27% clean=60.84% aux=0.00% score=0.2483 (0.5s)
+>>> [DONE smoke_x4] params=14.86M best_ep=2 BONAI_dir=3.38%(cln=5.82%) BONAI_cal=51.65%(cln=76.86%) | 3DS_cal=68.25%

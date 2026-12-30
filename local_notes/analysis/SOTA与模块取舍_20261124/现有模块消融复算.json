@@ -1,0 +1,1819 @@
+{
+  "scope": "Existing real rollouts only; no new model inference or selection",
+  "metric": "Per-mode pooled-pixel IoU, averaged across four corruption modes",
+  "raw_predictions_recomputed": false,
+  "stages": {
+    "calibrate_native": {
+      "source": "纠错/迁移/protection_ablation_20261119/calibrate_native/metrics.json",
+      "source_sha256": "c0d2300e6a50e763c508c08fb9fbf9d53aebafdc3948ff7e03e9143dac5decb4",
+      "selected_route": "C_0",
+      "routes": {
+        "shadow": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6530393282698094,
+            0.4989708245726979,
+            0.48377675809463094,
+            0.453625273069161
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5375459359320509,
+            0.5037421477730455,
+            0.4586269592249237,
+            0.45138047517370056
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 101947814,
+              "damaged_from_initial": 96809251,
+              "net_errors_removed": 5138563
+            },
+            {
+              "repaired_from_initial": 95152039,
+              "damaged_from_initial": 177588872,
+              "net_errors_removed": -82436833
+            },
+            {
+              "repaired_from_initial": 96590323,
+              "damaged_from_initial": 196552927,
+              "net_errors_removed": -99962604
+            },
+            {
+              "repaired_from_initial": 94547215,
+              "damaged_from_initial": 220291866,
+              "net_errors_removed": -125744651
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6383373045047139,
+              0.5146901153737842,
+              0.4821138858079955,
+              0.45575410651319376
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.7697677410951798,
+              0.5198124514415462,
+              0.5039156024872674,
+              0.4629643292461722
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.592708016545149,
+              0.46630288808979453,
+              0.467620527687419,
+              0.44333819805045205
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.611344250934195,
+              0.49507784338566696,
+              0.4814570163958419,
+              0.452444458466826
+            ]
+          }
+        },
+        "protected": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6530789573610121,
+            0.5344626965200721,
+            0.5239204846745469,
+            0.5023669528097956
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5377173532992904,
+            0.5151470104611625,
+            0.4785009558839025,
+            0.48169540071206224
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 101945804,
+              "damaged_from_initial": 96792803,
+              "net_errors_removed": 5153001
+            },
+            {
+              "repaired_from_initial": 94825556,
+              "damaged_from_initial": 158116363,
+              "net_errors_removed": -63290807
+            },
+            {
+              "repaired_from_initial": 96418285,
+              "damaged_from_initial": 170138961,
+              "net_errors_removed": -73720676
+            },
+            {
+              "repaired_from_initial": 94500273,
+              "damaged_from_initial": 184212701,
+              "net_errors_removed": -89712428
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6383456502203393,
+              0.536801887539057,
+              0.5254534312582395,
+              0.5079603286517502
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.769797228085821,
+              0.5720373182767828,
+              0.5626878626733625,
+              0.5326689561000879
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.5927343050990054,
+              0.5145272655257833,
+              0.5020393125238258,
+              0.48387954319372894
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.6114386460388823,
+              0.5144843147386652,
+              0.50550133224276,
+              0.4849589832936156
+            ]
+          }
+        },
+        "old_gate": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6066825931504194,
+            0.6072624747695177,
+            0.6091038948857543,
+            0.6097024885473996
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9907579568095849,
+            0.9888809675836884,
+            0.9870222914949092,
+            0.9858016110223218
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 20751709,
+              "damaged_from_initial": 1327989,
+              "net_errors_removed": 19423720
+            },
+            {
+              "repaired_from_initial": 21045844,
+              "damaged_from_initial": 1396617,
+              "net_errors_removed": 19649227
+            },
+            {
+              "repaired_from_initial": 21897002,
+              "damaged_from_initial": 1550229,
+              "net_errors_removed": 20346773
+            },
+            {
+              "repaired_from_initial": 22201706,
+              "damaged_from_initial": 1617059,
+              "net_errors_removed": 20584647
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6086959114831083,
+              0.610394088333954,
+              0.6152038969816884,
+              0.6167453658002855
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.7824824431204597,
+              0.7824447618087907,
+              0.7825223497840021,
+              0.7825427919500509
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.4495967558675194,
+              0.449577427944038,
+              0.450261121451685,
+              0.4503475899506872
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.5859552621305898,
+              0.5866336209912876,
+              0.5884282113256417,
+              0.589174206488575
+            ]
+          }
+        },
+        "A": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6820836460532845,
+            0.6839189233597236,
+            0.685686168308029,
+            0.686554218060534
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9948497130478171,
+            0.994751419310145,
+            0.9947083205281252,
+            0.9946499710177718
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 46541879,
+              "damaged_from_initial": 7592185,
+              "net_errors_removed": 38949694
+            },
+            {
+              "repaired_from_initial": 47166821,
+              "damaged_from_initial": 7795558,
+              "net_errors_removed": 39371263
+            },
+            {
+              "repaired_from_initial": 47718478,
+              "damaged_from_initial": 8043791,
+              "net_errors_removed": 39674687
+            },
+            {
+              "repaired_from_initial": 48082714,
+              "damaged_from_initial": 8250075,
+              "net_errors_removed": 39832639
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6860682091943078,
+              0.6873117067811119,
+              0.6870635494895861,
+              0.6872383615662445
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.8306763569125238,
+              0.8323088671152384,
+              0.8335432865066813,
+              0.8340744334651572
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.5756193808051306,
+              0.5782634747922621,
+              0.5832182069596841,
+              0.5853250165986115
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.635970637301176,
+              0.6377916447502818,
+              0.6389196302761645,
+              0.639579060612123
+            ]
+          }
+        },
+        "B": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6820836460532845,
+            0.6839186128401089,
+            0.6856840908600599,
+            0.6865498635910299
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9948497130478171,
+            0.994751419310145,
+            0.9947083205281252,
+            0.9946499710177718
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 46541879,
+              "damaged_from_initial": 7592185,
+              "net_errors_removed": 38949694
+            },
+            {
+              "repaired_from_initial": 47166821,
+              "damaged_from_initial": 7795675,
+              "net_errors_removed": 39371146
+            },
+            {
+              "repaired_from_initial": 47718507,
+              "damaged_from_initial": 8044469,
+              "net_errors_removed": 39674038
+            },
+            {
+              "repaired_from_initial": 48082699,
+              "damaged_from_initial": 8251443,
+              "net_errors_removed": 39831256
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6860682091943078,
+              0.6873117067811119,
+              0.6870635494895861,
+              0.6872383615662445
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.8306763569125238,
+              0.8323085426890584,
+              0.8335385747086714,
+              0.8340631398663713
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.5756193808051306,
+              0.5782626946226058,
+              0.5832171349901856,
+              0.5853223772309243
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.635970637301176,
+              0.6377915072676599,
+              0.6389171042517965,
+              0.6395755757005795
+            ]
+          }
+        },
+        "C_0": {
+          "macro_iou_by_round": [
+            0.5398021796770478,
+            0.6820836460532845,
+            0.6839188768118551,
+            0.6856856278698296,
+            0.6865535396256257
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9948497130478171,
+            0.994751419310145,
+            0.9947083205281252,
+            0.9946499710177718
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 46541879,
+              "damaged_from_initial": 7592185,
+              "net_errors_removed": 38949694
+            },
+            {
+              "repaired_from_initial": 47166821,
+              "damaged_from_initial": 7795570,
+              "net_errors_removed": 39371251
+            },
+            {
+              "repaired_from_initial": 47718481,
+              "damaged_from_initial": 8043935,
+              "net_errors_removed": 39674546
+            },
+            {
+              "repaired_from_initial": 48082685,
+              "damaged_from_initial": 8250226,
+              "net_errors_removed": 39832459
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5348815036336121,
+              0.6860682091943078,
+              0.6873117067811119,
+              0.6870635494895861,
+              0.6872383615662445
+            ],
+            "partial": [
+              0.6958809789286969,
+              0.8306763569125238,
+              0.8323088184063867,
+              0.8335432216437585,
+              0.8340743362805484
+            ],
+            "missing": [
+              0.38970885627407437,
+              0.5756193808051306,
+              0.5782634747922621,
+              0.5832182069596841,
+              0.5853250165986115
+            ],
+            "mixed": [
+              0.5387373798718076,
+              0.635970637301176,
+              0.6377915072676599,
+              0.6389175333862894,
+              0.6395764440570983
+            ]
+          }
+        }
+      },
+      "existing_ablations": {
+        "protection_A_vs_B_final_pp": 0.00043544695040864667,
+        "protection_C_vs_B_final_pp": 0.000367603459583421,
+        "accept_A_vs_old_gate_final_pp": 7.685172951313435,
+        "accepted_round4_vs_round1_pp": 0.4469893572341177,
+        "accepted_round1_vs_shadow_round1_pp": 2.904431778347516,
+        "accepted_round4_vs_round1_clean_pp": -0.019974203004535784
+      }
+    },
+    "audit_native": {
+      "source": "纠错/迁移/protection_ablation_20261119/audit_native/metrics.json",
+      "source_sha256": "c60df15f2afe993ae3deda9a9bad7543730eb84ef414b8838fa36cd399593d58",
+      "selected_route": "C_0",
+      "routes": {
+        "shadow": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.6332786689120912,
+            0.47291517642605885,
+            0.4563637445453487,
+            0.4272841614083117
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5090363986374707,
+            0.474568819596615,
+            0.43287374176169874,
+            0.42495356301838233
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 94889683,
+              "damaged_from_initial": 101214576,
+              "net_errors_removed": -6324893
+            },
+            {
+              "repaired_from_initial": 88176282,
+              "damaged_from_initial": 185722864,
+              "net_errors_removed": -97546582
+            },
+            {
+              "repaired_from_initial": 88807071,
+              "damaged_from_initial": 205266162,
+              "net_errors_removed": -116459091
+            },
+            {
+              "repaired_from_initial": 86723661,
+              "damaged_from_initial": 228390205,
+              "net_errors_removed": -141666544
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.6132051544037599,
+              0.4832357510304678,
+              0.4517270630618572,
+              0.4269387360258871
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.7488502526478041,
+              0.4902230790188503,
+              0.47294569019676025,
+              0.4346157317943675
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.5760924327133128,
+              0.4441505689959837,
+              0.44463936673107946,
+              0.4190876378765508
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.5949668358834879,
+              0.4740513066589336,
+              0.45614285819169803,
+              0.4284945399364415
+            ]
+          }
+        },
+        "protected": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.6333225868518482,
+            0.5086441895329239,
+            0.4972533705738777,
+            0.4760877499730134
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5091852265651201,
+            0.4867236668920942,
+            0.45331280830628445,
+            0.4550898328204373
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 94887120,
+              "damaged_from_initial": 101196692,
+              "net_errors_removed": -6309572
+            },
+            {
+              "repaired_from_initial": 87923135,
+              "damaged_from_initial": 166033542,
+              "net_errors_removed": -78110407
+            },
+            {
+              "repaired_from_initial": 88965192,
+              "damaged_from_initial": 178262724,
+              "net_errors_removed": -89297532
+            },
+            {
+              "repaired_from_initial": 87082087,
+              "damaged_from_initial": 192203541,
+              "net_errors_removed": -105121454
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.6132122944223268,
+              0.5068508532175774,
+              0.49618962042804543,
+              0.47895175163517917
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.7488886819648608,
+              0.5426483987831618,
+              0.5315072261232062,
+              0.5024485144220766
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.5761173801563065,
+              0.4921594219970027,
+              0.47972325274251537,
+              0.4604707917165211
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.5950719908638985,
+              0.4929180841339537,
+              0.48159338300174365,
+              0.46247994211827664
+            ]
+          }
+        },
+        "old_gate": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.602589290421937,
+            0.6032088504414029,
+            0.6051717871006654,
+            0.6057919527401991
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9916222796299499,
+            0.9895143435321508,
+            0.9876645394058747,
+            0.9863674252879999
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 17431071,
+              "damaged_from_initial": 1198560,
+              "net_errors_removed": 16232511
+            },
+            {
+              "repaired_from_initial": 17714999,
+              "damaged_from_initial": 1270182,
+              "net_errors_removed": 16444817
+            },
+            {
+              "repaired_from_initial": 18555524,
+              "damaged_from_initial": 1434787,
+              "net_errors_removed": 17120737
+            },
+            {
+              "repaired_from_initial": 18844026,
+              "damaged_from_initial": 1503650,
+              "net_errors_removed": 17340376
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.602358634744618,
+              0.6039444440892467,
+              0.6087318305224131,
+              0.6101435826861019
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.7822148211549544,
+              0.7822412424894121,
+              0.7823547286662202,
+              0.7824000735578207
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.4447131381236476,
+              0.44474409220918043,
+              0.4456861007863137,
+              0.445855924309163
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.5810705676645279,
+              0.5819056229777724,
+              0.5839144884277145,
+              0.5847682304077112
+            ]
+          }
+        },
+        "A": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.6730068987510325,
+            0.6752040184523201,
+            0.6769907329117476,
+            0.6778844091252783
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9960513786747175,
+            0.9958873786437725,
+            0.9957751554544256,
+            0.9956375272094067
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 39823621,
+              "damaged_from_initial": 6975763,
+              "net_errors_removed": 32847858
+            },
+            {
+              "repaired_from_initial": 40532766,
+              "damaged_from_initial": 7238745,
+              "net_errors_removed": 33294021
+            },
+            {
+              "repaired_from_initial": 41082106,
+              "damaged_from_initial": 7523127,
+              "net_errors_removed": 33558979
+            },
+            {
+              "repaired_from_initial": 41443964,
+              "damaged_from_initial": 7745619,
+              "net_errors_removed": 33698345
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.6742314051128979,
+              0.6756046111935173,
+              0.6754504164121765,
+              0.6756594103621609
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.8268627127861297,
+              0.8286739730877432,
+              0.8297019175128393,
+              0.8301191486554377
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.5628336398378022,
+              0.566332803254638,
+              0.5713723171898163,
+              0.573529735666165
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.6280998372673001,
+              0.6302046862733822,
+              0.6314382805321581,
+              0.6322293418173492
+            ]
+          }
+        },
+        "B": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.6730068987510325,
+            0.6752016645382006,
+            0.6769891329468536,
+            0.6778846444459983
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9960513786747175,
+            0.9958873786437725,
+            0.9957751554544256,
+            0.9956375272094067
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 39823621,
+              "damaged_from_initial": 6975763,
+              "net_errors_removed": 32847858
+            },
+            {
+              "repaired_from_initial": 40532769,
+              "damaged_from_initial": 7239465,
+              "net_errors_removed": 33293304
+            },
+            {
+              "repaired_from_initial": 41082068,
+              "damaged_from_initial": 7523608,
+              "net_errors_removed": 33558460
+            },
+            {
+              "repaired_from_initial": 41444107,
+              "damaged_from_initial": 7745836,
+              "net_errors_removed": 33698271
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.6742314051128979,
+              0.6756046425575117,
+              0.6754504222400501,
+              0.6756595001225862
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.8268627127861297,
+              0.8286666660670613,
+              0.8296980215975502,
+              0.830123421866768
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.5628336398378022,
+              0.5663306632548473,
+              0.5713698865140234,
+              0.5735265062171385
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.6280998372673001,
+              0.6302046862733822,
+              0.6314382014357902,
+              0.6322291495775005
+            ]
+          }
+        },
+        "C_0": {
+          "macro_iou_by_round": [
+            0.5420583365303342,
+            0.6730068987510325,
+            0.6752040236796525,
+            0.6769907276307046,
+            0.6778844325526951
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9960513786747175,
+            0.9958873786437725,
+            0.9957751554544256,
+            0.9956375272094067
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 39823621,
+              "damaged_from_initial": 6975763,
+              "net_errors_removed": 32847858
+            },
+            {
+              "repaired_from_initial": 40532768,
+              "damaged_from_initial": 7238745,
+              "net_errors_removed": 33294023
+            },
+            {
+              "repaired_from_initial": 41082110,
+              "damaged_from_initial": 7523131,
+              "net_errors_removed": 33558979
+            },
+            {
+              "repaired_from_initial": 41443978,
+              "damaged_from_initial": 7745622,
+              "net_errors_removed": 33698356
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.535462692676939,
+              0.6742314051128979,
+              0.6756046321028466,
+              0.6754504118055428,
+              0.6756595205807793
+            ],
+            "partial": [
+              0.7008949253856142,
+              0.8268627127861297,
+              0.8286739730877432,
+              0.8297019175128393,
+              0.8301191486554377
+            ],
+            "missing": [
+              0.3931574307103647,
+              0.5628336398378022,
+              0.566332803254638,
+              0.5713723171898163,
+              0.573529735666165
+            ],
+            "mixed": [
+              0.5387182973484189,
+              0.6280998372673001,
+              0.6302046862733822,
+              0.6314382640146194,
+              0.6322293253083984
+            ]
+          }
+        }
+      },
+      "existing_ablations": {
+        "protection_A_vs_B_final_pp": -2.3532072002119264e-05,
+        "protection_C_vs_B_final_pp": -2.118933031258763e-05,
+        "accept_A_vs_old_gate_final_pp": 7.209245638507911,
+        "accepted_round4_vs_round1_pp": 0.487753380166267,
+        "accepted_round1_vs_shadow_round1_pp": 3.972822983894131,
+        "accepted_round4_vs_round1_clean_pp": -0.04138514653108105
+      }
+    },
+    "calibrate_crop": {
+      "source": "纠错/迁移/protection_ablation_20261119/calibrate_crop/metrics.json",
+      "source_sha256": "da7f2cc7e63fcf2472016cdb43331b567423b1935f0702ea12c2c2257575fc68",
+      "selected_route": "C_2",
+      "routes": {
+        "shadow": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.6629073118360985,
+            0.5097121344696225,
+            0.4909751811344222,
+            0.46056754819154355
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5517080752563973,
+            0.5052714567487376,
+            0.4607185319308915,
+            0.4497184430696761
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 28928420,
+              "damaged_from_initial": 24441503,
+              "net_errors_removed": 4486917
+            },
+            {
+              "repaired_from_initial": 27571265,
+              "damaged_from_initial": 46729580,
+              "net_errors_removed": -19158315
+            },
+            {
+              "repaired_from_initial": 27932257,
+              "damaged_from_initial": 52624064,
+              "net_errors_removed": -24691807
+            },
+            {
+              "repaired_from_initial": 27576121,
+              "damaged_from_initial": 59622273,
+              "net_errors_removed": -32046152
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.6425771575731979,
+              0.5252811785076662,
+              0.4894145368787259,
+              0.46289481842338354
+            ],
+            "partial": [
+              0.677449414309756,
+              0.7711123877440211,
+              0.5242417389672033,
+              0.5040805670854492,
+              0.4625524601919907
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.6073314313825667,
+              0.48338781245597356,
+              0.4796832813978274,
+              0.4548914798503738
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.6306082706446087,
+              0.5059378079476472,
+              0.49072233917568614,
+              0.46193143430042594
+            ]
+          }
+        },
+        "protected": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.6629561661112282,
+            0.5461879425118588,
+            0.5342257741865493,
+            0.5149197475976997
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5519640918315925,
+            0.5214885801570507,
+            0.4876950257792128,
+            0.4900940234064034
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 28927367,
+              "damaged_from_initial": 24435821,
+              "net_errors_removed": 4491546
+            },
+            {
+              "repaired_from_initial": 27378204,
+              "damaged_from_initial": 41176469,
+              "net_errors_removed": -13798265
+            },
+            {
+              "repaired_from_initial": 27790436,
+              "damaged_from_initial": 44697698,
+              "net_errors_removed": -16907262
+            },
+            {
+              "repaired_from_initial": 27396857,
+              "damaged_from_initial": 48298315,
+              "net_errors_removed": -20901458
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.6425879900971083,
+              0.545700959664497,
+              0.5314484706609576,
+              0.5166238940915946
+            ],
+            "partial": [
+              0.677449414309756,
+              0.7711548370161334,
+              0.5780182499544578,
+              0.5654569855614952,
+              0.5373816894349793
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.6073745686815334,
+              0.5305976430104601,
+              0.5168560850579944,
+              0.500798276386123
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.6307072686501382,
+              0.53043491741802,
+              0.52314155546575,
+              0.504875130478102
+            ]
+          }
+        },
+        "old_gate": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.5942082366416328,
+            0.5949948763531762,
+            0.5972665123823082,
+            0.59790349271419
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.988422315916246,
+            0.9862286226937921,
+            0.984214479012939,
+            0.9829106516166384
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 6023941,
+              "damaged_from_initial": 366121,
+              "net_errors_removed": 5657820
+            },
+            {
+              "repaired_from_initial": 6132668,
+              "damaged_from_initial": 392467,
+              "net_errors_removed": 5740201
+            },
+            {
+              "repaired_from_initial": 6418503,
+              "damaged_from_initial": 445690,
+              "net_errors_removed": 5972813
+            },
+            {
+              "repaired_from_initial": 6506112,
+              "damaged_from_initial": 465594,
+              "net_errors_removed": 6040518
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.58491809109865,
+              0.5870578550441548,
+              0.5926928525207045,
+              0.594252117273762
+            ],
+            "partial": [
+              0.677449414309756,
+              0.7634480401415101,
+              0.7633851013718254,
+              0.7634533731349592,
+              0.7635193648680366
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.45259408949009977,
+              0.4527889485830836,
+              0.45413403724232254,
+              0.454280555379681
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.5758727258362715,
+              0.5767476004136409,
+              0.5787857866312466,
+              0.5795619333352802
+            ]
+          }
+        },
+        "A": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.6708634062930615,
+            0.6723679994942684,
+            0.6741214487610214,
+            0.675051391548785
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9916756106952168,
+            0.9913485885332957,
+            0.9912432136959799,
+            0.9911592665621181
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 13324861,
+              "damaged_from_initial": 1992619,
+              "net_errors_removed": 11332242
+            },
+            {
+              "repaired_from_initial": 13462490,
+              "damaged_from_initial": 2028196,
+              "net_errors_removed": 11434294
+            },
+            {
+              "repaired_from_initial": 13608670,
+              "damaged_from_initial": 2085547,
+              "net_errors_removed": 11523123
+            },
+            {
+              "repaired_from_initial": 13708666,
+              "damaged_from_initial": 2134143,
+              "net_errors_removed": 11574523
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.6641609204899538,
+              0.6654657257626397,
+              0.6650545543061465,
+              0.6651963518073465
+            ],
+            "partial": [
+              0.677449414309756,
+              0.8180004258912934,
+              0.8189508275617451,
+              0.8201770932042558,
+              0.8206983125444305
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.568893893876804,
+              0.5710023123276715,
+              0.57617332354748,
+              0.5785309761143289
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.6323983849141948,
+              0.6340531323250175,
+              0.6350808239862032,
+              0.6357799257290337
+            ]
+          }
+        },
+        "B": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.6708634062930615,
+            0.6723618546752365,
+            0.674113879808163,
+            0.6750423901446245
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9916756106952168,
+            0.9913485885332957,
+            0.9912432136959799,
+            0.9911592665621181
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 13324861,
+              "damaged_from_initial": 1992619,
+              "net_errors_removed": 11332242
+            },
+            {
+              "repaired_from_initial": 13462491,
+              "damaged_from_initial": 2028629,
+              "net_errors_removed": 11433862
+            },
+            {
+              "repaired_from_initial": 13608636,
+              "damaged_from_initial": 2086037,
+              "net_errors_removed": 11522599
+            },
+            {
+              "repaired_from_initial": 13708662,
+              "damaged_from_initial": 2134781,
+              "net_errors_removed": 11573881
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.6641609204899538,
+              0.6654657595500574,
+              0.6650548917456736,
+              0.6651967060605427
+            ],
+            "partial": [
+              0.677449414309756,
+              0.8180004258912934,
+              0.818926798979428,
+              0.8201475983388897,
+              0.8206627690448168
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.568893893876804,
+              0.5710017278464428,
+              0.5761722051618854,
+              0.5785301597441048
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.6323983849141948,
+              0.6340531323250175,
+              0.6350808239862032,
+              0.6357799257290337
+            ]
+          }
+        },
+        "C_2": {
+          "macro_iou_by_round": [
+            0.5253768679751536,
+            0.6708634062930615,
+            0.672363462775552,
+            0.6741166663569393,
+            0.6750461779573677
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9916756106952168,
+            0.9913485885332957,
+            0.9912432136959799,
+            0.9911592665621181
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 13324861,
+              "damaged_from_initial": 1992619,
+              "net_errors_removed": 11332242
+            },
+            {
+              "repaired_from_initial": 13462491,
+              "damaged_from_initial": 2028510,
+              "net_errors_removed": 11433981
+            },
+            {
+              "repaired_from_initial": 13608639,
+              "damaged_from_initial": 2085824,
+              "net_errors_removed": 11522815
+            },
+            {
+              "repaired_from_initial": 13708634,
+              "damaged_from_initial": 2134441,
+              "net_errors_removed": 11574193
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5122622540688664,
+              0.6641609204899538,
+              0.6654657595500574,
+              0.6650548917456736,
+              0.6651967060605427
+            ],
+            "partial": [
+              0.677449414309756,
+              0.8180004258912934,
+              0.8189326468994618,
+              0.8201576261484007,
+              0.8206771039255651
+            ],
+            "missing": [
+              0.3934492574297571,
+              0.568893893876804,
+              0.5710023123276715,
+              0.57617332354748,
+              0.5785309761143289
+            ],
+            "mixed": [
+              0.5183465460922347,
+              0.6323983849141948,
+              0.6340531323250175,
+              0.6350808239862032,
+              0.6357799257290337
+            ]
+          }
+        }
+      },
+      "existing_ablations": {
+        "protection_A_vs_B_final_pp": 0.0009001404160491333,
+        "protection_C_vs_B_final_pp": 0.0003787812743127894,
+        "accept_A_vs_old_gate_final_pp": 7.714789883459505,
+        "accepted_round4_vs_round1_pp": 0.41827716643061397,
+        "accepted_round1_vs_shadow_round1_pp": 0.7956094456962992,
+        "accepted_round4_vs_round1_clean_pp": -0.051634413309875615
+      }
+    },
+    "audit_crop": {
+      "source": "纠错/迁移/protection_ablation_20261119/audit_crop/metrics.json",
+      "source_sha256": "8a175f80162421d49c6ecbd8fb5ecd443a535a55175b9eea782c389c5786dac0",
+      "selected_route": "C_2",
+      "routes": {
+        "shadow": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.6400450308393842,
+            0.48285568989176825,
+            0.46337764811298326,
+            0.43210836618988957
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5268760473996132,
+            0.4778659033830925,
+            0.4376305309683328,
+            0.42515791832810845
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 26425694,
+              "damaged_from_initial": 26243544,
+              "net_errors_removed": 182150
+            },
+            {
+              "repaired_from_initial": 24999249,
+              "damaged_from_initial": 48931998,
+              "net_errors_removed": -23932749
+            },
+            {
+              "repaired_from_initial": 25239122,
+              "damaged_from_initial": 54992075,
+              "net_errors_removed": -29752953
+            },
+            {
+              "repaired_from_initial": 24746358,
+              "damaged_from_initial": 61956499,
+              "net_errors_removed": -37210141
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.6136701418080888,
+              0.4903463981564335,
+              0.4579837711929627,
+              0.4311661431571463
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.7490397082378817,
+              0.49592958079699745,
+              0.47692864811174085,
+              0.43608454136910885
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.5878939490576487,
+              0.4603748838786419,
+              0.4538379055315989,
+              0.42743374528563033
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.609576324253918,
+              0.48477189673500015,
+              0.4647602676156306,
+              0.4337490349476728
+            ]
+          }
+        },
+        "protected": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.640107919619699,
+            0.51993606580137,
+            0.5075371271578221,
+            0.48768151107266905
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.5270527312052564,
+            0.4940676759561576,
+            0.4642802507955614,
+            0.46359527230184067
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 26424736,
+              "damaged_from_initial": 26236880,
+              "net_errors_removed": 187856
+            },
+            {
+              "repaired_from_initial": 24834303,
+              "damaged_from_initial": 43301275,
+              "net_errors_removed": -18466972
+            },
+            {
+              "repaired_from_initial": 25179638,
+              "damaged_from_initial": 46919985,
+              "net_errors_removed": -21740347
+            },
+            {
+              "repaired_from_initial": 24751357,
+              "damaged_from_initial": 50489127,
+              "net_errors_removed": -25737770
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.6136858262071803,
+              0.5126830037385595,
+              0.5015764486468438,
+              0.4866580312912992
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.7490895464992551,
+              0.5510493179473903,
+              0.5393414332588841,
+              0.5111369932318329
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.5879381094537641,
+              0.5079224707740546,
+              0.49303411223496657,
+              0.47588141472956735
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.6097181963185967,
+              0.5080894707454755,
+              0.49619651449059377,
+              0.47704960503797667
+            ]
+          }
+        },
+        "old_gate": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.5974110886003654,
+            0.5981402662485441,
+            0.6004011413408211,
+            0.6009860426490788
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9868186966174712,
+            0.984548037014934,
+            0.982345141769878,
+            0.9809191235718621
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 5207344,
+              "damaged_from_initial": 390576,
+              "net_errors_removed": 4816768
+            },
+            {
+              "repaired_from_initial": 5299858,
+              "damaged_from_initial": 415757,
+              "net_errors_removed": 4884101
+            },
+            {
+              "repaired_from_initial": 5557212,
+              "damaged_from_initial": 469978,
+              "net_errors_removed": 5087234
+            },
+            {
+              "repaired_from_initial": 5635573,
+              "damaged_from_initial": 492385,
+              "net_errors_removed": 5143188
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.5974699218357846,
+              0.5992422199862838,
+              0.6042823668110616,
+              0.6056352251581799
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.7742887742887743,
+              0.7742850303995129,
+              0.7745297323440467,
+              0.7745525126357686
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.43710441040533315,
+              0.4374906907029898,
+              0.4392761110665911,
+              0.43952676266485025
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.5807812478715694,
+              0.5815431239053899,
+              0.5835163551415852,
+              0.5842296701375166
+            ]
+          }
+        },
+        "A": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.6674641042206936,
+            0.6691318827852357,
+            0.670982026842181,
+            0.6719897940804476
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9881379258079339,
+            0.9876692829731809,
+            0.9870478192610126,
+            0.9867094728082358
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 11495583,
+              "damaged_from_initial": 2094119,
+              "net_errors_removed": 9401464
+            },
+            {
+              "repaired_from_initial": 11640294,
+              "damaged_from_initial": 2142927,
+              "net_errors_removed": 9497367
+            },
+            {
+              "repaired_from_initial": 11791856,
+              "damaged_from_initial": 2213992,
+              "net_errors_removed": 9577864
+            },
+            {
+              "repaired_from_initial": 11896064,
+              "damaged_from_initial": 2270331,
+              "net_errors_removed": 9625733
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.6705479104422813,
+              0.6716118269782229,
+              0.671330820830243,
+              0.6715619995991648
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.8193138617665601,
+              0.8206109868577679,
+              0.821517669261273,
+              0.8218596129276868
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.54973371172542,
+              0.5526879427116522,
+              0.5582344910726224,
+              0.5609762187875981
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.6302609329485128,
+              0.6316167745932998,
+              0.6328451262045856,
+              0.6335613450073408
+            ]
+          }
+        },
+        "B": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.6674641042206936,
+            0.6691318143321515,
+            0.6709757295247941,
+            0.671984981298272
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9881379258079339,
+            0.9876692829731809,
+            0.9870478192610126,
+            0.9867094728082358
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 11495583,
+              "damaged_from_initial": 2094119,
+              "net_errors_removed": 9401464
+            },
+            {
+              "repaired_from_initial": 11640294,
+              "damaged_from_initial": 2142935,
+              "net_errors_removed": 9497359
+            },
+            {
+              "repaired_from_initial": 11791849,
+              "damaged_from_initial": 2214573,
+              "net_errors_removed": 9577276
+            },
+            {
+              "repaired_from_initial": 11896050,
+              "damaged_from_initial": 2270719,
+              "net_errors_removed": 9625331
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.6705479104422813,
+              0.6716118269782229,
+              0.6713308955145841,
+              0.671562074310716
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.8193138617665601,
+              0.8206109868577679,
+              0.8215099409757425,
+              0.8218476014950377
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.54973371172542,
+              0.5526876688993155,
+              0.5582320720686893,
+              0.5609723781486197
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.6302609329485128,
+              0.6316167745932998,
+              0.6328300095401604,
+              0.6335578712387147
+            ]
+          }
+        },
+        "C_2": {
+          "macro_iou_by_round": [
+            0.5326861678283534,
+            0.6674641042206936,
+            0.6691318827852357,
+            0.6709813765055682,
+            0.6719891143388439
+          ],
+          "clean_iou_by_round": [
+            1.0,
+            0.9881379258079339,
+            0.9876692829731809,
+            0.9870478192610126,
+            0.9867094728082358
+          ],
+          "net_counts_from_initial": [
+            {
+              "repaired_from_initial": 0,
+              "damaged_from_initial": 0,
+              "net_errors_removed": 0
+            },
+            {
+              "repaired_from_initial": 11495583,
+              "damaged_from_initial": 2094119,
+              "net_errors_removed": 9401464
+            },
+            {
+              "repaired_from_initial": 11640294,
+              "damaged_from_initial": 2142927,
+              "net_errors_removed": 9497367
+            },
+            {
+              "repaired_from_initial": 11791858,
+              "damaged_from_initial": 2214037,
+              "net_errors_removed": 9577821
+            },
+            {
+              "repaired_from_initial": 11896064,
+              "damaged_from_initial": 2270376,
+              "net_errors_removed": 9625688
+            }
+          ],
+          "mode_iou_by_round": {
+            "shift": [
+              0.5257694179959531,
+              0.6705479104422813,
+              0.6716118269782229,
+              0.6713308955145841,
+              0.671562074310716
+            ],
+            "partial": [
+              0.6902052884112191,
+              0.8193138617665601,
+              0.8206109868577679,
+              0.821517669261273,
+              0.8218596129276868
+            ],
+            "missing": [
+              0.3841118669631425,
+              0.54973371172542,
+              0.5526879427116522,
+              0.5582344910726224,
+              0.5609762187875981
+            ],
+            "mixed": [
+              0.5306580979430993,
+              0.6302609329485128,
+              0.6316167745932998,
+              0.6328424501737934,
+              0.6335585513293747
+            ]
+          }
+        }
+      },
+      "existing_ablations": {
+        "protection_A_vs_B_final_pp": 0.0004812782175567243,
+        "protection_C_vs_B_final_pp": 0.00041330405718964514,
+        "accept_A_vs_old_gate_final_pp": 7.100375143136873,
+        "accepted_round4_vs_round1_pp": 0.4525010118150319,
+        "accepted_round1_vs_shadow_round1_pp": 2.7419073381309333,
+        "accepted_round4_vs_round1_clean_pp": -0.1428452999698071
+      }
+    }
+  }
+}

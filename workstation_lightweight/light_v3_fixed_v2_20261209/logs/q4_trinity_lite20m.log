@@ -1,0 +1,29 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [q4_trinity_lite20m] variant=q4_trinity_20m params=16.67M (<20M OK) device=cuda:0
+[q4_trinity_lite20m stage0_rgb 1/6] loss=4.0684 (445.2s)
+[q4_trinity_lite20m stage0_rgb 2/6] loss=3.4577 (423.3s)
+[q4_trinity_lite20m stage0_rgb 3/6] loss=3.0457 (434.1s)
+[q4_trinity_lite20m stage0_rgb 4/6] loss=2.5460 (428.4s)
+[q4_trinity_lite20m stage0_rgb 5/6] loss=2.2928 (437.0s)
+[q4_trinity_lite20m stage0_rgb 6/6] loss=2.1527 (436.9s)
+[q4_trinity_lite20m ep 1/60] loss=5.2624 val1024_cor=78.11% clean=90.46% rgb=53.34% score=0.7767 (1953.8s)
+[q4_trinity_lite20m ep 2/60] loss=4.6360 val1024_cor=78.49% clean=91.84% rgb=53.09% score=0.7900 (1943.9s)
+[q4_trinity_lite20m ep 3/60] loss=4.4215 val1024_cor=79.50% clean=94.92% rgb=53.43% score=0.8206 (1940.7s)
+[q4_trinity_lite20m ep 4/60] loss=4.2538 val1024_cor=78.92% clean=91.40% rgb=54.96% score=0.7899 (1943.3s)
+[q4_trinity_lite20m ep 5/60] loss=4.0922 val1024_cor=78.93% clean=91.70% rgb=55.47% score=0.7922 (1942.1s)
+[q4_trinity_lite20m ep 6/60] loss=4.1355 val1024_cor=80.01% clean=91.99% rgb=55.89% score=0.8025 (1950.4s)
+[q4_trinity_lite20m ep 7/60] loss=4.0434 val1024_cor=78.39% clean=88.87% rgb=57.26% score=0.7670 (1937.8s)
+[q4_trinity_lite20m ep 8/60] loss=3.9737 val1024_cor=80.98% clean=95.35% rgb=56.49% score=0.8350 (1950.1s)
+[q4_trinity_lite20m ep 9/60] loss=3.9169 val1024_cor=80.38% clean=93.29% rgb=56.49% score=0.8150 (1937.5s)
+[q4_trinity_lite20m ep 10/60] loss=3.7699 val1024_cor=80.74% clean=93.74% rgb=57.52% score=0.8211 (1952.2s)
+[q4_trinity_lite20m ep 11/60] loss=3.7498 val1024_cor=80.73% clean=94.01% rgb=58.09% score=0.8231 (1939.9s)
+[q4_trinity_lite20m ep 12/60] loss=3.7147 val1024_cor=79.55% clean=93.69% rgb=58.23% score=0.8118 (1947.2s)
+[q4_trinity_lite20m ep 13/60] loss=3.7299 val1024_cor=78.85% clean=91.70% rgb=56.90% score=0.7916 (1945.7s)
+>>> [q4_trinity_lite20m] Early stopped at ep 13 (best ep=8, score=0.8350)
+>>> [DONE q4_trinity_lite20m] params=16.67M best_ep=8 BONAI_cal=77.84%(cln=98.56%,rgb=53.21%) | 3DS_cal=0.00% | vis=25 panels

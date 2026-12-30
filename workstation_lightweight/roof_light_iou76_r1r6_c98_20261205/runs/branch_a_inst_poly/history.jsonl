@@ -1,0 +1,9 @@
+{"stage": "stage1_proposal", "epoch": 1, "train_loss": 1.05089, "corrupted_iou": 0.773854, "clean_iou": 0.987009, "rgb_only_iou": 0.453583, "selection_score": 0.827143, "elapsed_sec": 864.71}
+{"stage": "stage1_proposal", "epoch": 2, "train_loss": 0.81172, "corrupted_iou": 0.789267, "clean_iou": 0.983491, "rgb_only_iou": 0.499041, "selection_score": 0.837823, "elapsed_sec": 858.42}
+{"stage": "stage1_proposal", "epoch": 3, "train_loss": 0.73464, "corrupted_iou": 0.800752, "clean_iou": 0.981069, "rgb_only_iou": 0.530011, "selection_score": 0.845831, "elapsed_sec": 846.36}
+{"stage": "stage1_proposal", "epoch": 4, "train_loss": 0.6852, "corrupted_iou": 0.792144, "clean_iou": 0.992896, "rgb_only_iou": 0.526635, "selection_score": 0.842332, "elapsed_sec": 840.21}
+{"stage": "stage1_proposal", "epoch": 5, "train_loss": 0.65936, "corrupted_iou": 0.807044, "clean_iou": 0.978605, "rgb_only_iou": 0.555103, "selection_score": 0.849934, "elapsed_sec": 839.59}
+{"stage": "stage1_proposal", "epoch": 6, "train_loss": 0.63123, "corrupted_iou": 0.806942, "clean_iou": 0.989432, "rgb_only_iou": 0.566286, "selection_score": 0.852564, "elapsed_sec": 842.52}
+{"stage": "stage1_proposal", "epoch": 7, "train_loss": 0.61535, "corrupted_iou": 0.813605, "clean_iou": 0.983183, "rgb_only_iou": 0.573533, "selection_score": 0.856, "elapsed_sec": 851.31}
+{"stage": "stage1_proposal", "epoch": 8, "train_loss": 0.60304, "corrupted_iou": 0.817305, "clean_iou": 0.980128, "rgb_only_iou": 0.575737, "selection_score": 0.858011, "elapsed_sec": 837.85}
+{"stage": "stage1_proposal", "epoch": 9, "train_loss": 0.59092, "corrupted_iou": 0.801513, "clean_iou": 0.991166, "rgb_only_iou": 0.576806, "selection_score": 0.848926, "elapsed_sec": 834.43}

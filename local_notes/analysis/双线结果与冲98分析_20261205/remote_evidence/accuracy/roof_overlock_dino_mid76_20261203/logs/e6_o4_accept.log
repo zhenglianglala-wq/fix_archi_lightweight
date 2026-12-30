@@ -1,0 +1,419 @@
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+=== Model e6_o4_accept: total=66.699M trainable=45.112M frozen_dino=21.587M ===
+[stage1_proposal 1/30] loss=1.7735 m85=0.7293 (-0.90pp) miss=0.7190 shift=0.7160 clean=0.8391 rgb=0.5587 score=0.7842 (838.0s)
+[stage1_proposal 2/30] loss=1.2536 m85=0.7701 (+3.18pp) miss=0.7624 shift=0.7484 clean=0.9532 rgb=0.5794 score=0.8616 (856.4s)
+[stage1_proposal 3/30] loss=1.0035 m85=0.7737 (+3.55pp) miss=0.7598 shift=0.7559 clean=0.9763 rgb=0.6085 score=0.8750 (806.0s)
+[stage1_proposal 4/30] loss=0.8839 m85=0.7628 (+2.46pp) miss=0.7418 shift=0.7601 clean=0.9775 rgb=0.6058 score=0.8702 (803.7s)
+[stage1_proposal 5/30] loss=0.8218 m85=0.8012 (+6.30pp) miss=0.8078 shift=0.7668 clean=0.9613 rgb=0.6189 score=0.8812 (806.9s)
+[stage1_proposal 6/30] loss=0.7930 m85=0.7988 (+6.05pp) miss=0.8049 shift=0.7672 clean=0.9621 rgb=0.6237 score=0.8804 (800.6s)
+[stage1_proposal 7/30] loss=0.7608 m85=0.7860 (+4.77pp) miss=0.7846 shift=0.7589 clean=0.9599 rgb=0.6236 score=0.8729 (826.2s)
+[stage1_proposal 8/30] loss=0.7445 m85=0.7957 (+5.74pp) miss=0.7872 shift=0.7787 clean=0.9703 rgb=0.6224 score=0.8830 (830.4s)
+[stage1_proposal 9/30] loss=0.7238 m85=0.8060 (+6.78pp) miss=0.8138 shift=0.7764 clean=0.9756 rgb=0.6234 score=0.8908 (834.6s)
+[stage1_proposal 10/30] loss=0.7128 m85=0.8002 (+6.20pp) miss=0.8052 shift=0.7742 clean=0.9687 rgb=0.6267 score=0.8845 (820.7s)
+[stage1_proposal 11/30] loss=0.6965 m85=0.7964 (+5.82pp) miss=0.8017 shift=0.7705 clean=0.9576 rgb=0.6268 score=0.8770 (837.0s)
+[stage1_proposal 12/30] loss=0.6867 m85=0.8049 (+6.66pp) miss=0.8120 shift=0.7871 clean=0.9648 rgb=0.6305 score=0.8848 (845.1s)
+[stage1_proposal] 连续 3 轮未提升 (best=0.8908)，触发早停。
+[stage2_accept 1/6] loss=0.0442 m85=0.8252 (+8.70pp) miss=0.8363 shift=0.7967 clean=0.9755 rgb=0.6234 score=0.9004 (430.2s)
+[stage2_accept 2/6] loss=0.0426 m85=0.8268 (+8.86pp) miss=0.8412 shift=0.7938 clean=0.9699 rgb=0.6234 score=0.8984 (427.1s)
+[stage2_accept 3/6] loss=0.0413 m85=0.8272 (+8.90pp) miss=0.8411 shift=0.7949 clean=0.9710 rgb=0.6234 score=0.8991 (422.1s)
+[stage2_accept 4/6] loss=0.0400 m85=0.8271 (+8.88pp) miss=0.8379 shift=0.7975 clean=0.9738 rgb=0.6234 score=0.9004 (431.1s)
+[stage2_accept] 连续 3 轮未提升 (best=0.9004)，触发早停。
+[CALIB mild85] rule={'add_minimum': 0.65, 'birth_minimum': 0.55, 'erase_minimum': 0.75, 'margin': 0.03} clean_pass=False m85=0.8312 clean=0.9830 (1652.8s)
+[BONAI 1024 mild85] init=0.7565 nogate=0.7970 (+4.05pp) gated=0.8137 (+5.72pp) tta4=0.7992 clean_g=0.9756 rgb=0.5665
+=== Final 3-Dataset Pure-85% Audit & Latency === {
+  "run_name": "e6_o4_accept",
+  "train_protocol": {
+    "dataset": "BONAI_train_only_2412",
+    "input_iou_regime": "mild85_only (~85% corrupted + 20% clean)",
+    "train_mix": {
+      "clean_prob": 0.2,
+      "mild85_prob": 0.8,
+      "severe_prob": 0.0
+    },
+    "calibration": "BONAI_calib_1024_mild85_twostage",
+    "zero_shot_external_tests": [
+      "WHU_test_512_mild85",
+      "Inria_5city_val_1024_mild85"
+    ]
+  },
+  "model_config": {
+    "encoder_name": "overlock_t",
+    "use_dino": true,
+    "dino_embed_dim": 384,
+    "dino_depth": 12,
+    "dino_num_heads": 6,
+    "use_o1_birth": true,
+    "use_o2_center": true,
+    "use_o3_prototype": true,
+    "use_h1_detail": true,
+    "use_o4_decoupled_accept": true,
+    "logit_scale": 8.0,
+    "detach_accept_inputs": true
+  },
+  "total_parameters": 66698859,
+  "trainable_parameters": 45111915,
+  "frozen_dino_parameters": 21586944,
+  "latency_1024_bf16": {
+    "device": "cuda:0",
+    "precision": "bfloat16",
+    "resolution": "1024x1024",
+    "round1_median_ms": 187.23,
+    "round1_mean_ms": 190.58,
+    "round1_peak_vram_mib": 2124.8,
+    "round2_median_ms": 260.65,
+    "round2_mean_ms": 263.54,
+    "round2_peak_vram_mib": 2171.0
+  },
+  "clean_threshold_met_on_calib": false,
+  "selected_rule": {
+    "add_minimum": 0.65,
+    "birth_minimum": 0.55,
+    "erase_minimum": 0.75,
+    "margin": 0.03
+  },
+  "calibrate_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.760127,
+    "round1_corrupted_macro_iou": 0.831197,
+    "final_corrupted_macro_iou": 0.831209,
+    "corrupted_gain_pp": 7.1082,
+    "final_corrupted_boundary_f1_2px": 0.76945,
+    "clean_iou": 0.982969,
+    "rgb_only_iou": 0.615536,
+    "selection_score": 0.907089,
+    "corrupted_repaired_pixels": 25233448,
+    "corrupted_damaged_pixels": 8498388,
+    "corrupted_net_errors_removed": 16735060,
+    "corrupted_edit_precision": 0.74806,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.983452,
+        "final_iou": 0.982969,
+        "gain_pp": -1.7031,
+        "boundary_f1_2px": 0.981276,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1043309,
+        "net_errors_removed": -1043309,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.759557,
+        "round1_iou": 0.852908,
+        "final_iou": 0.853195,
+        "gain_pp": 9.3637,
+        "boundary_f1_2px": 0.833005,
+        "repaired_pixels": 7822990,
+        "damaged_pixels": 2541957,
+        "net_errors_removed": 5281033,
+        "edit_precision": 0.754754
+      },
+      "mixed": {
+        "initial_iou": 0.762082,
+        "round1_iou": 0.823047,
+        "final_iou": 0.823192,
+        "gain_pp": 6.1111,
+        "boundary_f1_2px": 0.769185,
+        "repaired_pixels": 5569684,
+        "damaged_pixels": 2047719,
+        "net_errors_removed": 3521965,
+        "edit_precision": 0.731179
+      },
+      "partial": {
+        "initial_iou": 0.766248,
+        "round1_iou": 0.851185,
+        "final_iou": 0.851453,
+        "gain_pp": 8.5206,
+        "boundary_f1_2px": 0.809971,
+        "repaired_pixels": 7054356,
+        "damaged_pixels": 2230210,
+        "net_errors_removed": 4824146,
+        "edit_precision": 0.759794
+      },
+      "shift": {
+        "initial_iou": 0.75262,
+        "round1_iou": 0.797646,
+        "final_iou": 0.796996,
+        "gain_pp": 4.4376,
+        "boundary_f1_2px": 0.665639,
+        "repaired_pixels": 4786418,
+        "damaged_pixels": 1678502,
+        "net_errors_removed": 3107916,
+        "edit_precision": 0.740368
+      }
+    }
+  },
+  "audit_1024_mild85_nogate": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.795352,
+    "final_corrupted_macro_iou": 0.797015,
+    "corrupted_gain_pp": 4.0515,
+    "final_corrupted_boundary_f1_2px": 0.720437,
+    "clean_iou": 0.967657,
+    "rgb_only_iou": 0.566505,
+    "selection_score": 0.882336,
+    "corrupted_repaired_pixels": 19849216,
+    "corrupted_damaged_pixels": 12968067,
+    "corrupted_net_errors_removed": 6881149,
+    "corrupted_edit_precision": 0.60484,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.916341,
+        "final_iou": 0.967657,
+        "gain_pp": -3.2343,
+        "boundary_f1_2px": 0.94844,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1855698,
+        "net_errors_removed": -1855698,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.808089,
+        "final_iou": 0.806354,
+        "gain_pp": 5.5702,
+        "boundary_f1_2px": 0.760788,
+        "repaired_pixels": 6453822,
+        "damaged_pixels": 4166026,
+        "net_errors_removed": 2287796,
+        "edit_precision": 0.607713
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.792212,
+        "final_iou": 0.791458,
+        "gain_pp": 3.0285,
+        "boundary_f1_2px": 0.725233,
+        "repaired_pixels": 4453699,
+        "damaged_pixels": 3401698,
+        "net_errors_removed": 1052001,
+        "edit_precision": 0.56696
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.811619,
+        "final_iou": 0.816759,
+        "gain_pp": 5.4751,
+        "boundary_f1_2px": 0.755484,
+        "repaired_pixels": 5811542,
+        "damaged_pixels": 3383838,
+        "net_errors_removed": 2427704,
+        "edit_precision": 0.632007
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.76949,
+        "final_iou": 0.773489,
+        "gain_pp": 2.1323,
+        "boundary_f1_2px": 0.640242,
+        "repaired_pixels": 3130153,
+        "damaged_pixels": 2016505,
+        "net_errors_removed": 1113648,
+        "edit_precision": 0.608191
+      }
+    }
+  },
+  "audit_1024_mild85_gated": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.815071,
+    "final_corrupted_macro_iou": 0.813731,
+    "corrupted_gain_pp": 5.7231,
+    "final_corrupted_boundary_f1_2px": 0.763966,
+    "clean_iou": 0.975637,
+    "rgb_only_iou": 0.566505,
+    "selection_score": 0.894684,
+    "corrupted_repaired_pixels": 21254896,
+    "corrupted_damaged_pixels": 9574961,
+    "corrupted_net_errors_removed": 11679935,
+    "corrupted_edit_precision": 0.689426,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.977311,
+        "final_iou": 0.975637,
+        "gain_pp": -2.4363,
+        "boundary_f1_2px": 0.977934,
+        "repaired_pixels": 0,
+        "damaged_pixels": 1385607,
+        "net_errors_removed": -1385607,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.82914,
+        "final_iou": 0.828211,
+        "gain_pp": 7.7559,
+        "boundary_f1_2px": 0.826505,
+        "repaired_pixels": 6684446,
+        "damaged_pixels": 2868403,
+        "net_errors_removed": 3816043,
+        "edit_precision": 0.699733
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.809281,
+        "final_iou": 0.80816,
+        "gain_pp": 4.6986,
+        "boundary_f1_2px": 0.770297,
+        "repaired_pixels": 4627072,
+        "damaged_pixels": 2321216,
+        "net_errors_removed": 2305856,
+        "edit_precision": 0.66593
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.834301,
+        "final_iou": 0.833071,
+        "gain_pp": 7.1063,
+        "boundary_f1_2px": 0.800512,
+        "repaired_pixels": 6029028,
+        "damaged_pixels": 2491191,
+        "net_errors_removed": 3537837,
+        "edit_precision": 0.707614
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.787563,
+        "final_iou": 0.785482,
+        "gain_pp": 3.3316,
+        "boundary_f1_2px": 0.65855,
+        "repaired_pixels": 3914350,
+        "damaged_pixels": 1894151,
+        "net_errors_removed": 2020199,
+        "edit_precision": 0.6739
+      }
+    }
+  },
+  "audit_1024_mild85_r1_nogate_tta4": {
+    "initial_corrupted_macro_iou": 0.7565,
+    "round1_corrupted_macro_iou": 0.799241,
+    "final_corrupted_macro_iou": 0.799241,
+    "corrupted_gain_pp": 4.2741,
+    "final_corrupted_boundary_f1_2px": 0.757408,
+    "clean_iou": 0.919706,
+    "rgb_only_iou": 0.573538,
+    "selection_score": 0.859474,
+    "corrupted_repaired_pixels": 31797635,
+    "corrupted_damaged_pixels": 26734225,
+    "corrupted_net_errors_removed": 5063410,
+    "corrupted_edit_precision": 0.543253,
+    "by_mode": {
+      "clean": {
+        "initial_iou": 1.0,
+        "round1_iou": 0.919706,
+        "final_iou": 0.919706,
+        "gain_pp": -8.0294,
+        "boundary_f1_2px": 0.948494,
+        "repaired_pixels": 0,
+        "damaged_pixels": 4837918,
+        "net_errors_removed": -4837918,
+        "edit_precision": 0.0
+      },
+      "missing": {
+        "initial_iou": 0.750652,
+        "round1_iou": 0.812242,
+        "final_iou": 0.812242,
+        "gain_pp": 6.159,
+        "boundary_f1_2px": 0.808565,
+        "repaired_pixels": 9932982,
+        "damaged_pixels": 8014285,
+        "net_errors_removed": 1918697,
+        "edit_precision": 0.553454
+      },
+      "mixed": {
+        "initial_iou": 0.761174,
+        "round1_iou": 0.795741,
+        "final_iou": 0.795741,
+        "gain_pp": 3.4567,
+        "boundary_f1_2px": 0.763762,
+        "repaired_pixels": 7442810,
+        "damaged_pixels": 6745098,
+        "net_errors_removed": 697712,
+        "edit_precision": 0.524588
+      },
+      "partial": {
+        "initial_iou": 0.762008,
+        "round1_iou": 0.81714,
+        "final_iou": 0.81714,
+        "gain_pp": 5.5132,
+        "boundary_f1_2px": 0.791303,
+        "repaired_pixels": 8575091,
+        "damaged_pixels": 6719663,
+        "net_errors_removed": 1855428,
+        "edit_precision": 0.560656
+      },
+      "shift": {
+        "initial_iou": 0.752166,
+        "round1_iou": 0.771843,
+        "final_iou": 0.771843,
+        "gain_pp": 1.9677,
+        "boundary_f1_2px": 0.666003,
+        "repaired_pixels": 5846752,
+        "damaged_pixels": 5255179,
+        "net_errors_removed": 591573,
+        "edit_precision": 0.526643
+      }
+    }
+  },
+  "external_whu_512": null,
+  "external_inria_1024": null
+}

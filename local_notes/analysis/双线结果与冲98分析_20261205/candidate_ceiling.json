@@ -1,0 +1,490 @@
+{
+ "need_net_fraction_for_iou90": {
+  "shift": 0.6269,
+  "partial": 0.5798,
+  "missing": 0.599,
+  "mixed": 0.5907
+ },
+ "runs": {
+  "e1_overlock_dino": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.1643,
+     "damaged_frac": 0.0597,
+     "final_iou": 0.775712,
+     "perfect_accept_iou": 0.7887
+    },
+    "partial": {
+     "repaired_frac": 0.3394,
+     "damaged_frac": 0.0864,
+     "final_iou": 0.825632,
+     "perfect_accept_iou": 0.8428
+    },
+    "missing": {
+     "repaired_frac": 0.2732,
+     "damaged_frac": 0.0886,
+     "final_iou": 0.800929,
+     "perfect_accept_iou": 0.8188
+    },
+    "mixed": {
+     "repaired_frac": 0.2211,
+     "damaged_frac": 0.0807,
+     "final_iou": 0.797835,
+     "perfect_accept_iou": 0.8124
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.2788,
+     "damaged_frac": 0.2014,
+     "final_iou": 0.776325,
+     "perfect_accept_iou": 0.8151
+    },
+    "partial": {
+     "repaired_frac": 0.5662,
+     "damaged_frac": 0.2901,
+     "final_iou": 0.838741,
+     "perfect_accept_iou": 0.8968
+    },
+    "missing": {
+     "repaired_frac": 0.5342,
+     "damaged_frac": 0.283,
+     "final_iou": 0.825481,
+     "perfect_accept_iou": 0.8839
+    },
+    "mixed": {
+     "repaired_frac": 0.4223,
+     "damaged_frac": 0.2663,
+     "final_iou": 0.809796,
+     "perfect_accept_iou": 0.8598
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.2527,
+     "damaged_frac": 0.1594,
+     "final_iou": 0.779197,
+     "perfect_accept_iou": 0.809
+    },
+    "partial": {
+     "repaired_frac": 0.5633,
+     "damaged_frac": 0.2571,
+     "final_iou": 0.844374,
+     "perfect_accept_iou": 0.8961
+    },
+    "missing": {
+     "repaired_frac": 0.528,
+     "damaged_frac": 0.2527,
+     "final_iou": 0.829979,
+     "perfect_accept_iou": 0.8823
+    },
+    "mixed": {
+     "repaired_frac": 0.4144,
+     "damaged_frac": 0.2359,
+     "final_iou": 0.813817,
+     "perfect_accept_iou": 0.8579
+    }
+   }
+  },
+  "e2_o1_birth": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.087,
+     "damaged_frac": 0.0393,
+     "final_iou": 0.765482,
+     "perfect_accept_iou": 0.7713
+    },
+    "partial": {
+     "repaired_frac": 0.2159,
+     "damaged_frac": 0.0619,
+     "final_iou": 0.801564,
+     "perfect_accept_iou": 0.8134
+    },
+    "missing": {
+     "repaired_frac": 0.2232,
+     "damaged_frac": 0.0654,
+     "final_iou": 0.793372,
+     "perfect_accept_iou": 0.8063
+    },
+    "mixed": {
+     "repaired_frac": 0.1702,
+     "damaged_frac": 0.0575,
+     "final_iou": 0.79088,
+     "perfect_accept_iou": 0.8005
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.1845,
+     "damaged_frac": 0.1721,
+     "final_iou": 0.762923,
+     "perfect_accept_iou": 0.7933
+    },
+    "partial": {
+     "repaired_frac": 0.4541,
+     "damaged_frac": 0.255,
+     "final_iou": 0.819736,
+     "perfect_accept_iou": 0.8701
+    },
+    "missing": {
+     "repaired_frac": 0.434,
+     "damaged_frac": 0.2404,
+     "final_iou": 0.809967,
+     "perfect_accept_iou": 0.8589
+    },
+    "mixed": {
+     "repaired_frac": 0.3465,
+     "damaged_frac": 0.228,
+     "final_iou": 0.799657,
+     "perfect_accept_iou": 0.8418
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.3973,
+     "damaged_frac": 0.5214,
+     "final_iou": 0.746521,
+     "perfect_accept_iou": 0.8432
+    },
+    "partial": {
+     "repaired_frac": 0.6802,
+     "damaged_frac": 0.6629,
+     "final_iou": 0.797241,
+     "perfect_accept_iou": 0.9239
+    },
+    "missing": {
+     "repaired_frac": 0.6416,
+     "damaged_frac": 0.6097,
+     "final_iou": 0.790027,
+     "perfect_accept_iou": 0.9106
+    },
+    "mixed": {
+     "repaired_frac": 0.5675,
+     "damaged_frac": 0.6096,
+     "final_iou": 0.780627,
+     "perfect_accept_iou": 0.8944
+    }
+   }
+  },
+  "e3_o2_center": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.1694,
+     "damaged_frac": 0.0535,
+     "final_iou": 0.777129,
+     "perfect_accept_iou": 0.7899
+    },
+    "partial": {
+     "repaired_frac": 0.2563,
+     "damaged_frac": 0.0703,
+     "final_iou": 0.809313,
+     "perfect_accept_iou": 0.823
+    },
+    "missing": {
+     "repaired_frac": 0.2513,
+     "damaged_frac": 0.0779,
+     "final_iou": 0.797732,
+     "perfect_accept_iou": 0.8133
+    },
+    "mixed": {
+     "repaired_frac": 0.2009,
+     "damaged_frac": 0.0683,
+     "final_iou": 0.795048,
+     "perfect_accept_iou": 0.8077
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.1376,
+     "damaged_frac": 0.0758,
+     "final_iou": 0.769736,
+     "perfect_accept_iou": 0.7827
+    },
+    "partial": {
+     "repaired_frac": 0.3192,
+     "damaged_frac": 0.1187,
+     "final_iou": 0.814656,
+     "perfect_accept_iou": 0.838
+    },
+    "missing": {
+     "repaired_frac": 0.3114,
+     "damaged_frac": 0.1295,
+     "final_iou": 0.802239,
+     "perfect_accept_iou": 0.8283
+    },
+    "mixed": {
+     "repaired_frac": 0.234,
+     "damaged_frac": 0.1098,
+     "final_iou": 0.795763,
+     "perfect_accept_iou": 0.8154
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.3661,
+     "damaged_frac": 0.311,
+     "final_iou": 0.773667,
+     "perfect_accept_iou": 0.8357
+    },
+    "partial": {
+     "repaired_frac": 0.584,
+     "damaged_frac": 0.4273,
+     "final_iou": 0.816871,
+     "perfect_accept_iou": 0.901
+    },
+    "missing": {
+     "repaired_frac": 0.587,
+     "damaged_frac": 0.4055,
+     "final_iou": 0.814037,
+     "perfect_accept_iou": 0.897
+    },
+    "mixed": {
+     "repaired_frac": 0.5018,
+     "damaged_frac": 0.388,
+     "final_iou": 0.803717,
+     "perfect_accept_iou": 0.8787
+    }
+   }
+  },
+  "e4_o3_proto": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.2258,
+     "damaged_frac": 0.062,
+     "final_iou": 0.786205,
+     "perfect_accept_iou": 0.8028
+    },
+    "partial": {
+     "repaired_frac": 0.3017,
+     "damaged_frac": 0.0763,
+     "final_iou": 0.818609,
+     "perfect_accept_iou": 0.8338
+    },
+    "missing": {
+     "repaired_frac": 0.3246,
+     "damaged_frac": 0.092,
+     "final_iou": 0.812786,
+     "perfect_accept_iou": 0.8316
+    },
+    "mixed": {
+     "repaired_frac": 0.2342,
+     "damaged_frac": 0.0762,
+     "final_iou": 0.801025,
+     "perfect_accept_iou": 0.8155
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.242,
+     "damaged_frac": 0.1347,
+     "final_iou": 0.782207,
+     "perfect_accept_iou": 0.8065
+    },
+    "partial": {
+     "repaired_frac": 0.4599,
+     "damaged_frac": 0.2182,
+     "final_iou": 0.828251,
+     "perfect_accept_iou": 0.8715
+    },
+    "missing": {
+     "repaired_frac": 0.424,
+     "damaged_frac": 0.2535,
+     "final_iou": 0.80542,
+     "perfect_accept_iou": 0.8564
+    },
+    "mixed": {
+     "repaired_frac": 0.3299,
+     "damaged_frac": 0.2134,
+     "final_iou": 0.798847,
+     "perfect_accept_iou": 0.8379
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.5005,
+     "damaged_frac": 0.3796,
+     "final_iou": 0.790665,
+     "perfect_accept_iou": 0.8683
+    },
+    "partial": {
+     "repaired_frac": 0.7053,
+     "damaged_frac": 0.492,
+     "final_iou": 0.831772,
+     "perfect_accept_iou": 0.9299
+    },
+    "missing": {
+     "repaired_frac": 0.6436,
+     "damaged_frac": 0.4596,
+     "final_iou": 0.817162,
+     "perfect_accept_iou": 0.9111
+    },
+    "mixed": {
+     "repaired_frac": 0.5705,
+     "damaged_frac": 0.4608,
+     "final_iou": 0.806282,
+     "perfect_accept_iou": 0.8952
+    }
+   }
+  },
+  "e5_h1_detail": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.2022,
+     "damaged_frac": 0.0524,
+     "final_iou": 0.785871,
+     "perfect_accept_iou": 0.7974
+    },
+    "partial": {
+     "repaired_frac": 0.3291,
+     "damaged_frac": 0.0807,
+     "final_iou": 0.824435,
+     "perfect_accept_iou": 0.8403
+    },
+    "missing": {
+     "repaired_frac": 0.3286,
+     "damaged_frac": 0.0947,
+     "final_iou": 0.813369,
+     "perfect_accept_iou": 0.8326
+    },
+    "mixed": {
+     "repaired_frac": 0.2194,
+     "damaged_frac": 0.0728,
+     "final_iou": 0.798963,
+     "perfect_accept_iou": 0.812
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.2678,
+     "damaged_frac": 0.152,
+     "final_iou": 0.783053,
+     "perfect_accept_iou": 0.8125
+    },
+    "partial": {
+     "repaired_frac": 0.5108,
+     "damaged_frac": 0.2983,
+     "final_iou": 0.824816,
+     "perfect_accept_iou": 0.8836
+    },
+    "missing": {
+     "repaired_frac": 0.5271,
+     "damaged_frac": 0.3442,
+     "final_iou": 0.812353,
+     "perfect_accept_iou": 0.8821
+    },
+    "mixed": {
+     "repaired_frac": 0.3523,
+     "damaged_frac": 0.2677,
+     "final_iou": 0.794207,
+     "perfect_accept_iou": 0.8432
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.5655,
+     "damaged_frac": 0.4604,
+     "final_iou": 0.784282,
+     "perfect_accept_iou": 0.8845
+    },
+    "partial": {
+     "repaired_frac": 0.73,
+     "damaged_frac": 0.5509,
+     "final_iou": 0.826502,
+     "perfect_accept_iou": 0.9357
+    },
+    "missing": {
+     "repaired_frac": 0.7048,
+     "damaged_frac": 0.5556,
+     "final_iou": 0.813543,
+     "perfect_accept_iou": 0.9264
+    },
+    "mixed": {
+     "repaired_frac": 0.5734,
+     "damaged_frac": 0.4908,
+     "final_iou": 0.801433,
+     "perfect_accept_iou": 0.8958
+    }
+   }
+  },
+  "e6_o4_accept": {
+   "门控": {
+    "shift": {
+     "repaired_frac": 0.2502,
+     "damaged_frac": 0.1211,
+     "final_iou": 0.785482,
+     "perfect_accept_iou": 0.8084
+    },
+    "partial": {
+     "repaired_frac": 0.4561,
+     "damaged_frac": 0.1885,
+     "final_iou": 0.833071,
+     "perfect_accept_iou": 0.8706
+    },
+    "missing": {
+     "repaired_frac": 0.4827,
+     "damaged_frac": 0.2071,
+     "final_iou": 0.828211,
+     "perfect_accept_iou": 0.871
+    },
+    "mixed": {
+     "repaired_frac": 0.3355,
+     "damaged_frac": 0.1683,
+     "final_iou": 0.80816,
+     "perfect_accept_iou": 0.8392
+    }
+   },
+   "无门控": {
+    "shift": {
+     "repaired_frac": 0.2001,
+     "damaged_frac": 0.1289,
+     "final_iou": 0.773489,
+     "perfect_accept_iou": 0.7969
+    },
+    "partial": {
+     "repaired_frac": 0.4397,
+     "damaged_frac": 0.256,
+     "final_iou": 0.816759,
+     "perfect_accept_iou": 0.8666
+    },
+    "missing": {
+     "repaired_frac": 0.466,
+     "damaged_frac": 0.3008,
+     "final_iou": 0.806354,
+     "perfect_accept_iou": 0.8669
+    },
+    "mixed": {
+     "repaired_frac": 0.323,
+     "damaged_frac": 0.2467,
+     "final_iou": 0.791458,
+     "perfect_accept_iou": 0.8363
+    }
+   },
+   "TTA4": {
+    "shift": {
+     "repaired_frac": 0.3737,
+     "damaged_frac": 0.3359,
+     "final_iou": 0.771843,
+     "perfect_accept_iou": 0.8375
+    },
+    "partial": {
+     "repaired_frac": 0.6487,
+     "damaged_frac": 0.5084,
+     "final_iou": 0.81714,
+     "perfect_accept_iou": 0.9164
+    },
+    "missing": {
+     "repaired_frac": 0.7172,
+     "damaged_frac": 0.5787,
+     "final_iou": 0.812242,
+     "perfect_accept_iou": 0.9295
+    },
+    "mixed": {
+     "repaired_frac": 0.5397,
+     "damaged_frac": 0.4891,
+     "final_iou": 0.795741,
+     "perfect_accept_iou": 0.8878
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "worker_outcome": "reported:done",
+  "sig_thread": "t_01M86MJY9AEQ6VC4YPT8WGKNH4",
+  "worker": "w_01M86MJY9AAA58821W95AQ15KQ",
+  "remote_root": "/home/sxzx409/roof_prune_profile_20261124",
+  "physical_storage": "/dev/nvme0n1p2 ext4 root; ZHITAI Ti600 2TB",
+  "gpu_used_for_timing": [
+    1
+  ],
+  "dual_gpu_timing": false,
+  "training": false,
+  "probe_input_cases": 20,
+  "geographic_groups": 4,
+  "fp32_bf16_bitwise_checks": "worker_reported_PASS",
+  "formal_results_replaced": false,
+  "full_remote_scripts_received": false,
+  "script_excerpt_and_remote_hashes_received": true,
+  "new_reference_swap_test_run": false,
+  "source_report": "工作站原始汇总回传.txt"
+}

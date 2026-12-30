@@ -1,0 +1,139 @@
+{
+  "scope": "仅分析回传旧roof_next_stage，不是新增edit_accept运行结果；未修改代码、模型或参考",
+  "sources": {
+    "纠错/迁移/ANALYSIS_SUMMARY.md": "9aea97ace4bc8b8fe198c8c7c95e1f4c4ff960c17731b4994f50ea88988d7ff6",
+    "纠错/迁移/manual_test/metrics.json": "66403bc0c2765e6e124f8c5aea303a1e34b83aa9503a379b965589c6ea66f2c1",
+    "纠错/迁移/manual_test/per_case.jsonl": "038e8d0dbb3a86d01c4796548299fa44e24316a3c6f511775a51430501b901fb",
+    "纠错/迁移/public_filtered_diagnose/metrics.json": "7fdc1b10c6610bf14f669849192c1b64a98da76e05a5e7036479dc6bdcf80c8c"
+  },
+  "integrity": {
+    "manual_cases": 80,
+    "integer_aggregate_checks": 1540,
+    "per_case_rounds_checked": 1760,
+    "raw_masks_recomputed": 1,
+    "raw_mask_note": "仅本次完整拿到的gated.tif末轮：676×763，TP7871/FP192/FN18321，坐标和逐图计数一致；其余未在本机原始复算",
+    "public_jsonl_complete_records": 12,
+    "public_jsonl_bad_lines": [
+      13
+    ],
+    "public_metrics_expected_cases": 1440,
+    "partial_npz_zip_invalid": true
+  },
+  "manual_routes": {
+    "input": {
+      "by_mode": {
+        "clean": 1.0,
+        "shift": 0.31544187619444597,
+        "partial": 0.6661209490774821,
+        "missing": 0.4113640780415413,
+        "mixed": 0.4133770199420351
+      },
+      "corrupted_macro": 0.4515759808138761
+    },
+    "single": {
+      "by_mode": {
+        "clean": 0.28740159894863654,
+        "shift": 0.2300674385946498,
+        "partial": 0.3259029342462787,
+        "missing": 0.17672199776079442,
+        "mixed": 0.23701267247193314
+      },
+      "corrupted_macro": 0.242426260768414,
+      "repaired": 472333,
+      "damaged": 2889232,
+      "changed": 3361565,
+      "initial_errors": 895652,
+      "net_error_increase": 2416899
+    },
+    "shadow": {
+      "by_mode": {
+        "clean": 0.09970133039802442,
+        "shift": 0.10434396052488007,
+        "partial": 0.09638610363858476,
+        "missing": 0.0992736685911709,
+        "mixed": 0.10281657456611568
+      },
+      "corrupted_macro": 0.10070507683018787,
+      "repaired": 570929,
+      "damaged": 8781182,
+      "changed": 9352111,
+      "initial_errors": 895652,
+      "net_error_increase": 8210253
+    },
+    "protected": {
+      "by_mode": {
+        "clean": 0.14681430070532653,
+        "shift": 0.1434483427627297,
+        "partial": 0.14042067185413346,
+        "missing": 0.11651092598341786,
+        "mixed": 0.13217696980967392
+      },
+      "corrupted_macro": 0.13313922760248875,
+      "repaired": 518195,
+      "damaged": 6649611,
+      "changed": 7167806,
+      "initial_errors": 895652,
+      "net_error_increase": 6131416
+    },
+    "gated": {
+      "by_mode": {
+        "clean": 0.9534608015552397,
+        "shift": 0.31823939634661663,
+        "partial": 0.668946570128495,
+        "missing": 0.4100606772362498,
+        "mixed": 0.41674560325276444
+      },
+      "corrupted_macro": 0.45349806174103147,
+      "repaired": 19745,
+      "damaged": 26838,
+      "changed": 46583,
+      "initial_errors": 895652,
+      "net_error_increase": 7093
+    },
+    "after_first": {
+      "by_mode": {
+        "clean": 0.29200815657779916,
+        "shift": 0.23423724778597288,
+        "partial": 0.32823486928985385,
+        "missing": 0.1795632485236742,
+        "mixed": 0.24058845560423245
+      },
+      "corrupted_macro": 0.24565595530093334,
+      "repaired": 466118,
+      "damaged": 2799921,
+      "changed": 3266039,
+      "initial_errors": 895652,
+      "net_error_increase": 2333803
+    }
+  },
+  "clean_first": {
+    "target_roof_pixels": 339614,
+    "tp": 328033,
+    "fp": 801761,
+    "fn": 11581,
+    "recall": 0.9658995212211511,
+    "foreground_precision": 0.29034762089372046
+  },
+  "public_shadow_macro": [
+    0.5253768679751536,
+    0.6629073118360985,
+    0.5097121344696225,
+    0.4909751811344222,
+    0.46056754819154355
+  ],
+  "public_clean": [
+    1.0,
+    0.5517080752563973,
+    0.5052714567487376,
+    0.4607185319308915,
+    0.4497184430696761
+  ],
+  "sports_group_in_this_calibration": false,
+  "limitations": [
+    "人工4小区16时相仅2地理组件，不是80独立样本",
+    "人工仅highrise且其他范围为显式背景，与公共屋顶范围不同",
+    "未传回叠图及完整逐轮预测，不量化FP真实建筑占比",
+    "历史96.5来自不同旧模型，当前同一模型域内首轮clean=55.17",
+    "源码含监督停止损失；固定四轮评估未使用停止头，不能等同从未训练"
+  ]
+}

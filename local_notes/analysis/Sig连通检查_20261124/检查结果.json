@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-24",
+  "request_id": "7aa836f5-769d-45b4-ac79-a778c9b337d8",
+  "sig_thread_id": "t_01M85QY6Q1M7ZGRP4KQWKCDQ3B",
+  "sig_thread_title": "3090屋顶项目连通复试",
+  "worker_id": "w_01M85QY6Q1DVYZRHK2YKHCMQB5",
+  "machine": "sxzx409-Z790-D-DDR4",
+  "device_id": "dev_dd91348c1529",
+  "agent": "pi",
+  "mode": "readonly",
+  "message_accepted_http": 202,
+  "cloud_dispatch_reached_connector": true,
+  "worker_state": "broken",
+  "outcome": "start_failed:startup_failed",
+  "exact_error": "[sig] spawn error: spawn pi ENOENT",
+  "commands_executed": false,
+  "possible_causes": [
+    "pi未安装",
+    "已安装但Sig服务PATH找不到pi",
+    "可执行文件的链接或解释器缺失等启动路径问题"
+  ],
+  "not_proven": "不能仅由ENOENT确定整机完全未安装pi；目录缺失检查也不能证明所有安装方式不存在",
+  "readonly_directory_probes": {
+    "/home/sxzx409/.pi/agent": 404,
+    "/home/sxzx409/.local/lib/node_modules/@earendil-works": 404
+  },
+  "model_quota_this_turn": "已成功派发，未重复quota连接测试，不推断所有模型额度恢复",
+  "installation_or_configuration_changes": false,
+  "training_started": false,
+  "next_check_on_3090": "command -v pi; pi --version；若终端可用则核对Sig后台PATH，若未安装则安装后再试"
+}

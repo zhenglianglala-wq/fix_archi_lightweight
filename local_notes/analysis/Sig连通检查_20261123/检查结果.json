@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-23",
+  "authorization": "用户授权通过Sig与训练工作站对话并尝试只读任务；未授权训练/安装/改设置",
+  "origin": "https://sig-88989c54.zhengliang-sig-88989c54.workers.dev",
+  "local": {
+    "sig_version": "0.1.3",
+    "pi_version": "1.5.2",
+    "connector_service_running": true,
+    "browser_control": "两次CUA初始化超时；原因未确定，改用正常密码登录的工作台API；凭证仅在内存"
+  },
+  "remote": {
+    "device_id": "dev_dd91348c1529",
+    "name": "sxzx409-Z790-D-DDR4",
+    "online": true,
+    "advertised_agents": [
+      "pi",
+      "claude-code"
+    ],
+    "registered_repos": [
+      "fix_paper_ply",
+      "sxzx"
+    ],
+    "worker_created": false,
+    "remote_cli_version_checked": false,
+    "project_directory_read_succeeded": true,
+    "project_path": "/run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture",
+    "observed_subdirectories": [
+      "人工标注",
+      "convery",
+      "edit_accept_20261118",
+      "protection_ablation_20261119",
+      "roof_next_stage_20261118"
+    ]
+  },
+  "dispatch": {
+    "accepted_request_id": "d6f2adbe-3bb0-42d8-a913-a737ca24b9f0",
+    "api_http_status": 202,
+    "steward_reply": "模型服务提示请求过于频繁",
+    "model": "zai-coding-cn/glm-5.3-flash",
+    "model_connection_test": {
+      "http_status": 200,
+      "ok": false,
+      "error": "quota"
+    },
+    "worker_count_added": 0
+  },
+  "project_writes_on_remote": false,
+  "training_started": false,
+  "configuration_changed": false,
+  "helper": "tools/sig_connection_probe.py",
+  "helper_contains_secret_values": false
+}

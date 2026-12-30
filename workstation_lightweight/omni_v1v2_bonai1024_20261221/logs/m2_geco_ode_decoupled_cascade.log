@@ -1,0 +1,5 @@
+>>> [m2_geco_ode_decoupled_cascade] variant=m2 params=12.51M (<20M OK) backbone=timm_hrnet_w18_early8ch(w32_sliced:1926/1926,exact:468) device=cuda:0
+[m2_geco_ode_decoupled_cascade ep 1/80] loss=3.3338 cor=76.70% (sh=74.01 pa=77.02 mi=78.79) cln=95.58% aux=67.80% score=0.7902 (1163.1s)
+[m2_geco_ode_decoupled_cascade ep 2/80] loss=2.1685 cor=79.42% (sh=76.11 pa=81.53 mi=80.64) cln=98.62% aux=72.03% score=0.8326 (1191.8s)
+[m2_geco_ode_decoupled_cascade ep 3/80] loss=1.8858 cor=78.66% (sh=76.02 pa=80.03 mi=79.82) cln=99.27% aux=70.29% score=0.8278 (1180.9s)
+[m2_geco_ode_decoupled_cascade ep 4/80] loss=1.7249 cor=79.90% (sh=75.83 pa=82.19 mi=81.67) cln=99.29% aux=72.81% score=0.8377 (1187.0s)

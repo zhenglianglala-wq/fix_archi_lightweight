@@ -1,0 +1,12 @@
+=== [GPU1 3-DATASET DUAL-TIER QUEUE START] 2026年 12月 03日 星期四 11:11:21 CST ===
+>>> [Step 0/6] Eval Legacy V0 on 3 datasets x dual-tier + latency (GPU 1)...
+=== UPDATED 3-DATASET QUEUE SUMMARY === 1 completed
+>>> [TRAIN GPU1 3-DS] v1_lite_neck started at 2026年 12月 03日 星期四 11:57:24 CST
+=== [RESUME GPU1 QUEUE] 2026年 12月 03日 星期四 15:35:58 CST ===
+>>> [RESUME EVAL-ONLY GPU1 3-DS] v1_lite_neck (from best.pt) started at 2026年 12月 03日 星期四 15:35:58 CST
+=== [RESUME GPU1 QUEUE] 2026年 12月 03日 星期四 15:53:44 CST ===
+>>> [RESUME EVAL-ONLY GPU1 3-DS] v1_lite_neck (from best.pt) started at 2026年 12月 03日 星期四 15:53:44 CST
+>>> [RESUME EVAL-ONLY DONE] v1_lite_neck finished at 2026年 12月 03日 星期四 17:46:58 CST
+=== [GPU1 3-DATASET DUAL-TIER QUEUE START] 2026年 12月 03日 星期四 17:46:58 CST ===
+>>> [SKIP DONE] v1_lite_neck
+>>> [TRAIN GPU1 3-DS] v2_lite_vmamba started at 2026年 12月 03日 星期四 17:46:58 CST

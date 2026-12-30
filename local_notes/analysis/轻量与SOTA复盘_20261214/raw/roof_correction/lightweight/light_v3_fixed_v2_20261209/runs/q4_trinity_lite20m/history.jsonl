@@ -1,0 +1,13 @@
+{"epoch": 1, "loss": 5.26238, "val1024_cor_iou": 0.781063, "val1024_clean_iou": 0.904569, "val1024_rgb_iou": 0.533433, "score": 0.776724, "seconds": 1953.8}
+{"epoch": 2, "loss": 4.63602, "val1024_cor_iou": 0.78489, "val1024_clean_iou": 0.918441, "val1024_rgb_iou": 0.530875, "score": 0.789998, "seconds": 1943.9}
+{"epoch": 3, "loss": 4.42154, "val1024_cor_iou": 0.794952, "val1024_clean_iou": 0.949215, "val1024_rgb_iou": 0.534291, "score": 0.820625, "seconds": 1940.7}
+{"epoch": 4, "loss": 4.25377, "val1024_cor_iou": 0.789219, "val1024_clean_iou": 0.913971, "val1024_rgb_iou": 0.549551, "score": 0.789892, "seconds": 1943.3}
+{"epoch": 5, "loss": 4.09221, "val1024_cor_iou": 0.789342, "val1024_clean_iou": 0.91695, "val1024_rgb_iou": 0.5547, "score": 0.792219, "seconds": 1942.1}
+{"epoch": 6, "loss": 4.13549, "val1024_cor_iou": 0.800135, "val1024_clean_iou": 0.919858, "val1024_rgb_iou": 0.558922, "score": 0.802495, "seconds": 1950.4}
+{"epoch": 7, "loss": 4.0434, "val1024_cor_iou": 0.783942, "val1024_clean_iou": 0.88872, "val1024_rgb_iou": 0.572559, "score": 0.766997, "seconds": 1937.8}
+{"epoch": 8, "loss": 3.97366, "val1024_cor_iou": 0.809833, "val1024_clean_iou": 0.953521, "val1024_rgb_iou": 0.564852, "score": 0.835015, "seconds": 1950.1}
+{"epoch": 9, "loss": 3.91687, "val1024_cor_iou": 0.803777, "val1024_clean_iou": 0.932899, "val1024_rgb_iou": 0.564907, "score": 0.815007, "seconds": 1937.5}
+{"epoch": 10, "loss": 3.76992, "val1024_cor_iou": 0.807417, "val1024_clean_iou": 0.937397, "val1024_rgb_iou": 0.575237, "score": 0.821111, "seconds": 1952.2}
+{"epoch": 11, "loss": 3.74984, "val1024_cor_iou": 0.807265, "val1024_clean_iou": 0.940137, "val1024_rgb_iou": 0.580894, "score": 0.823052, "seconds": 1939.9}
+{"epoch": 12, "loss": 3.71475, "val1024_cor_iou": 0.795541, "val1024_clean_iou": 0.936902, "val1024_rgb_iou": 0.582286, "score": 0.811832, "seconds": 1947.2}
+{"epoch": 13, "loss": 3.72993, "val1024_cor_iou": 0.788454, "val1024_clean_iou": 0.917018, "val1024_rgb_iou": 0.568996, "score": 0.791604, "seconds": 1945.7}

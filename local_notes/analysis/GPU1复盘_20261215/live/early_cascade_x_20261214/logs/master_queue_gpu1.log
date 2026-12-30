@@ -1,0 +1,10 @@
+>>> [GPU1 Early-Cascade-X Queue] Waiting for PID 249979 to finish... (2026年 12月 14日 星期一 10:41:32 CST)
+>>> [GPU1 Early-Cascade-X Queue] PID 249979 exited at 2026年 12月 15日 星期二 05:20:27 CST, starting X1-X4 queue!
+>>> [SMOKE] Running GPU1 BF16 smoke check for x1..x4 (2026年 12月 15日 星期二 05:20:27 CST)
+>>> [SMOKE PASS] x1 (2026年 12月 15日 星期二 05:21:00 CST)
+>>> [SMOKE PASS] x2 (2026年 12月 15日 星期二 05:21:13 CST)
+>>> [SMOKE PASS] x3 (2026年 12月 15日 星期二 05:21:24 CST)
+>>> [SMOKE PASS] x4 (2026年 12月 15日 星期二 05:21:33 CST)
+>>> [START x1_early_cascade_crm_hrnet18] bs_1024=4 bs_512=12 (2026年 12月 15日 星期二 05:21:33 CST)
+>>> [DONE x1_early_cascade_crm_hrnet18] (2026年 12月 15日 星期二 13:10:55 CST)
+>>> [START x3_flow_morph_cascade_hrnet18] bs_1024=4 bs_512=12 (2026年 12月 15日 星期二 13:10:55 CST)

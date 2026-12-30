@@ -1,0 +1,7 @@
+工作站只读核验 2026-12-15 16:53:01 CST
+GPU1 89%利用率、18175 MiB；训练 PID 306582 start_ticks 34076381，父进程 3206328 start_ticks 24540083，运行 X3。最新完成第14轮，930.7秒，验证改错83.8277%、clean 98.4795%，未到最终审核。
+X1 第29轮早停，最佳24轮；队列顺序 X1→X3→X4→X2，X3后尚有X4、X2。CRM队列 PID 3238362 start_ticks 24772922 在等待 3206328，其前置 249979 已退出，另有 3237579 待检查；CRM尚未开始。
+X队列启动脚本四个变体均指向 /home/sxzx409/roof_datasets_20261202/prepared_whu_inria_train_eval/whu_inria_train_eval_manifest.json，其SHA256 5e9f765c36daa5ecfd3f4342c572b390f4596ace3e49bdc1f4ccfeb3a2877763。数组长度 whu_train 4701、inria_train 2049、whu_val 300、inria_val 292。文件头逐个检查：Inria训练全部2049影像与2049掩膜均512×512，Inria验证全部292影像与292掩膜均1024×1024。X3 实际命令明确使用该清单；脚本对 X1亦指定该清单，但没有保留X1活进程命令行佐证。train_x.py 对 Inria 训练传 patch_size=1024；具体转换依赖 ImageMaskRoofEpisodes 实现。此训练不满足锁定的Inria原生1024输入协议，相关结果不能视作合规对照。
+X1完成日志：参数11.61M、BONAI审核校准改错84.29%、clean 99.35%，仅日志报告，不能视作合规结果。来源保存于本目录 early_cascade_x_20261214，训练进行时复制的history和日志为时间快照。
+16:53:57 CST：/proc/3237579 不存在，LoveDA 原队列进程已退出；未推断其任务成功或失败。
+已回传依赖加载器 multi_dataset.py。ImageMaskRoofEpisodes 仅在图高或宽大于 patch_size 时裁切；小于1024的512×512 Inria影像和掩膜不做放大或填充，仍以512×512训练。因此 X3 队列的“inria_1024”名称不代表实际输入尺寸。

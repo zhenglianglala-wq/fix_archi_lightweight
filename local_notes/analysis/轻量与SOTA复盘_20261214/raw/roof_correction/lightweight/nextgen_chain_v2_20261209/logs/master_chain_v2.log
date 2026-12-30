@@ -1,0 +1,54 @@
+=== [STAGE A: FIXED LIGHT-V3 Q1–Q4 (WITH VISUAL AUDIT)] 2026年 12月 09日 星期三 16:39:48 CST ===
+>>> [START FIXED-Q q1_raft_corr_align] (q1_raft_corr) 2026年 12月 09日 星期三 16:39:48 CST
+>>> [DONE FIXED-Q q1_raft_corr_align] 2026年 12月 10日 星期四 04:36:46 CST
+>>> [START FIXED-Q q2_hires_geom3d_dual] (q2_hires_geom3d) 2026年 12月 10日 星期四 04:36:46 CST
+>>> [DONE FIXED-Q q2_hires_geom3d_dual] 2026年 12月 10日 星期四 09:03:19 CST
+>>> [START FIXED-Q q3_incontext_query_inst] (q3_incontext_query) 2026年 12月 10日 星期四 09:03:19 CST
+>>> [DONE FIXED-Q q3_incontext_query_inst] 2026年 12月 10日 星期四 19:28:19 CST
+>>> [START FIXED-Q q4_trinity_lite20m] (q4_trinity_20m) 2026年 12月 10日 星期四 19:28:19 CST
+=== [STAGE A: FIXED LIGHT-V3 Q1–Q4 (WITH VISUAL AUDIT)] 2026年 12月 11日 星期五 14:47:42 CST ===
+>>> [SKIP q1_raft_corr_align] final_report.json exists (2026年 12月 11日 星期五 14:47:42 CST)
+>>> [SKIP q2_hires_geom3d_dual] final_report.json exists (2026年 12月 11日 星期五 14:47:42 CST)
+>>> [SKIP q3_incontext_query_inst] final_report.json exists (2026年 12月 11日 星期五 14:47:42 CST)
+>>> [START FIXED-Q q4_trinity_lite20m] (q4_trinity_20m) 2026年 12月 11日 星期五 14:47:42 CST
+>>> [GPU1 Master Chain V2] Waiting for PID 19237 to finish... (2026年 12月 11日 星期五 16:33:59 CST)
+>>> [GPU1 Master Chain V2] PID 19237 exited at 2026年 12月 11日 星期五 19:07:16 CST, starting serialized GPU1 chain!
+=== [STAGE A: FIXED LIGHT-V3 Q1–Q4 (WITH VISUAL AUDIT)] 2026年 12月 11日 星期五 19:07:16 CST ===
+>>> [SKIP q1_raft_corr_align] final_report.json exists (2026年 12月 11日 星期五 19:07:16 CST)
+>>> [DONE FIXED-Q q1_raft_corr_align] 2026年 12月 11日 星期五 19:07:16 CST
+>>> [SKIP q2_hires_geom3d_dual] final_report.json exists (2026年 12月 11日 星期五 19:07:16 CST)
+>>> [DONE FIXED-Q q2_hires_geom3d_dual] 2026年 12月 11日 星期五 19:07:16 CST
+>>> [SKIP q3_incontext_query_inst] final_report.json exists (2026年 12月 11日 星期五 19:07:16 CST)
+>>> [DONE FIXED-Q q3_incontext_query_inst] 2026年 12月 11日 星期五 19:07:16 CST
+>>> [TRY q4_trinity_lite20m] bs_1024=2 eval_bs_1024=2 (2026年 12月 11日 星期五 19:07:16 CST)
+>>> [OOM FALLBACK q4_trinity_lite20m] bs_1024=2 hit OOM, trying next smaller bs... (2026年 12月 11日 星期五 19:44:52 CST)
+>>> [TRY q4_trinity_lite20m] bs_1024=1 eval_bs_1024=1 (2026年 12月 11日 星期五 19:44:55 CST)
+>>> [DONE FIXED-Q q4_trinity_lite20m] 2026年 12月 12日 星期六 04:42:09 CST
+=== [STAGE B: PURE BACKGROUND PEELING SOLO + COMPLETE BGPEEL-V4 (WITH VISUAL AUDIT)] 2026年 12月 12日 星期六 04:42:09 CST ===
+>>> [TRY pure_bgpeel_solo_3ds] bs_1024=4 eval_bs_1024=4 (2026年 12月 12日 星期六 04:42:09 CST)
+>>> [OOM FALLBACK pure_bgpeel_solo_3ds] bs_1024=4 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 05:19:03 CST)
+>>> [TRY pure_bgpeel_solo_3ds] bs_1024=3 eval_bs_1024=4 (2026年 12月 12日 星期六 05:19:06 CST)
+>>> [DONE BGPEEL pure_bgpeel_solo_3ds] 2026年 12月 12日 星期六 08:16:41 CST
+>>> [TRY bgpeel_v4_complete_3ds] bs_1024=4 eval_bs_1024=4 (2026年 12月 12日 星期六 08:16:41 CST)
+>>> [OOM FALLBACK bgpeel_v4_complete_3ds] bs_1024=4 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 08:54:29 CST)
+>>> [TRY bgpeel_v4_complete_3ds] bs_1024=3 eval_bs_1024=4 (2026年 12月 12日 星期六 08:54:32 CST)
+>>> [OOM FALLBACK bgpeel_v4_complete_3ds] bs_1024=3 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 09:34:06 CST)
+>>> [TRY bgpeel_v4_complete_3ds] bs_1024=2 eval_bs_1024=4 (2026年 12月 12日 星期六 09:34:09 CST)
+>>> [OOM FALLBACK bgpeel_v4_complete_3ds] bs_1024=2 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 10:17:08 CST)
+>>> [TRY bgpeel_v4_complete_3ds] bs_1024=1 eval_bs_1024=1 (2026年 12月 12日 星期六 10:17:11 CST)
+>>> [DONE BGPEEL bgpeel_v4_complete_3ds] 2026年 12月 12日 星期六 17:42:04 CST
+=== [STAGE C: NEXT-GEN CROSS-DOMAIN PHYSAERO-MORPHNET (NO VISUAL AUDIT)] 2026年 12月 12日 星期六 17:42:04 CST ===
+>>> [TRY physaero_morph_v1_3ds] bs_1024=4 eval_bs_1024=4 (2026年 12月 12日 星期六 17:42:04 CST)
+>>> [OOM FALLBACK physaero_morph_v1_3ds] bs_1024=4 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 17:42:09 CST)
+>>> [TRY physaero_morph_v1_3ds] bs_1024=3 eval_bs_1024=4 (2026年 12月 12日 星期六 17:42:12 CST)
+>>> [OOM FALLBACK physaero_morph_v1_3ds] bs_1024=3 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 18:25:53 CST)
+>>> [TRY physaero_morph_v1_3ds] bs_1024=2 eval_bs_1024=4 (2026年 12月 12日 星期六 18:25:56 CST)
+>>> [OOM FALLBACK physaero_morph_v1_3ds] bs_1024=2 hit OOM, trying next smaller bs... (2026年 12月 12日 星期六 19:13:45 CST)
+>>> [TRY physaero_morph_v1_3ds] bs_1024=1 eval_bs_1024=1 (2026年 12月 12日 星期六 19:13:48 CST)
+>>> [DONE NEXTGEN-PHYSAERO physaero_morph_v1_3ds] 2026年 12月 13日 星期日 08:23:12 CST
+=== [STAGE D: NON-VMAMBA 4-PARADIGM BREAKOUT HRNET-POLYSDF (NO VISUAL AUDIT)] 2026年 12月 13日 星期日 08:23:12 CST ===
+>>> [TRY breakout_hrnet_polysdf_3ds] bs_1024=4 eval_bs_1024=4 (2026年 12月 13日 星期日 08:23:12 CST)
+>>> [OOM FALLBACK breakout_hrnet_polysdf_3ds] bs_1024=4 hit OOM, trying next smaller bs... (2026年 12月 13日 星期日 08:59:54 CST)
+>>> [TRY breakout_hrnet_polysdf_3ds] bs_1024=3 eval_bs_1024=4 (2026年 12月 13日 星期日 08:59:57 CST)
+>>> [DONE BREAKOUT-HRNET-POLYSDF breakout_hrnet_polysdf_3ds] 2026年 12月 13日 星期日 12:59:37 CST
+=== [GPU1 MASTER CHAIN V2 ALL DONE] 2026年 12月 13日 星期日 12:59:37 CST ===

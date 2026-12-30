@@ -1,0 +1,11 @@
+--- a/纠错/代码/atomic_roof_shift/train_atomic.py
++++ b/纠错/代码/atomic_roof_shift/train_atomic.py
+@@ -65,7 +65,7 @@
+ 
+ def train_batch(model, batch, device, amp):
+     rgb, prior, ref, valid, shift, active, weight = [
+-        batch[key].to(device, non_blocking=True) for key in
++        torch.as_tensor(batch[key], dtype=torch.float32).to(device, non_blocking=True) for key in
+         ("rgb", "initial", "reference", "valid", "shift_target_s4", "shift_active_s4", "shift_weight_s4")
+     ]
+     with amp:

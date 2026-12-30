@@ -1,0 +1,4 @@
+>>> [smoke_m2] variant=m2 params=12.51M (<20M OK) backbone=timm_hrnet_w18_early8ch(w32_sliced:1926/1926,exact:468) device=cuda:0
+[smoke_m2 ep 1/2] loss=4.8079 cor=19.31% (sh=26.50 pa=21.77 mi=4.72) cln=28.21% aux=0.79% score=-0.2079 (1.2s)
+[smoke_m2 ep 2/2] loss=4.4900 cor=35.82% (sh=55.76 pa=43.31 mi=2.02) cln=58.88% aux=2.11% score=0.1696 (0.6s)
+>>> [DONE smoke_m2] params=12.51M best_ep=2 BONAI_dir=23.42%(cln=34.22%) BONAI_cal=62.93%(cln=90.74%) [sh=85.97 pa=58.24 mi=59.63 mx=47.88]

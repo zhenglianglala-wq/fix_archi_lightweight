@@ -1,0 +1,97 @@
+双线数据、训练与评价协议独立审查（2026-12-04）
+
+范围与证据
+- 本地 light_correction / overlock_dino_correction 源码；主控回传的工作站76档运行目录源码、final_report.json、history.jsonl、partition.json。
+- 工作站快照：remote_evidence/lightweight/roof_light_iou76_v1v6_20261203，以及 remote_evidence/accuracy/roof_overlock_dino_mid76_20261203。
+- 未取模型权重、全量逐图预测、原始BONAI缓存，不能宣称重新推理或逐像素复算正式模型成绩。本文结果数值是JSON证据核对。
+- 原训练代码、数据、模型未修改。新增隔离复现：./run_python.sh 纠错/分析/双线深审_20261204/audit_protocol.py。
+- 复现结果：protocol_reproduction.json、remote_protocol_reproduction.json（含报告摘要和SHA256）。合成小图只验证代码路径，不代表真实效果。
+
+一、已确认的重要问题
+
+P1-1：76档中混入85档基线，且两线76档并非同一扰乱输入，不能按当前汇总直接比较架构精度。
+证据：
+1. 轻量76目录的V0 final_report中审核输入屋顶交并比84.6801%，V1/V2为75.2916%；V0来自复制旧报告。
+   运行队列 code/light_correction/run_queue_gpu1.sh 的 Step0 在旧报告存在时直接cp，未核验扰乱版本/参考/输入哈希。
+2. 轻量76 mild_corrupt.py:45-57：shift保留0.63，partial保留0.42，missing保留0.76，mixed保留0.66，位移5..15px。
+   精度76同文件:45-57：shift保留0.60，partial保留0.44，missing保留0.76，mixed保留0.66，位移5..14px。
+   两条线的函数AST摘要不同，精度审核输入75.6500%，轻量75.2916%。不仅均值不同，逐图先验也不同。
+3. 因此V0 84.83%、V1 79.45%、V2 80.49%、E4 80.47%不能排成一张同任务精度榜。
+可执行复现：audit_protocol.py读取7份正式76档报告，生成remote_protocol_reproduction.json，并记录两个扰乱函数摘要。
+处理：冻结一个共享先验库，记录每图参考/有效区/四类先验/种子/事件/哈希；两线及V0只对该库统一重评。V0可保留历史85档，不覆盖。
+
+P1-2：当前76档已完成模型缺少WHU/Inria正式评测，队列汇总还把缺失值填成0。
+证据：
+1. 精度E1-E4 final_report的external_whu_512、external_inria_1024均为null。
+   本地及工作站 code/overlock_dino_correction/run_queue_gpu0.sh 定义WHU_ROOT和INRIA_ROOT，却未传--whu-root/--inria-root。
+   train_overlock_dino.py:697-698两参数默认None，:864/:879条件为假，外评直接跳过。
+2. 轻量76队列不传--multi-data-manifest，V1/V2 final_report只列BONAI；queue_summary.json却把WHU/Inria/三库字段都写成0.0。
+3. 这证明外库成绩缺失，不代表外库性能为0，更不能称这些模型已经完成三库零样本验证。
+可执行复现：audit_protocol.py执行原始argparse语句解析队列实际参数，得到两个root=None；读取正式报告确认null/缺字段。
+处理：明确必需评测数据集，缺清单时失败或记“未评测”，不可用0替代。先统一清单，再仅评估既有权重，无需重训。
+
+P1-3：两线显式--checkpoint可能被同名run目录的best.pt静默覆盖，导致评估对象错误。
+证据：
+- 本地light train_lite.py:797-799先加载args.checkpoint，:857-860又无条件优先run_dir/best.pt；精度train_overlock_dino.py:767-769和:832-835相同。
+- 76工作站快照保留相同控制流。
+- 条件：--eval-only --checkpoint 指定待审权重，同时run_dir已存在另一best.pt。最后实际评估的是后者。
+可执行复现：audit_protocol.py从两个main抽取未经修改的实际加载AST语句，创建两个不同标识的小检查点执行；加载序列都是REQUESTED_WEIGHTS→STALE_BEST_WEIGHTS。
+局限：此为控制流与检查点选择复现，没有执行完整模型前向；未证明本次正式训练结果实际被该路径污染。
+处理：显式checkpoint优先；最终报告写实际解析出的checkpoint绝对路径与SHA256，eval-only不应改写旧config_used/partition。
+
+二、审核结果：校准通过不等于审核达到99%保持底线
+
+以下均为76档BONAI，单位%；正式JSON摘要，未重新推理。
+模型                 输入     纠后     原标注保持    审核99%底线
+轻量V1              75.2916  79.4524   99.0514       达到
+轻量V2              75.2916  80.4897   98.9564       未达到
+精度E1              75.6500  80.0027   98.7270       未达到
+精度E2（新增新建）    75.6500  78.7825   98.7738       未达到
+精度E3（再加中心）    75.6500  79.4805   99.0039       达到
+精度E4（再加原型）    75.6500  80.4656   98.9692       未达到
+
+- 上列各正式报告clean_threshold_met_on_calib都为true，字段只描述校准集；不得理解为审核合格。
+- 达线不等于稳定达线：E3仅高0.0039个百分点，未见多种子/地理组区间，不能把这一微小余量称可靠保证。
+- V0历史85档84.8253%虽略高于输入84.6801%，四类汇总修好5938812、改坏6552238，净增错613426像素。宏平均屋顶交并比与总净错数权重不同，二者可方向不同；不属于算术矛盾，应同时报告。
+- 两条线内部的完成消融可分别分析；跨线直接优劣结论需先统一输入。
+- 最新已完成模型的最弱类别是偏移：轻量V1/V2为76.3742/77.6608%，精度E1/E4为77.5712/78.6205%；对应整栋漏标大多80~81%。不能沿用旧报告把整栋漏标当唯一或最低分瓶颈。
+
+三、已确认的中等问题
+
+P2-1：外库加载器口径不一致，即使补上参数也不能立即对比。
+- 轻量multi_dataset.py:48-62读取WHU val，最多300；:65-117将Inria每城1..5号图切16个候选后抽300；binary_to_instances(:25-28)用8邻域。
+- 精度datasets_multi.py:177附近读取WHU test默认200；Inria每大图4个象限块最多100；:约260 cc_label默认4邻域。
+- 两者模式扰乱种子、前景阈值也不同。执行audit_protocol.py，真实调用两加载器：一条读取only_val.png、一条only_test.png；同一个对角相接二块掩膜被拆为1和2个“实例”。
+- 当前精度外评未接通，不能说已读取WHU官方test；这里只是启用此代码后的行为。
+- 建议统一复用用户给出的WHU/Inria共享manifest；二值连通域应称“连通组件”，不能冒称BONAI那样的真实逐栋实例。密集接触屋顶会成组删除/偏移。
+
+P2-2：轻量外库预处理在ExFAT读取系统元数据时报错。
+- multi_dataset.py:50直接glob('*.png')，未过滤._*，:72的*.tif同样未过滤。
+- 本次真实合成fixture写入ExFAT自动产生._only_val.png，原prepare_whu_inria立即PIL.UnidentifiedImageError；原失败信息保存在protocol_reproduction.json。
+- 后续口径复现只在测试进程临时过滤元数据，未修改生产实现。预处理代码枚举需显式排除._*与.DS_Store。
+
+P2-3：报告缺失逐图计数与不确定性，无法审查模块是否只改善少数大目标。
+- evaluate_loader只累计四模式的全库tp/fp/fn等，final_report不落盘逐图输出/地理组计数/扰乱事件。
+- 当前口径是“每模式先按像素汇总得到屋顶交并比，再对4模式等权平均”，不是“每图交并比均值”；三库宏平均又对库等权。
+- 这些统计口径本身可以使用，但需命名明确，并保存逐图计数用于地理组配对bootstrap、城市/屋顶面积分层和失败来源追溯。
+
+四、方法与证据风险（不当作已确认代码错误）
+
+1. 训练分布并非跨线完全匹配：轻量默认25%未改坏、75%轻中度；精度20%/80%，精度用100槽轮转，轻量随机抽样。加之预训练监督不同，现有差异不能单归因于主干。
+2. “76/85档”只表示实现参数和某个总体输入均值，不保证每图处于同档。强制至少改一栋使单栋missing样本输入交并比必为0；可执行复现已确认。应保存每图输入难度分位数、面积/实例数分层，并区分真实历史错标与合成扰乱。
+3. 两线训练均prepare_partition(...verify=False)：仍核验2412/588数量和地理组分离，但跳过verify_cache。不能据当前代码证明实际缓存哈希/roof_coco_source_policy/有效区来源；需收取manifest、policy及数组哈希证据。未发现已混footprint的直接证据。
+4. 已收partition 24校准组/25审核组摘要一致，符合既有分组。该验证/审核已反复观察，不应称新的独立测试。尚未取得官方BONAI test性能。
+5. 精度网格先按单轮选Top6再二轮复核（train_overlock_dino.py:323-338），不是18/36候选的二轮穷举。可能漏掉单轮靠后、二轮更好的规则；若两线比较校准能力，应固定相同预算并记录筛选名单。
+6. benchmark使用随机RGB/随机先验、固定1/2轮、提前停止阈值0，测的是GPU驻留合成张量模型计算时延，非读盘/预处理/真实早停总体延迟。同步和预热存在，未发现简单异步计时错误。RTX3090真实性和双卡同时负载影响仍需设备日志验证。
+7. 当前运行目录源码快照没有证明它在各checkpoint训练时已锁定相同内容；应每次运行生成不可变source_snapshot并把代码/权重/参考/扰乱清单摘要写入模型与报告。
+
+补查：O2实例中心监督与无效区
+- 本地标准缓存生成器iterative_correction/prepare.py:58-60从roof_coco_source_policy读取参考；:78-86逐COCO annotation分配独立ID，:98把instances与valid写入缓存。训练DualTierRoofEpisodes直接读取instances，compute_instance_center_target按ID计算逐实例EDT，未先转二值连通域。因此代码约定下，BONAI中心目标确实来自公开实例，不应把它与外库连通组件混为一谈。
+- 屋顶多边形重叠时instances[mask]=count让后者覆盖重叠像素，且中心目标在裁片后重归一化；这属于栅格目标近似，不等于保留完整多边形实例集合。真实远端缓存是否由该版本生成仍需manifest/数组摘要核验。
+- iterative_correction/evaluation.py:28-43的修好/改坏/修改计数均限制valid；roof_segmentation/metrics.py:123-136先把无效区外扩3px从safe剔除，再算2px边界匹配。本次隔离测试仅翻转无效区，所有像素与边界计数字典完全不变，通过。此验证不替代真实缓存有效区审计。
+
+五、最优先实验顺序
+1. 先修复评估checkpoint选择、缺失数据集与基线误复用，冻结共享逐图先验库，只重评既有模型。
+2. 轻量保留V1为达到保持底线的对照，V2作为速度/纠错收益候选；精度保留E3达线对照、E4原型候选。未经同库核验不跨线排名。
+3. 对漏标模块增加真实“被删目标恢复率/被删屋顶实例召回”和“新补区域修改精确率”，并按离已有标注的距离分层。当前missing总交并比混有大量未删屋顶，不能充分检验新建发现。
+4. 单模块通过后再验证跨库；外库标注先核验是否roof或footprint。不同库的建筑轮廓不能自动统称严格同口径屋顶参考。

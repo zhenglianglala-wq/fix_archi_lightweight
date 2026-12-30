@@ -1,0 +1,11 @@
+{"stage": "stage1_proposal", "epoch": 1, "train_samples": 2, "train_loss": 2.23136, "corrupted_iou": 0.722368, "clean_iou": 0.917538, "rgb_only_iou": 0.103663, "selection_score": 0.819953, "elapsed_sec": 2.14}
+{"stage": "stage1_proposal", "epoch": 2, "train_samples": 2, "train_loss": 2.22978, "corrupted_iou": 0.726472, "clean_iou": 0.921895, "rgb_only_iou": 0.067698, "selection_score": 0.824184, "elapsed_sec": 1.38}
+{"stage": "stage1_proposal", "epoch": 3, "train_samples": 2, "train_loss": 2.27258, "corrupted_iou": 0.720824, "clean_iou": 0.910747, "rgb_only_iou": 0.093147, "selection_score": 0.815785, "elapsed_sec": 1.39}
+{"stage": "stage1_proposal", "epoch": 4, "train_samples": 2, "train_loss": 2.01817, "corrupted_iou": 0.701441, "clean_iou": 0.882195, "rgb_only_iou": 0.179521, "selection_score": 0.791818, "elapsed_sec": 1.4}
+{"stage": "stage1_proposal", "epoch": 5, "train_samples": 2, "train_loss": 2.026, "corrupted_iou": 0.693426, "clean_iou": 0.866962, "rgb_only_iou": 0.218622, "selection_score": 0.780194, "elapsed_sec": 1.43}
+{"stage": "stage2_accept", "epoch": 1, "train_samples": 2, "train_loss": 1.31847, "corrupted_iou": 0.77845, "clean_iou": 0.9965, "rgb_only_iou": 0.067698, "selection_score": 0.887475, "elapsed_sec": 1.28}
+{"stage": "stage2_accept", "epoch": 2, "train_samples": 2, "train_loss": 1.2931, "corrupted_iou": 0.778513, "clean_iou": 0.996527, "rgb_only_iou": 0.067698, "selection_score": 0.88752, "elapsed_sec": 1.31}
+{"stage": "stage2_accept", "epoch": 3, "train_samples": 2, "train_loss": 1.276, "corrupted_iou": 0.778557, "clean_iou": 0.996568, "rgb_only_iou": 0.067698, "selection_score": 0.887563, "elapsed_sec": 1.32}
+{"stage": "stage2_accept", "epoch": 4, "train_samples": 2, "train_loss": 1.31319, "corrupted_iou": 0.778618, "clean_iou": 0.996664, "rgb_only_iou": 0.067698, "selection_score": 0.887641, "elapsed_sec": 1.35}
+{"stage": "stage2_accept", "epoch": 5, "train_samples": 2, "train_loss": 1.28032, "corrupted_iou": 0.778661, "clean_iou": 0.996692, "rgb_only_iou": 0.067698, "selection_score": 0.887677, "elapsed_sec": 1.31}
+{"stage": "stage2_accept", "epoch": 6, "train_samples": 2, "train_loss": 1.28954, "corrupted_iou": 0.778661, "clean_iou": 0.99676, "rgb_only_iou": 0.067698, "selection_score": 0.88771, "elapsed_sec": 1.31}

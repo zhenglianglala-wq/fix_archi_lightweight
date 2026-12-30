@@ -1,0 +1,3070 @@
+{
+  "snapshot_checked_at_utc": "2026-12-04T08:41:39.880607+00:00",
+  "scope": "Copied files; report values are not newly recomputed predictions. Source snapshot is current filesystem content, not proof of checkpoint training-time content.",
+  "files": [
+    {
+      "path": "accuracy/roof_overlock_dino_20261203/runs/e1_overlock_dino/config_used.json",
+      "bytes": 1500,
+      "sha256": "4bdd326192c957fec7871ed334b5ed4adb4827e3fc0de368bbf606e3e7e03548"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_20261203/runs/e1_overlock_dino/history.jsonl",
+      "bytes": 4602,
+      "sha256": "bb81d4f5c1a8e4c38c3bdaa9a5fa2875bf7ca616c3ad063966f605c65db6c3f5"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_20261203/runs/e1_overlock_dino/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/__init__.py",
+      "bytes": 357,
+      "sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/check_gpu1_progress.sh",
+      "bytes": 1156,
+      "sha256": "90466218a8575c0b295f2546665238d09a4e7524b99fd15932aca6bea81cc441"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v1_lite_neck.json",
+      "bytes": 1341,
+      "sha256": "ea930d232e7efb89f5c6df73c6490f6dc07f805f7dc092defdd42a1f814efc11"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v2_lite_vmamba.json",
+      "bytes": 1389,
+      "sha256": "bb8f1da2e2b33f90276072b23dce9073eabf2e91b1d53be82c629e3dd10c8a7f"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v3_dual_shift.json",
+      "bytes": 1388,
+      "sha256": "bdcb647b88f484c19f60c5a5bb05d57f5bac3ea69115758ed30d726355863aa3"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v4_plus_o1.json",
+      "bytes": 1387,
+      "sha256": "b24f07d973b4beb66aca670be5d333ba3827bd880c8c7f6251516e3a3fa3d483"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v5_plus_o2fg.json",
+      "bytes": 1386,
+      "sha256": "b86adfd6a1738e79f6b35f01bf410a4a48d1257b55d03fc78d8863601e48321d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v6_plus_o3.json",
+      "bytes": 1385,
+      "sha256": "9f101bc7271812ed46c019e543fc891c7fc9beeb75147120fe8defaa3f963d77"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/lite_vmamba.py",
+      "bytes": 23207,
+      "sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/losses.py",
+      "bytes": 10984,
+      "sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/mild_corrupt.py",
+      "bytes": 11319,
+      "sha256": "6b7550c8dd1fdfacee5f5ffcec7b48fb4818c7c434a93f69535d32f95ce57851"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/model.py",
+      "bytes": 20055,
+      "sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/modules.py",
+      "bytes": 24941,
+      "sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/multi_dataset.py",
+      "bytes": 14754,
+      "sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/run_queue_gpu1.sh",
+      "bytes": 5812,
+      "sha256": "4c311ebcff9aac6389dd3b931d3aab65fbe62f88566fa4e6e0b98dd3012cef24"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/tests/test_light_correction.py",
+      "bytes": 9074,
+      "sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/train_lite.py",
+      "bytes": 38709,
+      "sha256": "a871de0532ceb142206a30ce34636ef0bd1cd388ca3f335f95e91fd962410cc8"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/__init__.py",
+      "bytes": 97,
+      "sha256": "74813d0235a57cac1f3b9f48a83d5afcf9f83f6f86391842996c1a17902e406b"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/check_gpu0_progress.sh",
+      "bytes": 4092,
+      "sha256": "964b8273bde5b3bd46912b33c95a3dce1b5f6dc79048503a16251e6507efc996"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e1_overlock_dino.json",
+      "bytes": 1500,
+      "sha256": "c0103f9030fe41867cc7e91ac8649bbd73fb10913b989231dfdee2b5a42e6f1a"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e2_o1_birth.json",
+      "bytes": 1499,
+      "sha256": "1b0c79b125bf912904cdcee86926696063dece3a39770c49a546f1d815001596"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e3_o2_center.json",
+      "bytes": 1498,
+      "sha256": "5c50a9f934e85fdb120b4788b196123eb26b26ec399ca86396e49f3b9ab67a9f"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e4_o3_proto.json",
+      "bytes": 1497,
+      "sha256": "4cf330f903be65dc271c5e8c7d96f546062ec263ea888295bc795bc307fd7da5"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e5_h1_detail.json",
+      "bytes": 1496,
+      "sha256": "79e2dfe8858510a1cd30de076c6b2956ee89f577ade2e5a55172e14d64a57265"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e6_o4_accept.json",
+      "bytes": 1520,
+      "sha256": "c0f81f3dd4ee8c1d86c163dc10dccc50d09c7848b7dc2d40dc0db113a6446d5e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/datasets_multi.py",
+      "bytes": 11382,
+      "sha256": "43ae52285640af511c78328ffc52a2cf036bd9b640362416cda4e61a8b569529"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/dinov3_vits16.py",
+      "bytes": 11606,
+      "sha256": "49fab1b756e37005c6da3b692894a5af7e4db5f738919ad3d3642bd12df4bd17"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/losses.py",
+      "bytes": 8855,
+      "sha256": "5c9905795c61d9a2de00deff012cfc4546b8a9af049e65f505064d6884a07944"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/model.py",
+      "bytes": 25276,
+      "sha256": "edbf2998835c135d3adff7e78fc45fd9910fffaab116beed4f2ff064a0563186"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/modules.py",
+      "bytes": 15380,
+      "sha256": "5dad825a3ef2c6f52d317e17470dcdcf4557fee343b15f432a92115d6c59db6e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/run_queue_gpu0.sh",
+      "bytes": 2784,
+      "sha256": "ee8f4fbdbb4f21cd600da26ccf75674583bb389ddea2eab3d085e2697091ccf2"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/tests/test_overlock_dino.py",
+      "bytes": 14524,
+      "sha256": "ce57ba50716b758e9225728933e8d45fd7d018739533e034685c571443311f6d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/train_overlock_dino.py",
+      "bytes": 38261,
+      "sha256": "9ba57bb3d2fd081b60d90ec9917f1a265fa5a8e0d7d93fc90a59dadaab7b0b98"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/__init__.py",
+      "bytes": 592,
+      "sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/backbones.py",
+      "bytes": 7844,
+      "sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/b1_overlock_t_w2e2.json",
+      "bytes": 1301,
+      "sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/b2_vmamba_t_w2e2.json",
+      "bytes": 1299,
+      "sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/dual3090.json",
+      "bytes": 671,
+      "sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp1_r18_logit_base.json",
+      "bytes": 988,
+      "sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp2_r18_warp_boundary.json",
+      "bytes": 988,
+      "sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp3_r50_logit_fpn.json",
+      "bytes": 989,
+      "sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp4_mitb2_warp_boundary.json",
+      "bytes": 985,
+      "sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m0_r18_base.json",
+      "bytes": 1072,
+      "sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m1_r18_warp.json",
+      "bytes": 1072,
+      "sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m2_r18_aspp.json",
+      "bytes": 1071,
+      "sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m3_r18_highfreq_boundary.json",
+      "bytes": 1071,
+      "sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m4_r18_conflict_attn.json",
+      "bytes": 1071,
+      "sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e1_m4_aspp.json",
+      "bytes": 1158,
+      "sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e2_m4_missing_tversky.json",
+      "bytes": 1238,
+      "sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e3_m4_multiscale_1024ft.json",
+      "bytes": 1190,
+      "sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e4_m4_full_combo.json",
+      "bytes": 1268,
+      "sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e5_m4_tversky_ms_1024ft.json",
+      "bytes": 1269,
+      "sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e6_m4_tversky_mildedge_1024ft.json",
+      "bytes": 1269,
+      "sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/losses.py",
+      "bytes": 11124,
+      "sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/model.py",
+      "bytes": 28252,
+      "sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/rollout.py",
+      "bytes": 4988,
+      "sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_dual3090.sh",
+      "bytes": 983,
+      "sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_m4_wave2_gpu0.sh",
+      "bytes": 1717,
+      "sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_m4_wave2_gpu1.sh",
+      "bytes": 3549,
+      "sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_queue_gpu1.sh",
+      "bytes": 3295,
+      "sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_r18_modules_gpu1.sh",
+      "bytes": 3541,
+      "sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/tests/test_unified_correction.py",
+      "bytes": 5565,
+      "sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/train.py",
+      "bytes": 33441,
+      "sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/config_used.json",
+      "bytes": 1500,
+      "sha256": "c0103f9030fe41867cc7e91ac8649bbd73fb10913b989231dfdee2b5a42e6f1a"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/final_report.json",
+      "bytes": 10114,
+      "sha256": "33792e7f943885a031d8bfb9aaff4b0a3a66dc141c131bb724e89e92a73ad04d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/history.jsonl",
+      "bytes": 5654,
+      "sha256": "819e0b675232dc267e613c757bf2af0121060f62066acbe367580b274282498c"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/config_used.json",
+      "bytes": 1499,
+      "sha256": "1b0c79b125bf912904cdcee86926696063dece3a39770c49a546f1d815001596"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/final_report.json",
+      "bytes": 10085,
+      "sha256": "6b54947330f0ac7307cc10602e8e0e8eb3bf43671500fb2b52b608caaa26bbb6"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/history.jsonl",
+      "bytes": 3767,
+      "sha256": "737a69ecf86dd6c4413c9b5391e2d15384b3c8ceeb556325d490f35c856497e7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/config_used.json",
+      "bytes": 1498,
+      "sha256": "5c50a9f934e85fdb120b4788b196123eb26b26ec399ca86396e49f3b9ab67a9f"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/final_report.json",
+      "bytes": 10095,
+      "sha256": "1569b5d0d04320af60ebd6050c9c1cf2d928039661ad73c95f9d46991bf01cf9"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/history.jsonl",
+      "bytes": 4403,
+      "sha256": "668c43f4b5c293098a3deeea6e7b79ccbf58415ceaf9d41863e889fbc079e237"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/config_used.json",
+      "bytes": 1497,
+      "sha256": "4cf330f903be65dc271c5e8c7d96f546062ec263ea888295bc795bc307fd7da5"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/final_report.json",
+      "bytes": 10100,
+      "sha256": "bb88e769538d0f6d40c57c599eaf80d001465c1685d8ef6a99e5b90d519bbfc5"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/history.jsonl",
+      "bytes": 5667,
+      "sha256": "bf943a76092ae1c03c70832b2e913284b4fa9280cf0ca88e31e579bdcec6d3ed"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e5_h1_detail/config_used.json",
+      "bytes": 1496,
+      "sha256": "79e2dfe8858510a1cd30de076c6b2956ee89f577ade2e5a55172e14d64a57265"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e5_h1_detail/history.jsonl",
+      "bytes": 5358,
+      "sha256": "215462dcc5bf2132926a2eb59a5231c831652c5cd7bb1d22def003b28e12ce4d"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e5_h1_detail/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mild85_20261203/runs/e1_overlock_dino/config_used.json",
+      "bytes": 1500,
+      "sha256": "eac151ccd0e74dac555a372e139dfe57a9577a43ea5268b11b31166b8d52c42c"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mild85_20261203/runs/e1_overlock_dino/history.jsonl",
+      "bytes": 3769,
+      "sha256": "00b34351c80da15dee5110c539aee2c92fd333aa53821ad40e5695e932f43c67"
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mild85_20261203/runs/e1_overlock_dino/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/__init__.py",
+      "bytes": 357,
+      "sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/check_gpu1_progress.sh",
+      "bytes": 1156,
+      "sha256": "4915cba4e98205f3c6d86ee0a473496191acd4caddc081c65a38a80c7f07548c"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v1_lite_neck.json",
+      "bytes": 1389,
+      "sha256": "6644dc176819c50a024d2e2c56d1d3f7dbc0e933d2f5afad9fe06a2fb2aa332e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v2_lite_vmamba.json",
+      "bytes": 1389,
+      "sha256": "3cfde623687e3b5215da84e21acf502daab9a301dc34f0eee0e601db53424571"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v3_dual_shift.json",
+      "bytes": 1388,
+      "sha256": "1b54264e1f6ee0b8268333940e4be9f50b4dc6d409b8171854e17a61025d8f38"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v4_plus_o1.json",
+      "bytes": 1387,
+      "sha256": "cf744c8b95bfaab51c0b0fc7f38f8916cbb748e0d4268b25e0733c25906ff456"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v5_plus_o2fg.json",
+      "bytes": 1386,
+      "sha256": "a2c57a9f350a1ebdf4c56230e10d9bffcbd9d94e28ecdb593d8f3a85d8ada2c5"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v6_plus_o3.json",
+      "bytes": 1385,
+      "sha256": "b597bb837ae3c2bad579cdccb8623dd1e8c64ab3ca98972b1d814a50c7a0dafd"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/lite_vmamba.py",
+      "bytes": 23207,
+      "sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/losses.py",
+      "bytes": 10984,
+      "sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/mild_corrupt.py",
+      "bytes": 11319,
+      "sha256": "e559699d00e1c017810e4b2c2a1d2d2a8dd8ef0a87344c4eec8e4517edddd567"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/model.py",
+      "bytes": 20055,
+      "sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/modules.py",
+      "bytes": 24941,
+      "sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/multi_dataset.py",
+      "bytes": 14754,
+      "sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/run_queue_gpu1.sh",
+      "bytes": 6100,
+      "sha256": "001da5649b4b31d05ab60d901df79d9c9bd330f2bc93d8e32ef8333142972342"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/tests/test_light_correction.py",
+      "bytes": 9074,
+      "sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/train_lite.py",
+      "bytes": 41936,
+      "sha256": "a396d45b9f227cfe3bdb83552e3f8e9078a88b9f735d849dc7a89e318d00412a"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/__init__.py",
+      "bytes": 592,
+      "sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/backbones.py",
+      "bytes": 7844,
+      "sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/b1_overlock_t_w2e2.json",
+      "bytes": 1301,
+      "sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/b2_vmamba_t_w2e2.json",
+      "bytes": 1299,
+      "sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/dual3090.json",
+      "bytes": 671,
+      "sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp1_r18_logit_base.json",
+      "bytes": 988,
+      "sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp2_r18_warp_boundary.json",
+      "bytes": 988,
+      "sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp3_r50_logit_fpn.json",
+      "bytes": 989,
+      "sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp4_mitb2_warp_boundary.json",
+      "bytes": 985,
+      "sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m0_r18_base.json",
+      "bytes": 1072,
+      "sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m1_r18_warp.json",
+      "bytes": 1072,
+      "sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m2_r18_aspp.json",
+      "bytes": 1071,
+      "sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m3_r18_highfreq_boundary.json",
+      "bytes": 1071,
+      "sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m4_r18_conflict_attn.json",
+      "bytes": 1071,
+      "sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e1_m4_aspp.json",
+      "bytes": 1158,
+      "sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e2_m4_missing_tversky.json",
+      "bytes": 1238,
+      "sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e3_m4_multiscale_1024ft.json",
+      "bytes": 1190,
+      "sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e4_m4_full_combo.json",
+      "bytes": 1268,
+      "sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e5_m4_tversky_ms_1024ft.json",
+      "bytes": 1269,
+      "sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e6_m4_tversky_mildedge_1024ft.json",
+      "bytes": 1269,
+      "sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/losses.py",
+      "bytes": 11124,
+      "sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/model.py",
+      "bytes": 28252,
+      "sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/rollout.py",
+      "bytes": 4988,
+      "sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_dual3090.sh",
+      "bytes": 983,
+      "sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_m4_wave2_gpu0.sh",
+      "bytes": 1717,
+      "sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_m4_wave2_gpu1.sh",
+      "bytes": 3549,
+      "sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_queue_gpu1.sh",
+      "bytes": 3295,
+      "sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_r18_modules_gpu1.sh",
+      "bytes": 3541,
+      "sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/tests/test_unified_correction.py",
+      "bytes": 5565,
+      "sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/train.py",
+      "bytes": 33441,
+      "sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/queue_summary.json",
+      "bytes": 1665,
+      "sha256": "a49dc4e419a77f0d6f5b475f1f72f7b1777cf2856146029008b0dfdca6922cdd"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "bytes": 26594,
+      "sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/config_used.json",
+      "bytes": 1389,
+      "sha256": "6644dc176819c50a024d2e2c56d1d3f7dbc0e933d2f5afad9fe06a2fb2aa332e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "bytes": 11861,
+      "sha256": "8b13d76cada2668b67a7da324237701222e5ffe8ee462d421e720a2e7896a5ae"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/history.jsonl",
+      "bytes": 4277,
+      "sha256": "673e26999d10bfd61ed070227295494df88af64346a4f709364ff1ea34a5284a"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/config_used.json",
+      "bytes": 1389,
+      "sha256": "3cfde623687e3b5215da84e21acf502daab9a301dc34f0eee0e601db53424571"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/final_report.json",
+      "bytes": 11883,
+      "sha256": "280b77685718cc7c6aec614125abfd86500da4caf5e61195308f81b0355d5d7e"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/history.jsonl",
+      "bytes": 5787,
+      "sha256": "e7336b19f1820685371986ee5137f8490084f2efed42c05f82bd9737826c42a6"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v3_dual_shift/config_used.json",
+      "bytes": 1388,
+      "sha256": "1b54264e1f6ee0b8268333940e4be9f50b4dc6d409b8171854e17a61025d8f38"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v3_dual_shift/history.jsonl",
+      "bytes": 5574,
+      "sha256": "711fc34f7bf60d6f9236fd26cda16283236108431947ccfd6943d6dfbc49e6af"
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v3_dual_shift/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/config_used.json",
+      "bytes": 1385,
+      "sha256": "9f101bc7271812ed46c019e543fc891c7fc9beeb75147120fe8defaa3f963d77"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/final_report.json",
+      "bytes": 20261,
+      "sha256": "121f71bc9f8a67fe63e1e133335b153a5e289e46c6603b751bb8dd2dc0b7c8cf"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/history.jsonl",
+      "bytes": 2286,
+      "sha256": "f05e4ffc83f7ab453769211cff99921a182795ea4a8d8760a769c673c5ff1b1f"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/partition.json",
+      "bytes": 253,
+      "sha256": "f0ec02560f29c4eee9b7e93e20169b564abd57841a48286ead94013d30a3e252"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "bytes": 26594,
+      "sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/v1_lite_neck/config_used.json",
+      "bytes": 1341,
+      "sha256": "ea930d232e7efb89f5c6df73c6490f6dc07f805f7dc092defdd42a1f814efc11"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/v1_lite_neck/history.jsonl",
+      "bytes": 3210,
+      "sha256": "aae590e6ad54aeea17f42aeee87d4914f94f3c69c34dde20fe7f4f02bb2a7462"
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/v1_lite_neck/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/config_used.json",
+      "bytes": 1336,
+      "sha256": "dca5d525bcf19a3a600af7fa4fdefbcb26c1128ff4582e91bda0ba89aa67402b"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "bytes": 33165,
+      "sha256": "af6dd25c98133ec7505d193795db19245a72971e0c4c652657f2b2c93463fd46"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/history.jsonl",
+      "bytes": 417,
+      "sha256": "bd470af3d507b9d061870a475409d05d317aa7ac63ec1a9b1d4c10326c35070d"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/partition.json",
+      "bytes": 253,
+      "sha256": "f0ec02560f29c4eee9b7e93e20169b564abd57841a48286ead94013d30a3e252"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/config_used.json",
+      "bytes": 1340,
+      "sha256": "7fdb7a0ab0a3b50087156e65aa7fae6dfea0c84e707d28d49b47ed36f88657ca"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "bytes": 14928,
+      "sha256": "22203cf6c4daeda93d1dd81b4e4fa1eccc810dbedab45240c820e7195dae7bb3"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/history.jsonl",
+      "bytes": 368,
+      "sha256": "296bf38820a5e7ce4a37ae977c543d99674fa3097ce49b0581a28ed35fb4afce"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/partition.json",
+      "bytes": 253,
+      "sha256": "f0ec02560f29c4eee9b7e93e20169b564abd57841a48286ead94013d30a3e252"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/config_used.json",
+      "bytes": 1336,
+      "sha256": "116d213cd72babbf7ddcf72bc9bd6cedb1666f12c11efbe8da742f1e57075631"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "bytes": 15659,
+      "sha256": "186ad2640fb48f200c4dbb460b2e70fb2318ae68afbd7082ddaa8842d4e4fc0e"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/history.jsonl",
+      "bytes": 378,
+      "sha256": "4b9b9425e4d272b78d79749b0aae6edc3a4a9d53c9cc3b682739e41a7e5295f5"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/partition.json",
+      "bytes": 253,
+      "sha256": "f0ec02560f29c4eee9b7e93e20169b564abd57841a48286ead94013d30a3e252"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "bytes": 26594,
+      "sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "bytes": 8943,
+      "sha256": "8d3aa65813166b129941da465de450847719542bc3b7d275fe493988ac460d04"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/config_used.json",
+      "bytes": 1341,
+      "sha256": "ea930d232e7efb89f5c6df73c6490f6dc07f805f7dc092defdd42a1f814efc11"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "bytes": 33863,
+      "sha256": "b71e5db0b08e820f7573262f35ad5419faccf355e1c4ba566a01fdc16e34fe5b"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/history.jsonl",
+      "bytes": 3638,
+      "sha256": "3f54a361d4feded839bae0e74b07a72aaa5f9e24515837ae3e31af0c60603899"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v2_lite_vmamba/config_used.json",
+      "bytes": 1389,
+      "sha256": "bb8f1da2e2b33f90276072b23dce9073eabf2e91b1d53be82c629e3dd10c8a7f"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v2_lite_vmamba/history.jsonl",
+      "bytes": 3009,
+      "sha256": "62133e52154e82d6875079b8f3e8a5396ccf154566827f689c9614b9c4c2ba2b"
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v2_lite_vmamba/partition.json",
+      "bytes": 1415,
+      "sha256": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7"
+    }
+  ],
+  "remote_hash_comparison": [
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/__init__.py",
+      "local_sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e",
+      "remote_sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/check_gpu1_progress.sh",
+      "local_sha256": "90466218a8575c0b295f2546665238d09a4e7524b99fd15932aca6bea81cc441",
+      "remote_sha256": "90466218a8575c0b295f2546665238d09a4e7524b99fd15932aca6bea81cc441",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v1_lite_neck.json",
+      "local_sha256": "ea930d232e7efb89f5c6df73c6490f6dc07f805f7dc092defdd42a1f814efc11",
+      "remote_sha256": "ea930d232e7efb89f5c6df73c6490f6dc07f805f7dc092defdd42a1f814efc11",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v2_lite_vmamba.json",
+      "local_sha256": "bb8f1da2e2b33f90276072b23dce9073eabf2e91b1d53be82c629e3dd10c8a7f",
+      "remote_sha256": "bb8f1da2e2b33f90276072b23dce9073eabf2e91b1d53be82c629e3dd10c8a7f",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v3_dual_shift.json",
+      "local_sha256": "bdcb647b88f484c19f60c5a5bb05d57f5bac3ea69115758ed30d726355863aa3",
+      "remote_sha256": "bdcb647b88f484c19f60c5a5bb05d57f5bac3ea69115758ed30d726355863aa3",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v4_plus_o1.json",
+      "local_sha256": "b24f07d973b4beb66aca670be5d333ba3827bd880c8c7f6251516e3a3fa3d483",
+      "remote_sha256": "b24f07d973b4beb66aca670be5d333ba3827bd880c8c7f6251516e3a3fa3d483",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v5_plus_o2fg.json",
+      "local_sha256": "b86adfd6a1738e79f6b35f01bf410a4a48d1257b55d03fc78d8863601e48321d",
+      "remote_sha256": "b86adfd6a1738e79f6b35f01bf410a4a48d1257b55d03fc78d8863601e48321d",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/configs/v6_plus_o3.json",
+      "local_sha256": "9f101bc7271812ed46c019e543fc891c7fc9beeb75147120fe8defaa3f963d77",
+      "remote_sha256": "9f101bc7271812ed46c019e543fc891c7fc9beeb75147120fe8defaa3f963d77",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/lite_vmamba.py",
+      "local_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+      "remote_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/losses.py",
+      "local_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+      "remote_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/mild_corrupt.py",
+      "local_sha256": "6b7550c8dd1fdfacee5f5ffcec7b48fb4818c7c434a93f69535d32f95ce57851",
+      "remote_sha256": "6b7550c8dd1fdfacee5f5ffcec7b48fb4818c7c434a93f69535d32f95ce57851",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/model.py",
+      "local_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+      "remote_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/modules.py",
+      "local_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+      "remote_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/multi_dataset.py",
+      "local_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+      "remote_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/run_queue_gpu1.sh",
+      "local_sha256": "4c311ebcff9aac6389dd3b931d3aab65fbe62f88566fa4e6e0b98dd3012cef24",
+      "remote_sha256": "4c311ebcff9aac6389dd3b931d3aab65fbe62f88566fa4e6e0b98dd3012cef24",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/tests/test_light_correction.py",
+      "local_sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9",
+      "remote_sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/light_correction/train_lite.py",
+      "local_sha256": "a871de0532ceb142206a30ce34636ef0bd1cd388ca3f335f95e91fd962410cc8",
+      "remote_sha256": "a871de0532ceb142206a30ce34636ef0bd1cd388ca3f335f95e91fd962410cc8",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/__init__.py",
+      "local_sha256": "74813d0235a57cac1f3b9f48a83d5afcf9f83f6f86391842996c1a17902e406b",
+      "remote_sha256": "74813d0235a57cac1f3b9f48a83d5afcf9f83f6f86391842996c1a17902e406b",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/check_gpu0_progress.sh",
+      "local_sha256": "964b8273bde5b3bd46912b33c95a3dce1b5f6dc79048503a16251e6507efc996",
+      "remote_sha256": "964b8273bde5b3bd46912b33c95a3dce1b5f6dc79048503a16251e6507efc996",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e1_overlock_dino.json",
+      "local_sha256": "c0103f9030fe41867cc7e91ac8649bbd73fb10913b989231dfdee2b5a42e6f1a",
+      "remote_sha256": "c0103f9030fe41867cc7e91ac8649bbd73fb10913b989231dfdee2b5a42e6f1a",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e2_o1_birth.json",
+      "local_sha256": "1b0c79b125bf912904cdcee86926696063dece3a39770c49a546f1d815001596",
+      "remote_sha256": "1b0c79b125bf912904cdcee86926696063dece3a39770c49a546f1d815001596",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e3_o2_center.json",
+      "local_sha256": "5c50a9f934e85fdb120b4788b196123eb26b26ec399ca86396e49f3b9ab67a9f",
+      "remote_sha256": "5c50a9f934e85fdb120b4788b196123eb26b26ec399ca86396e49f3b9ab67a9f",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e4_o3_proto.json",
+      "local_sha256": "4cf330f903be65dc271c5e8c7d96f546062ec263ea888295bc795bc307fd7da5",
+      "remote_sha256": "4cf330f903be65dc271c5e8c7d96f546062ec263ea888295bc795bc307fd7da5",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e5_h1_detail.json",
+      "local_sha256": "79e2dfe8858510a1cd30de076c6b2956ee89f577ade2e5a55172e14d64a57265",
+      "remote_sha256": "79e2dfe8858510a1cd30de076c6b2956ee89f577ade2e5a55172e14d64a57265",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/configs/e6_o4_accept.json",
+      "local_sha256": "c0f81f3dd4ee8c1d86c163dc10dccc50d09c7848b7dc2d40dc0db113a6446d5e",
+      "remote_sha256": "c0f81f3dd4ee8c1d86c163dc10dccc50d09c7848b7dc2d40dc0db113a6446d5e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/datasets_multi.py",
+      "local_sha256": "43ae52285640af511c78328ffc52a2cf036bd9b640362416cda4e61a8b569529",
+      "remote_sha256": "43ae52285640af511c78328ffc52a2cf036bd9b640362416cda4e61a8b569529",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/dinov3_vits16.py",
+      "local_sha256": "49fab1b756e37005c6da3b692894a5af7e4db5f738919ad3d3642bd12df4bd17",
+      "remote_sha256": "49fab1b756e37005c6da3b692894a5af7e4db5f738919ad3d3642bd12df4bd17",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/losses.py",
+      "local_sha256": "5c9905795c61d9a2de00deff012cfc4546b8a9af049e65f505064d6884a07944",
+      "remote_sha256": "5c9905795c61d9a2de00deff012cfc4546b8a9af049e65f505064d6884a07944",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/model.py",
+      "local_sha256": "edbf2998835c135d3adff7e78fc45fd9910fffaab116beed4f2ff064a0563186",
+      "remote_sha256": "edbf2998835c135d3adff7e78fc45fd9910fffaab116beed4f2ff064a0563186",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/modules.py",
+      "local_sha256": "5dad825a3ef2c6f52d317e17470dcdcf4557fee343b15f432a92115d6c59db6e",
+      "remote_sha256": "5dad825a3ef2c6f52d317e17470dcdcf4557fee343b15f432a92115d6c59db6e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/run_queue_gpu0.sh",
+      "local_sha256": "ee8f4fbdbb4f21cd600da26ccf75674583bb389ddea2eab3d085e2697091ccf2",
+      "remote_sha256": "ee8f4fbdbb4f21cd600da26ccf75674583bb389ddea2eab3d085e2697091ccf2",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/tests/test_overlock_dino.py",
+      "local_sha256": "ce57ba50716b758e9225728933e8d45fd7d018739533e034685c571443311f6d",
+      "remote_sha256": "ce57ba50716b758e9225728933e8d45fd7d018739533e034685c571443311f6d",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/overlock_dino_correction/train_overlock_dino.py",
+      "local_sha256": "9ba57bb3d2fd081b60d90ec9917f1a265fa5a8e0d7d93fc90a59dadaab7b0b98",
+      "remote_sha256": "9ba57bb3d2fd081b60d90ec9917f1a265fa5a8e0d7d93fc90a59dadaab7b0b98",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/__init__.py",
+      "local_sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca",
+      "remote_sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/backbones.py",
+      "local_sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0",
+      "remote_sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/b1_overlock_t_w2e2.json",
+      "local_sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609",
+      "remote_sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/b2_vmamba_t_w2e2.json",
+      "local_sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07",
+      "remote_sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/dual3090.json",
+      "local_sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a",
+      "remote_sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp1_r18_logit_base.json",
+      "local_sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4",
+      "remote_sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp2_r18_warp_boundary.json",
+      "local_sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c",
+      "remote_sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp3_r50_logit_fpn.json",
+      "local_sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434",
+      "remote_sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/exp4_mitb2_warp_boundary.json",
+      "local_sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74",
+      "remote_sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m0_r18_base.json",
+      "local_sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193",
+      "remote_sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m1_r18_warp.json",
+      "local_sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d",
+      "remote_sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m2_r18_aspp.json",
+      "local_sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462",
+      "remote_sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m3_r18_highfreq_boundary.json",
+      "local_sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b",
+      "remote_sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/m4_r18_conflict_attn.json",
+      "local_sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e",
+      "remote_sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e1_m4_aspp.json",
+      "local_sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91",
+      "remote_sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e2_m4_missing_tversky.json",
+      "local_sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853",
+      "remote_sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e3_m4_multiscale_1024ft.json",
+      "local_sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb",
+      "remote_sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e4_m4_full_combo.json",
+      "local_sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5",
+      "remote_sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e5_m4_tversky_ms_1024ft.json",
+      "local_sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9",
+      "remote_sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/configs/w2_e6_m4_tversky_mildedge_1024ft.json",
+      "local_sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d",
+      "remote_sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/losses.py",
+      "local_sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e",
+      "remote_sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/model.py",
+      "local_sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae",
+      "remote_sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/rollout.py",
+      "local_sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22",
+      "remote_sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_dual3090.sh",
+      "local_sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279",
+      "remote_sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_m4_wave2_gpu0.sh",
+      "local_sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616",
+      "remote_sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_m4_wave2_gpu1.sh",
+      "local_sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99",
+      "remote_sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_queue_gpu1.sh",
+      "local_sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e",
+      "remote_sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/run_r18_modules_gpu1.sh",
+      "local_sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09",
+      "remote_sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/tests/test_unified_correction.py",
+      "local_sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f",
+      "remote_sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/code/unified_correction/train.py",
+      "local_sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7",
+      "remote_sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/final_report.json",
+      "local_sha256": "33792e7f943885a031d8bfb9aaff4b0a3a66dc141c131bb724e89e92a73ad04d",
+      "remote_sha256": "33792e7f943885a031d8bfb9aaff4b0a3a66dc141c131bb724e89e92a73ad04d",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/final_report.json",
+      "local_sha256": "6b54947330f0ac7307cc10602e8e0e8eb3bf43671500fb2b52b608caaa26bbb6",
+      "remote_sha256": "6b54947330f0ac7307cc10602e8e0e8eb3bf43671500fb2b52b608caaa26bbb6",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/final_report.json",
+      "local_sha256": "1569b5d0d04320af60ebd6050c9c1cf2d928039661ad73c95f9d46991bf01cf9",
+      "remote_sha256": "1569b5d0d04320af60ebd6050c9c1cf2d928039661ad73c95f9d46991bf01cf9",
+      "match": true
+    },
+    {
+      "path": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/final_report.json",
+      "local_sha256": "bb88e769538d0f6d40c57c599eaf80d001465c1685d8ef6a99e5b90d519bbfc5",
+      "remote_sha256": "bb88e769538d0f6d40c57c599eaf80d001465c1685d8ef6a99e5b90d519bbfc5",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/__init__.py",
+      "local_sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e",
+      "remote_sha256": "da9ce941a861e9b07084a0749d9616c0330337629ef20b5a191a8f7e43c5196e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/check_gpu1_progress.sh",
+      "local_sha256": "4915cba4e98205f3c6d86ee0a473496191acd4caddc081c65a38a80c7f07548c",
+      "remote_sha256": "4915cba4e98205f3c6d86ee0a473496191acd4caddc081c65a38a80c7f07548c",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v1_lite_neck.json",
+      "local_sha256": "6644dc176819c50a024d2e2c56d1d3f7dbc0e933d2f5afad9fe06a2fb2aa332e",
+      "remote_sha256": "6644dc176819c50a024d2e2c56d1d3f7dbc0e933d2f5afad9fe06a2fb2aa332e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v2_lite_vmamba.json",
+      "local_sha256": "3cfde623687e3b5215da84e21acf502daab9a301dc34f0eee0e601db53424571",
+      "remote_sha256": "3cfde623687e3b5215da84e21acf502daab9a301dc34f0eee0e601db53424571",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v3_dual_shift.json",
+      "local_sha256": "1b54264e1f6ee0b8268333940e4be9f50b4dc6d409b8171854e17a61025d8f38",
+      "remote_sha256": "1b54264e1f6ee0b8268333940e4be9f50b4dc6d409b8171854e17a61025d8f38",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v4_plus_o1.json",
+      "local_sha256": "cf744c8b95bfaab51c0b0fc7f38f8916cbb748e0d4268b25e0733c25906ff456",
+      "remote_sha256": "cf744c8b95bfaab51c0b0fc7f38f8916cbb748e0d4268b25e0733c25906ff456",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v5_plus_o2fg.json",
+      "local_sha256": "a2c57a9f350a1ebdf4c56230e10d9bffcbd9d94e28ecdb593d8f3a85d8ada2c5",
+      "remote_sha256": "a2c57a9f350a1ebdf4c56230e10d9bffcbd9d94e28ecdb593d8f3a85d8ada2c5",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/configs/v6_plus_o3.json",
+      "local_sha256": "b597bb837ae3c2bad579cdccb8623dd1e8c64ab3ca98972b1d814a50c7a0dafd",
+      "remote_sha256": "b597bb837ae3c2bad579cdccb8623dd1e8c64ab3ca98972b1d814a50c7a0dafd",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/lite_vmamba.py",
+      "local_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+      "remote_sha256": "6812105684e79e963fed65db919f234a1a0744a22bffca98ea21a54ee29547ff",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/losses.py",
+      "local_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+      "remote_sha256": "4624b010a2978582997d4f10a281f0e8f9110bd40f688cca3b1cd4f05697d8e2",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/mild_corrupt.py",
+      "local_sha256": "e559699d00e1c017810e4b2c2a1d2d2a8dd8ef0a87344c4eec8e4517edddd567",
+      "remote_sha256": "e559699d00e1c017810e4b2c2a1d2d2a8dd8ef0a87344c4eec8e4517edddd567",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/model.py",
+      "local_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+      "remote_sha256": "2dea592f017f340acb61290d574b0a8ba2ec4278fd9352f17ace9473d0737411",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/modules.py",
+      "local_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+      "remote_sha256": "bdc223eb5077d82e5a78e641aad0fc810cf7f49806de66d0810287f39aa4cb96",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/multi_dataset.py",
+      "local_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+      "remote_sha256": "42d3365810683fc71041f9e9d0c7aca2a1ba8cca8c2e42ec1e45eba50dba422e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/run_queue_gpu1.sh",
+      "local_sha256": "001da5649b4b31d05ab60d901df79d9c9bd330f2bc93d8e32ef8333142972342",
+      "remote_sha256": "001da5649b4b31d05ab60d901df79d9c9bd330f2bc93d8e32ef8333142972342",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/tests/test_light_correction.py",
+      "local_sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9",
+      "remote_sha256": "dfc24be13f4c2f90df3e32ef8b95ab3f15bbdf0cf9c5bc8260c7ff55781206b9",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/light_correction/train_lite.py",
+      "local_sha256": "a396d45b9f227cfe3bdb83552e3f8e9078a88b9f735d849dc7a89e318d00412a",
+      "remote_sha256": "a396d45b9f227cfe3bdb83552e3f8e9078a88b9f735d849dc7a89e318d00412a",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/__init__.py",
+      "local_sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca",
+      "remote_sha256": "b533923455fdc0878ba50e6e0cbfcd2a89dda9102ffb5b207999bf32132b65ca",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/backbones.py",
+      "local_sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0",
+      "remote_sha256": "642915b839f0d5777e1a7e421d75ac234489e67aa0e0c0af0cd075071505d0f0",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/b1_overlock_t_w2e2.json",
+      "local_sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609",
+      "remote_sha256": "a7f9d0fe84d35210b446ac94db399379e3fb78971c2af4c88a6c2493d0550609",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/b2_vmamba_t_w2e2.json",
+      "local_sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07",
+      "remote_sha256": "038efd7e3a60df34021ad28aac240aa6dd24e3a1132bd055caf1bbe8b4d6af07",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/dual3090.json",
+      "local_sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a",
+      "remote_sha256": "f7f26b777723ebd0a4a536fdae7f6111686a03a421f1c0257d49a95968d57f0a",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp1_r18_logit_base.json",
+      "local_sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4",
+      "remote_sha256": "6770a163e14f53c3a2ac85162f19b7cf89865f28d6636d337e86efd310fa2eb4",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp2_r18_warp_boundary.json",
+      "local_sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c",
+      "remote_sha256": "66f340f436f413d3b88fc80d89934aee889b70ee814f5e607cf28535ee53a98c",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp3_r50_logit_fpn.json",
+      "local_sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434",
+      "remote_sha256": "94c708c2a16195bb5765d801627f4ef767174f6ea723d5e20c1681194e21a434",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/exp4_mitb2_warp_boundary.json",
+      "local_sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74",
+      "remote_sha256": "e70a10ee3d80c321daa517f1b26f2e517c41db51584bff4b133801120174ee74",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m0_r18_base.json",
+      "local_sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193",
+      "remote_sha256": "78b7df78bb03d934b2f5803b83ed4328a0d2f8c1201fcd6acd44311c10032193",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m1_r18_warp.json",
+      "local_sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d",
+      "remote_sha256": "beff6212f0e10cf02d21309b7e2cbe152ff9ba10e35c90fe28c78677c64f3b3d",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m2_r18_aspp.json",
+      "local_sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462",
+      "remote_sha256": "d7e5889e7f07921d47278c5e2cf3c0111a3d276d1d3a93f880b6bbb043031462",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m3_r18_highfreq_boundary.json",
+      "local_sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b",
+      "remote_sha256": "d8268e33b41f920e5ccf6d15d0768f0fb0fbd6f1f45d72eee4b18015f33c513b",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/m4_r18_conflict_attn.json",
+      "local_sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e",
+      "remote_sha256": "5e80051f8cd038a69b406aea4cf5c7d0b871ccf5d1e5f5456b7f4d849612481e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e1_m4_aspp.json",
+      "local_sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91",
+      "remote_sha256": "653a311fdfbfa2fda31bad81517563df0cfa2acaf4f19a4203a49883dc1ada91",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e2_m4_missing_tversky.json",
+      "local_sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853",
+      "remote_sha256": "6496dd10905961ce44439cf3951d836c80f13decb310781e3565b37e7cfbe853",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e3_m4_multiscale_1024ft.json",
+      "local_sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb",
+      "remote_sha256": "055f976e8ece7c92e27c124d48d3aee275ef55260ccc4b32123597615dbe39bb",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e4_m4_full_combo.json",
+      "local_sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5",
+      "remote_sha256": "76846710ff891ddc2d1f9ff101bf17095a33441df692b5d524d03ed56d5d60c5",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e5_m4_tversky_ms_1024ft.json",
+      "local_sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9",
+      "remote_sha256": "4dadb83750a291c90e1680de3e55361f80d1b385663e1bd8ed16b8f790471fd9",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/configs/w2_e6_m4_tversky_mildedge_1024ft.json",
+      "local_sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d",
+      "remote_sha256": "33263cd81b0ed43e78537cbfbfe27d5da8e44197a343f9e4c7c19ac1d4d8208d",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/losses.py",
+      "local_sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e",
+      "remote_sha256": "06086649185398cb14eafefcfd725bee8b9a3bcb8bf9be5c486cb18580af4b9e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/model.py",
+      "local_sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae",
+      "remote_sha256": "f8bc8b68beb80cdc9664b58534af50633dc495bd5dc140204e3035ba452bfdae",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/rollout.py",
+      "local_sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22",
+      "remote_sha256": "2d1a575a714adb8f4335aebd1b7103656e6211efb2c3065f026b3fa91d1aef22",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_dual3090.sh",
+      "local_sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279",
+      "remote_sha256": "36159d99abaf27e289734920415e41b65397ae28aedb8c0b9c2721e733f21279",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_m4_wave2_gpu0.sh",
+      "local_sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616",
+      "remote_sha256": "f269918e26bb3113191276575504370372b186754bba9f018cb8aa03a90b7616",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_m4_wave2_gpu1.sh",
+      "local_sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99",
+      "remote_sha256": "5e4872c9ab24db0b051e0e0cb5c375c8036fdaf20d77f0e213c41a2f7b878c99",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_queue_gpu1.sh",
+      "local_sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e",
+      "remote_sha256": "f3bfa8d29e347ad42bbc2d61568b404bb0986a30ca78c45517aec67df47ee66e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/run_r18_modules_gpu1.sh",
+      "local_sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09",
+      "remote_sha256": "6268f0b1b6e7785be4814007084ec372a713c3bf08e661e0176dd469c0a46a09",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/tests/test_unified_correction.py",
+      "local_sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f",
+      "remote_sha256": "dc24ba643e1a8fd87466e6d964c3b663ddda1c732fae298ec5fe84d750636e0f",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/code/unified_correction/train.py",
+      "local_sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7",
+      "remote_sha256": "237b4d01122614a905034b4d0a82b4c3f0ffd4fb1eca580ab9eb41a5f960c8c7",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "local_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "remote_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "local_sha256": "8b13d76cada2668b67a7da324237701222e5ffe8ee462d421e720a2e7896a5ae",
+      "remote_sha256": "8b13d76cada2668b67a7da324237701222e5ffe8ee462d421e720a2e7896a5ae",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/final_report.json",
+      "local_sha256": "280b77685718cc7c6aec614125abfd86500da4caf5e61195308f81b0355d5d7e",
+      "remote_sha256": "280b77685718cc7c6aec614125abfd86500da4caf5e61195308f81b0355d5d7e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/final_report.json",
+      "local_sha256": "121f71bc9f8a67fe63e1e133335b153a5e289e46c6603b751bb8dd2dc0b7c8cf",
+      "remote_sha256": "121f71bc9f8a67fe63e1e133335b153a5e289e46c6603b751bb8dd2dc0b7c8cf",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "local_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "remote_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "local_sha256": "af6dd25c98133ec7505d193795db19245a72971e0c4c652657f2b2c93463fd46",
+      "remote_sha256": "af6dd25c98133ec7505d193795db19245a72971e0c4c652657f2b2c93463fd46",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "local_sha256": "22203cf6c4daeda93d1dd81b4e4fa1eccc810dbedab45240c820e7195dae7bb3",
+      "remote_sha256": "22203cf6c4daeda93d1dd81b4e4fa1eccc810dbedab45240c820e7195dae7bb3",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "local_sha256": "186ad2640fb48f200c4dbb460b2e70fb2318ae68afbd7082ddaa8842d4e4fc0e",
+      "remote_sha256": "186ad2640fb48f200c4dbb460b2e70fb2318ae68afbd7082ddaa8842d4e4fc0e",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "local_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "remote_sha256": "7c727a3a680a26c7440886ee9498675468498ae0fc9f7f8192c81e63bc4b7744",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "local_sha256": "8d3aa65813166b129941da465de450847719542bc3b7d275fe493988ac460d04",
+      "remote_sha256": "8d3aa65813166b129941da465de450847719542bc3b7d275fe493988ac460d04",
+      "match": true
+    },
+    {
+      "path": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "local_sha256": "b71e5db0b08e820f7573262f35ad5419faccf355e1c4ba566a01fdc16e34fe5b",
+      "remote_sha256": "b71e5db0b08e820f7573262f35ad5419faccf355e1c4ba566a01fdc16e34fe5b",
+      "match": true
+    }
+  ],
+  "reported_scores": [
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/final_report.json",
+      "model": "e1_overlock_dino",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.7565,
+      "output_iou": 0.812586,
+      "first_round_iou": 0.812443,
+      "clean_iou": 0.964013,
+      "rgb_iou": 0.570219,
+      "shift_iou": 0.776325,
+      "missing_iou": 0.825481,
+      "net_errors_removed": 10491492,
+      "parameters": 66385309,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 273.28,
+        "round1_mean_ms": 272.0,
+        "round1_peak_vram_mib": 1990.0,
+        "round2_median_ms": 239.98,
+        "round2_mean_ms": 242.53,
+        "round2_peak_vram_mib": 2018.8
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/final_report.json",
+      "model": "e1_overlock_dino",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.7565,
+      "output_iou": 0.800027,
+      "first_round_iou": 0.800451,
+      "clean_iou": 0.98727,
+      "rgb_iou": 0.570219,
+      "shift_iou": 0.775712,
+      "missing_iou": 0.800929,
+      "net_errors_removed": 9474863,
+      "parameters": 66385309,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 273.28,
+        "round1_mean_ms": 272.0,
+        "round1_peak_vram_mib": 1990.0,
+        "round2_median_ms": 239.98,
+        "round2_mean_ms": 242.53,
+        "round2_peak_vram_mib": 2018.8
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e1_overlock_dino/final_report.json",
+      "model": "e1_overlock_dino",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.7565,
+      "output_iou": 0.816842,
+      "first_round_iou": 0.816842,
+      "clean_iou": 0.970633,
+      "rgb_iou": 0.577897,
+      "shift_iou": 0.779197,
+      "missing_iou": 0.829979,
+      "net_errors_removed": 11782185,
+      "parameters": 66385309,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 273.28,
+        "round1_mean_ms": 272.0,
+        "round1_peak_vram_mib": 1990.0,
+        "round2_median_ms": 239.98,
+        "round2_mean_ms": 242.53,
+        "round2_peak_vram_mib": 2018.8
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/final_report.json",
+      "model": "e2_o1_birth",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.7565,
+      "output_iou": 0.798071,
+      "first_round_iou": 0.772939,
+      "clean_iou": 0.949264,
+      "rgb_iou": 0.552563,
+      "shift_iou": 0.762923,
+      "missing_iou": 0.809967,
+      "net_errors_removed": 7141499,
+      "parameters": 66403766,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 164.27,
+        "round1_mean_ms": 164.35,
+        "round1_peak_vram_mib": 2010.9,
+        "round2_median_ms": 224.04,
+        "round2_mean_ms": 224.27,
+        "round2_peak_vram_mib": 2047.6
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/final_report.json",
+      "model": "e2_o1_birth",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.7565,
+      "output_iou": 0.787825,
+      "first_round_iou": 0.787436,
+      "clean_iou": 0.987738,
+      "rgb_iou": 0.552563,
+      "shift_iou": 0.765482,
+      "missing_iou": 0.793372,
+      "net_errors_removed": 6521045,
+      "parameters": 66403766,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 164.27,
+        "round1_mean_ms": 164.35,
+        "round1_peak_vram_mib": 2010.9,
+        "round2_median_ms": 224.04,
+        "round2_mean_ms": 224.27,
+        "round2_peak_vram_mib": 2047.6
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e2_o1_birth/final_report.json",
+      "model": "e2_o1_birth",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.7565,
+      "output_iou": 0.778604,
+      "first_round_iou": 0.778604,
+      "clean_iou": 0.87073,
+      "rgb_iou": 0.559967,
+      "shift_iou": 0.746521,
+      "missing_iou": 0.790027,
+      "net_errors_removed": -1851425,
+      "parameters": 66403766,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 164.27,
+        "round1_mean_ms": 164.35,
+        "round1_peak_vram_mib": 2010.9,
+        "round2_median_ms": 224.04,
+        "round2_mean_ms": 224.27,
+        "round2_peak_vram_mib": 2047.6
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/final_report.json",
+      "model": "e3_o2_center",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.7565,
+      "output_iou": 0.795598,
+      "first_round_iou": 0.798936,
+      "clean_iou": 0.982178,
+      "rgb_iou": 0.551565,
+      "shift_iou": 0.769736,
+      "missing_iou": 0.802239,
+      "net_errors_removed": 7848803,
+      "parameters": 66586055,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 166.17,
+        "round1_mean_ms": 166.28,
+        "round1_peak_vram_mib": 2013.4,
+        "round2_median_ms": 226.43,
+        "round2_mean_ms": 226.59,
+        "round2_peak_vram_mib": 2050.9
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/final_report.json",
+      "model": "e3_o2_center",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.7565,
+      "output_iou": 0.794805,
+      "first_round_iou": 0.794553,
+      "clean_iou": 0.990039,
+      "rgb_iou": 0.551565,
+      "shift_iou": 0.777129,
+      "missing_iou": 0.797732,
+      "net_errors_removed": 8500428,
+      "parameters": 66586055,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 166.17,
+        "round1_mean_ms": 166.28,
+        "round1_peak_vram_mib": 2013.4,
+        "round2_median_ms": 226.43,
+        "round2_mean_ms": 226.59,
+        "round2_peak_vram_mib": 2050.9
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e3_o2_center/final_report.json",
+      "model": "e3_o2_center",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.7565,
+      "output_iou": 0.802073,
+      "first_round_iou": 0.802073,
+      "clean_iou": 0.933779,
+      "rgb_iou": 0.557189,
+      "shift_iou": 0.773667,
+      "missing_iou": 0.814037,
+      "net_errors_removed": 7016214,
+      "parameters": 66586055,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 166.17,
+        "round1_mean_ms": 166.28,
+        "round1_peak_vram_mib": 2013.4,
+        "round2_median_ms": 226.43,
+        "round2_mean_ms": 226.59,
+        "round2_peak_vram_mib": 2050.9
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/final_report.json",
+      "model": "e4_o3_proto",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.7565,
+      "output_iou": 0.803681,
+      "first_round_iou": 0.807941,
+      "clean_iou": 0.968037,
+      "rgb_iou": 0.57353,
+      "shift_iou": 0.782207,
+      "missing_iou": 0.80542,
+      "net_errors_removed": 8841116,
+      "parameters": 66654119,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 173.74,
+        "round1_mean_ms": 175.21,
+        "round1_peak_vram_mib": 2024.8,
+        "round2_median_ms": 234.49,
+        "round2_mean_ms": 236.93,
+        "round2_peak_vram_mib": 2070.8
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/final_report.json",
+      "model": "e4_o3_proto",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.7565,
+      "output_iou": 0.804656,
+      "first_round_iou": 0.805435,
+      "clean_iou": 0.989692,
+      "rgb_iou": 0.57353,
+      "shift_iou": 0.786205,
+      "missing_iou": 0.812786,
+      "net_errors_removed": 10942420,
+      "parameters": 66654119,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 173.74,
+        "round1_mean_ms": 175.21,
+        "round1_peak_vram_mib": 2024.8,
+        "round2_median_ms": 234.49,
+        "round2_mean_ms": 236.93,
+        "round2_peak_vram_mib": 2070.8
+      }
+    },
+    {
+      "source": "accuracy/roof_overlock_dino_mid76_20261203/runs/e4_o3_proto/final_report.json",
+      "model": "e4_o3_proto",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.7565,
+      "output_iou": 0.81147,
+      "first_round_iou": 0.81147,
+      "clean_iou": 0.920483,
+      "rgb_iou": 0.580851,
+      "shift_iou": 0.790665,
+      "missing_iou": 0.817162,
+      "net_errors_removed": 8771900,
+      "parameters": 66654119,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 173.74,
+        "round1_mean_ms": 175.21,
+        "round1_peak_vram_mib": 2024.8,
+        "round2_median_ms": 234.49,
+        "round2_mean_ms": 236.93,
+        "round2_peak_vram_mib": 2070.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.536461,
+      "output_iou": 0.717405,
+      "first_round_iou": 0.716398,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701124,
+      "missing_iou": 0.684898,
+      "net_errors_removed": 39136836,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.536461,
+      "output_iou": 0.717166,
+      "first_round_iou": 0.717165,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701385,
+      "missing_iou": 0.677648,
+      "net_errors_removed": 41394327,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.846801,
+      "output_iou": 0.84218,
+      "first_round_iou": 0.841341,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.822127,
+      "missing_iou": 0.840794,
+      "net_errors_removed": -2382039,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.846801,
+      "output_iou": 0.848253,
+      "first_round_iou": 0.848256,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.825951,
+      "missing_iou": 0.847189,
+      "net_errors_removed": -613426,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.752916,
+      "output_iou": 0.804934,
+      "first_round_iou": 0.804531,
+      "clean_iou": 0.98082,
+      "rgb_iou": 0.572394,
+      "shift_iou": 0.77095,
+      "missing_iou": 0.817398,
+      "net_errors_removed": 10305616,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.33,
+        "round1_mean_ms": 48.46,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.31,
+        "round2_mean_ms": 63.32,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.752916,
+      "output_iou": 0.794524,
+      "first_round_iou": 0.794596,
+      "clean_iou": 0.990514,
+      "rgb_iou": 0.572394,
+      "shift_iou": 0.763742,
+      "missing_iou": 0.806019,
+      "net_errors_removed": 8772359,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.33,
+        "round1_mean_ms": 48.46,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.31,
+        "round2_mean_ms": 63.32,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.752916,
+      "output_iou": 0.805919,
+      "first_round_iou": 0.805919,
+      "clean_iou": 0.983741,
+      "rgb_iou": 0.576136,
+      "shift_iou": 0.76801,
+      "missing_iou": 0.820563,
+      "net_errors_removed": 10719845,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.33,
+        "round1_mean_ms": 48.46,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.31,
+        "round2_mean_ms": 63.32,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/final_report.json",
+      "model": "v2_lite_vmamba",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.752916,
+      "output_iou": 0.807282,
+      "first_round_iou": 0.80735,
+      "clean_iou": 0.982645,
+      "rgb_iou": 0.558237,
+      "shift_iou": 0.781183,
+      "missing_iou": 0.811494,
+      "net_errors_removed": 10887464,
+      "parameters": 15466277,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 33.59,
+        "round1_mean_ms": 33.62,
+        "round1_peak_vram_mib": 759.8,
+        "round2_median_ms": 49.66,
+        "round2_mean_ms": 49.68,
+        "round2_peak_vram_mib": 784.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/final_report.json",
+      "model": "v2_lite_vmamba",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.752916,
+      "output_iou": 0.804897,
+      "first_round_iou": 0.804878,
+      "clean_iou": 0.989564,
+      "rgb_iou": 0.558237,
+      "shift_iou": 0.776608,
+      "missing_iou": 0.810304,
+      "net_errors_removed": 10845226,
+      "parameters": 15466277,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 33.59,
+        "round1_mean_ms": 33.62,
+        "round1_peak_vram_mib": 759.8,
+        "round2_median_ms": 49.66,
+        "round2_mean_ms": 49.68,
+        "round2_peak_vram_mib": 784.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou76_v1v6_20261203/runs/v2_lite_vmamba/final_report.json",
+      "model": "v2_lite_vmamba",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.752916,
+      "output_iou": 0.809588,
+      "first_round_iou": 0.809588,
+      "clean_iou": 0.985251,
+      "rgb_iou": 0.566492,
+      "shift_iou": 0.779478,
+      "missing_iou": 0.81523,
+      "net_errors_removed": 11630313,
+      "parameters": 15466277,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 33.59,
+        "round1_mean_ms": 33.62,
+        "round1_peak_vram_mib": 759.8,
+        "round2_median_ms": 49.66,
+        "round2_mean_ms": 49.68,
+        "round2_peak_vram_mib": 784.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/final_report.json",
+      "model": "smoke_iou85_v6",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.826178,
+      "output_iou": 0.751313,
+      "first_round_iou": 0.822569,
+      "clean_iou": 0.903332,
+      "rgb_iou": 0.049378,
+      "shift_iou": 0.7551,
+      "missing_iou": 0.74903,
+      "net_errors_removed": -108962,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.53,
+        "round1_mean_ms": 58.26,
+        "round1_peak_vram_mib": 1000.4,
+        "round2_median_ms": 88.68,
+        "round2_mean_ms": 89.07,
+        "round2_peak_vram_mib": 1029.4
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/final_report.json",
+      "model": "smoke_iou85_v6",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.826178,
+      "output_iou": 0.826007,
+      "first_round_iou": 0.826178,
+      "clean_iou": 0.999749,
+      "rgb_iou": 0.049378,
+      "shift_iou": 0.827235,
+      "missing_iou": 0.823409,
+      "net_errors_removed": -229,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.53,
+        "round1_mean_ms": 58.26,
+        "round1_peak_vram_mib": 1000.4,
+        "round2_median_ms": 88.68,
+        "round2_mean_ms": 89.07,
+        "round2_peak_vram_mib": 1029.4
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/smoke_iou85_v6/final_report.json",
+      "model": "smoke_iou85_v6",
+      "evaluation": "audit_1024_mild85_r1_nogate_tta4",
+      "input_iou": 0.826178,
+      "output_iou": 0.82531,
+      "first_round_iou": 0.82531,
+      "clean_iou": 0.999018,
+      "rgb_iou": 0.02657,
+      "shift_iou": 0.826468,
+      "missing_iou": 0.822748,
+      "net_errors_removed": -1141,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.53,
+        "round1_mean_ms": 58.26,
+        "round1_peak_vram_mib": 1000.4,
+        "round2_median_ms": 88.68,
+        "round2_mean_ms": 89.07,
+        "round2_peak_vram_mib": 1029.4
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.536461,
+      "output_iou": 0.717405,
+      "first_round_iou": 0.716398,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701124,
+      "missing_iou": 0.684898,
+      "net_errors_removed": 39136836,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.536461,
+      "output_iou": 0.717166,
+      "first_round_iou": 0.717165,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701385,
+      "missing_iou": 0.677648,
+      "net_errors_removed": 41394327,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.846801,
+      "output_iou": 0.84218,
+      "first_round_iou": 0.841341,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.822127,
+      "missing_iou": 0.840794,
+      "net_errors_removed": -2382039,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_iou85_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.846801,
+      "output_iou": 0.848253,
+      "first_round_iou": 0.848256,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.825951,
+      "missing_iou": 0.847189,
+      "net_errors_removed": -613426,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "model": "smoke_3ds_eval_v6",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.516456,
+      "output_iou": 0.478425,
+      "first_round_iou": 0.514608,
+      "clean_iou": 0.900876,
+      "rgb_iou": 0.074996,
+      "shift_iou": 0.476173,
+      "missing_iou": 0.313097,
+      "net_errors_removed": -104040,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 59.5,
+        "round1_mean_ms": 60.75,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 93.06,
+        "round2_mean_ms": 93.02,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "model": "smoke_3ds_eval_v6",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.516456,
+      "output_iou": 0.517256,
+      "first_round_iou": 0.516458,
+      "clean_iou": 0.99736,
+      "rgb_iou": 0.074996,
+      "shift_iou": 0.508875,
+      "missing_iou": 0.333163,
+      "net_errors_removed": -510,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 59.5,
+        "round1_mean_ms": 60.75,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 93.06,
+        "round2_mean_ms": 93.02,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "model": "smoke_3ds_eval_v6",
+      "evaluation": "audit_1024_severe_r1_nogate_tta4",
+      "input_iou": 0.516456,
+      "output_iou": 0.515801,
+      "first_round_iou": 0.515801,
+      "clean_iou": 0.99923,
+      "rgb_iou": 0.05817,
+      "shift_iou": 0.508485,
+      "missing_iou": 0.329937,
+      "net_errors_removed": -1507,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 59.5,
+        "round1_mean_ms": 60.75,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 93.06,
+        "round2_mean_ms": 93.02,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "model": "smoke_3ds_eval_v6",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.826178,
+      "output_iou": 0.74966,
+      "first_round_iou": 0.822883,
+      "clean_iou": 0.900876,
+      "rgb_iou": 0.074996,
+      "shift_iou": 0.753152,
+      "missing_iou": 0.746859,
+      "net_errors_removed": -111758,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 59.5,
+        "round1_mean_ms": 60.75,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 93.06,
+        "round2_mean_ms": 93.02,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_3ds_eval_v6/final_report.json",
+      "model": "smoke_3ds_eval_v6",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.826178,
+      "output_iou": 0.824504,
+      "first_round_iou": 0.82617,
+      "clean_iou": 0.99736,
+      "rgb_iou": 0.074996,
+      "shift_iou": 0.825593,
+      "missing_iou": 0.822095,
+      "net_errors_removed": -2287,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 59.5,
+        "round1_mean_ms": 60.75,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 93.06,
+        "round2_mean_ms": 93.02,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "model": "smoke_v1_lite_neck",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.516456,
+      "output_iou": 0.516456,
+      "first_round_iou": 0.516456,
+      "clean_iou": 1.0,
+      "rgb_iou": 0.087611,
+      "shift_iou": 0.509142,
+      "missing_iou": 0.330427,
+      "net_errors_removed": 0,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.21,
+        "round1_mean_ms": 47.19,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.98,
+        "round2_mean_ms": 64.05,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "model": "smoke_v1_lite_neck",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.516456,
+      "output_iou": 0.516456,
+      "first_round_iou": 0.516456,
+      "clean_iou": 1.0,
+      "rgb_iou": 0.087611,
+      "shift_iou": 0.509142,
+      "missing_iou": 0.330427,
+      "net_errors_removed": 0,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.21,
+        "round1_mean_ms": 47.19,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.98,
+        "round2_mean_ms": 64.05,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "model": "smoke_v1_lite_neck",
+      "evaluation": "audit_1024_severe_r1_nogate_tta4",
+      "input_iou": 0.516456,
+      "output_iou": 0.516456,
+      "first_round_iou": 0.516456,
+      "clean_iou": 1.0,
+      "rgb_iou": 0.066256,
+      "shift_iou": 0.509142,
+      "missing_iou": 0.330427,
+      "net_errors_removed": 0,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.21,
+        "round1_mean_ms": 47.19,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.98,
+        "round2_mean_ms": 64.05,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "model": "smoke_v1_lite_neck",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.826178,
+      "output_iou": 0.826178,
+      "first_round_iou": 0.826178,
+      "clean_iou": 1.0,
+      "rgb_iou": 0.087611,
+      "shift_iou": 0.827421,
+      "missing_iou": 0.823585,
+      "net_errors_removed": 0,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.21,
+        "round1_mean_ms": 47.19,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.98,
+        "round2_mean_ms": 64.05,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v1_lite_neck/final_report.json",
+      "model": "smoke_v1_lite_neck",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.826178,
+      "output_iou": 0.826178,
+      "first_round_iou": 0.826178,
+      "clean_iou": 1.0,
+      "rgb_iou": 0.087611,
+      "shift_iou": 0.827421,
+      "missing_iou": 0.823585,
+      "net_errors_removed": 0,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.21,
+        "round1_mean_ms": 47.19,
+        "round1_peak_vram_mib": 815.3,
+        "round2_median_ms": 63.98,
+        "round2_mean_ms": 64.05,
+        "round2_peak_vram_mib": 840.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "model": "smoke_v6_plus_o3",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.516456,
+      "output_iou": 0.470134,
+      "first_round_iou": 0.515207,
+      "clean_iou": 0.886571,
+      "rgb_iou": 0.096399,
+      "shift_iou": 0.470036,
+      "missing_iou": 0.3058,
+      "net_errors_removed": -124523,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.07,
+        "round1_mean_ms": 57.06,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 87.95,
+        "round2_mean_ms": 87.92,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "model": "smoke_v6_plus_o3",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.516456,
+      "output_iou": 0.516435,
+      "first_round_iou": 0.516456,
+      "clean_iou": 0.999799,
+      "rgb_iou": 0.096399,
+      "shift_iou": 0.50912,
+      "missing_iou": 0.330468,
+      "net_errors_removed": -125,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.07,
+        "round1_mean_ms": 57.06,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 87.95,
+        "round2_mean_ms": 87.92,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "model": "smoke_v6_plus_o3",
+      "evaluation": "audit_1024_severe_r1_nogate_tta4",
+      "input_iou": 0.516456,
+      "output_iou": 0.515888,
+      "first_round_iou": 0.515888,
+      "clean_iou": 0.999378,
+      "rgb_iou": 0.078687,
+      "shift_iou": 0.508598,
+      "missing_iou": 0.330009,
+      "net_errors_removed": -1303,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.07,
+        "round1_mean_ms": 57.06,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 87.95,
+        "round2_mean_ms": 87.92,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "model": "smoke_v6_plus_o3",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.826178,
+      "output_iou": 0.737876,
+      "first_round_iou": 0.824052,
+      "clean_iou": 0.886571,
+      "rgb_iou": 0.096399,
+      "shift_iou": 0.742363,
+      "missing_iou": 0.734086,
+      "net_errors_removed": -130871,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.07,
+        "round1_mean_ms": 57.06,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 87.95,
+        "round2_mean_ms": 87.92,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/smoke_v6_plus_o3/final_report.json",
+      "model": "smoke_v6_plus_o3",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.826178,
+      "output_iou": 0.826053,
+      "first_round_iou": 0.826178,
+      "clean_iou": 0.999799,
+      "rgb_iou": 0.096399,
+      "shift_iou": 0.827289,
+      "missing_iou": 0.823426,
+      "net_errors_removed": -172,
+      "parameters": 15513001,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 57.07,
+        "round1_mean_ms": 57.06,
+        "round1_peak_vram_mib": 1000.3,
+        "round2_median_ms": 87.95,
+        "round2_mean_ms": 87.92,
+        "round2_peak_vram_mib": 1029.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.536461,
+      "output_iou": 0.717405,
+      "first_round_iou": 0.716398,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701124,
+      "missing_iou": 0.684898,
+      "net_errors_removed": 39136836,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.536461,
+      "output_iou": 0.717166,
+      "first_round_iou": 0.717165,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701385,
+      "missing_iou": 0.677648,
+      "net_errors_removed": 41394327,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.846801,
+      "output_iou": 0.84218,
+      "first_round_iou": 0.841341,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.822127,
+      "missing_iou": 0.840794,
+      "net_errors_removed": -2382039,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_3ds_ref/final_report.json",
+      "model": "v0_vmamba_heavy_3ds_ref",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.846801,
+      "output_iou": 0.848253,
+      "first_round_iou": 0.848256,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.825951,
+      "missing_iou": 0.847189,
+      "net_errors_removed": -613426,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 72.18,
+        "round1_mean_ms": 72.2,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 116.2,
+        "round2_mean_ms": 116.22,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "model": "v0_vmamba_heavy_ref",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.536461,
+      "output_iou": 0.717405,
+      "first_round_iou": 0.716398,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701124,
+      "missing_iou": 0.684898,
+      "net_errors_removed": 39136836,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 73.62,
+        "round1_mean_ms": 73.53,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 118.04,
+        "round2_mean_ms": 118.11,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "model": "v0_vmamba_heavy_ref",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.536461,
+      "output_iou": 0.717166,
+      "first_round_iou": 0.717165,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.701385,
+      "missing_iou": 0.677648,
+      "net_errors_removed": 41394327,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 73.62,
+        "round1_mean_ms": 73.53,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 118.04,
+        "round2_mean_ms": 118.11,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "model": "v0_vmamba_heavy_ref",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.846801,
+      "output_iou": 0.84218,
+      "first_round_iou": 0.841341,
+      "clean_iou": 0.980571,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.822127,
+      "missing_iou": 0.840794,
+      "net_errors_removed": -2382039,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 73.62,
+        "round1_mean_ms": 73.53,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 118.04,
+        "round2_mean_ms": 118.11,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v0_vmamba_heavy_ref/final_report.json",
+      "model": "v0_vmamba_heavy_ref",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.846801,
+      "output_iou": 0.848253,
+      "first_round_iou": 0.848256,
+      "clean_iou": 0.986151,
+      "rgb_iou": 0.570442,
+      "shift_iou": 0.825951,
+      "missing_iou": 0.847189,
+      "net_errors_removed": -613426,
+      "parameters": 42265709,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 73.62,
+        "round1_mean_ms": 73.53,
+        "round1_peak_vram_mib": 1855.2,
+        "round2_median_ms": 118.04,
+        "round2_mean_ms": 118.11,
+        "round2_peak_vram_mib": 1880.8
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_severe_nogate",
+      "input_iou": 0.536461,
+      "output_iou": 0.690623,
+      "first_round_iou": 0.682031,
+      "clean_iou": 0.974091,
+      "rgb_iou": 0.5644,
+      "shift_iou": 0.648397,
+      "missing_iou": 0.661645,
+      "net_errors_removed": 33858384,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.06,
+        "round1_mean_ms": 47.1,
+        "round1_peak_vram_mib": 816.3,
+        "round2_median_ms": 64.37,
+        "round2_mean_ms": 64.39,
+        "round2_peak_vram_mib": 841.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_severe_gated",
+      "input_iou": 0.536461,
+      "output_iou": 0.670692,
+      "first_round_iou": 0.670595,
+      "clean_iou": 0.98354,
+      "rgb_iou": 0.5644,
+      "shift_iou": 0.612959,
+      "missing_iou": 0.636656,
+      "net_errors_removed": 29481951,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.06,
+        "round1_mean_ms": 47.1,
+        "round1_peak_vram_mib": 816.3,
+        "round2_median_ms": 64.37,
+        "round2_mean_ms": 64.39,
+        "round2_peak_vram_mib": 841.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_severe_r1_nogate_tta4",
+      "input_iou": 0.536461,
+      "output_iou": 0.687738,
+      "first_round_iou": 0.687738,
+      "clean_iou": 0.976609,
+      "rgb_iou": 0.572548,
+      "shift_iou": 0.622821,
+      "missing_iou": 0.663478,
+      "net_errors_removed": 32574759,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.06,
+        "round1_mean_ms": 47.1,
+        "round1_peak_vram_mib": 816.3,
+        "round2_median_ms": 64.37,
+        "round2_mean_ms": 64.39,
+        "round2_peak_vram_mib": 841.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_mild85_nogate",
+      "input_iou": 0.846801,
+      "output_iou": 0.852583,
+      "first_round_iou": 0.853038,
+      "clean_iou": 0.974091,
+      "rgb_iou": 0.5644,
+      "shift_iou": 0.82278,
+      "missing_iou": 0.863769,
+      "net_errors_removed": 71556,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.06,
+        "round1_mean_ms": 47.1,
+        "round1_peak_vram_mib": 816.3,
+        "round2_median_ms": 64.37,
+        "round2_mean_ms": 64.39,
+        "round2_peak_vram_mib": 841.3
+      }
+    },
+    {
+      "source": "lightweight/roof_light_v1v6_20261203/runs/v1_lite_neck/final_report.json",
+      "model": "v1_lite_neck",
+      "evaluation": "audit_1024_mild85_gated",
+      "input_iou": 0.846801,
+      "output_iou": 0.854634,
+      "first_round_iou": 0.854673,
+      "clean_iou": 0.98354,
+      "rgb_iou": 0.5644,
+      "shift_iou": 0.825293,
+      "missing_iou": 0.865361,
+      "net_errors_removed": 929987,
+      "parameters": 29675237,
+      "latency": {
+        "device": "cuda:0",
+        "precision": "bfloat16",
+        "resolution": "1024x1024",
+        "round1_median_ms": 47.06,
+        "round1_mean_ms": 47.1,
+        "round1_peak_vram_mib": 816.3,
+        "round2_median_ms": 64.37,
+        "round2_mean_ms": 64.39,
+        "round2_peak_vram_mib": 841.3
+      }
+    }
+  ]
+}

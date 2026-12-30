@@ -1,0 +1,11 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [smoke_x2] variant=x2 params=15.93M (<20M OK) backbone=early_lite_vmamba_t(extra=6,pre=True) device=cuda:0
+[smoke_x2 ep 1/2] loss=3.7421 val1024_cor=31.07% clean=34.98% aux=0.00% score=0.0079 (1.9s)
+[smoke_x2 ep 2/2] loss=3.3701 val1024_cor=50.14% clean=78.21% aux=0.00% score=0.4751 (0.7s)
+>>> [DONE smoke_x2] params=15.93M best_ep=2 BONAI_dir=35.59%(cln=51.46%) BONAI_cal=64.59%(cln=94.05%) | 3DS_cal=72.82%

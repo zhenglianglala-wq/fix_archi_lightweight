@@ -1,0 +1,26 @@
+目的：保持U-Net/ResNet18纠错基线，针对错误识别弱、单局部观察遗漏边段的问题，测试一个有论文依据的机制。
+当前基线是SMP 0.5.0 Unet/ResNet18，14,331,345参数，输入RGB+A共4通道。早期B已训练1200步；最近双视图/结构试验冻结B，仅短训新增头。删标类辅助识错F1=0表明该识错头塌缩；不能据此推断整个U-Net无法学习，也不能与实际纠正输出的删标F1混为一谈。
+
+检索流程：nature-academic-search，multi-source-search。当前academic-search MCP未挂载；OpenAlex回退检索返回429，CVF页面部分403，均保留失败记录。采用arXiv原文、作者官方Detectron2源码和CVF检索结果核验，CrossRef补充元数据。primary/sources.json保留原文/官方代码哈希。不是完整SOTA综述。
+
+本轮选择：PointRend: Image Segmentation as Rendering（CVPR 2020）
+原文：https://arxiv.org/html/1912.08193v2
+官方代码：https://github.com/facebookresearch/detectron2/tree/main/projects/PointRend
+可迁移机制：细粒度特征与粗预测融合；共享MLP点预测头；训练过采样3倍，75%不确定点加25%均匀点；推理逐级细分并重算不确定位置。语义任务可将整幅输入视为一个区域。
+本项目适配：U-Net/R18保持4通道，取原生解码特征16通道与stride4编码特征64通道，另取RGB/A和粗logit。MLP三层64通道，每层融合粗logit，输出可正可负的屋顶logit残差；残差末层零初始化，初始输出逐像素等于原U-Net。全图32×32点种子起步，64/128/256逐级细化，每级优先2048个不确定点；原RGB从不缩放成正方形ROI。整体残差插值并非影像超分，不增加原始信息。
+与原文区别：残差形式、U-Net骨干、64通道点头、显式RGB+A条件及BONAI监督是本项目改编；不称PointRend完整复现，不照搬COCO/Cityscapes成绩。
+约14018新增参数，准确参数数目由实验report.json输出核验。
+为什么先试：一条全图点场代替单个固定观察框，能测试细粒度证据是否帮助纠正；不保证解决高置信漏标，故训练保留均匀覆盖并在推理先建立全图规则种子。
+
+候选2：Mask Transfiner for High-Quality Instance Segmentation（CVPR 2022）
+原文：https://arxiv.org/html/2111.13673v1
+会议：https://openaccess.thecvf.com/content/CVPR2022/html/Ke_Mask_Transfiner_for_High-Quality_Instance_Segmentation_CVPR_2022_paper.html
+官方：https://github.com/SysCV/transfiner
+学习易出错的不一致区域，用四叉树节点和Transformer纠正。其不一致监督主要针对精细掩膜结构，不等同于本项目所有偏移/漏标错误；需要实例/RoI适配，当前未实现和训练。
+
+候选3：Focal Loss for Dense Object Detection（ICCV 2017）
+原文：https://arxiv.org/abs/1708.02002
+通过降低容易样本损失权重处理前景/背景失衡，可单独验证keep/add/erase类别塌缩。它是训练损失机制，不是更换网络骨干；不能保证直接纠正标注。当前未混入PointRend试验。
+
+实验规则：同一B检查点、同一40图训练/8图验证、同样正常/错误1:1配对与400更新、同一AdamW配方。两组均继续训练U-Net，且使用相同点采样辅助BCE监督，控制额外监督的影响；仅开启/关闭点头和推理残差场。点坐标候选随机种子同源，但模型变化会自然改变不确定点选择。没有与旧冻结120步实验直接相减归因。
+主要读数：纠错前后IoU、正常误改、修好/改坏、实际修改精确率、错误修复召回、2像素边界F1。辅助识错头不在新模型中，实际输出产生的keep/add/erase动作F1另列。公开H保持不变，官方test未用，没有新增人工H，不称SOTA。

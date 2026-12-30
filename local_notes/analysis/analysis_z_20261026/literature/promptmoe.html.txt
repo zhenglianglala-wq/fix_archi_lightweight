@@ -1,0 +1,193 @@
+
+
+
+
+
+    
+
+    
+
+    
+
+    
+CVPR 2026 Open Access Repository
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+        
+
+        
+
+    
+
+    
+
+        
+
+            
+CVPR 2026
+ 
+open access
+
+        
+
+        
+
+            These CVPR 2026 papers are the Open Access versions, provided by the
+
+Computer Vision Foundation.
+
+Except for the watermark, they are identical to the accepted versions;
+the final published version of the proceedings is available on IEEE Xplore.
+        
+
+        
+
+            This material is presented to ensure timely dissemination of scholarly and technical work.
+Copyright and all rights therein are retained by authors or by other copyright holders.
+All persons copying this information are expected to adhere to the terms and constraints invoked 
+by each author's copyright.
+
+            
+
+                
+
+                
+
+            
+
+
+        
+
+    
+
+    
+
+        
+ 
+Powered by:
+
+        
+
+        
+ 
+
+        
+ 
+
+        
+ 
+Sponsored by:
+
+        
+
+        
+
+        
+
+    
+
+
+
+
+
+
+    
+
+    
+
+        PromptMoE: A Segmentation Refinement Framework Leveraging Mixture of Experts for Improved Prompting
+    
+
+    
+
+    
+        
+Stephen Price, Danielle L. Cote, Elke A. Rundensteiner
+; Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026, pp. 6325-6335
+    
+
+    
+
+    
+Abstract
+
+    
+
+    
+
+    
+
+    High-quality segmentations are critical in vision tasks where boundary accuracy is important (e.g., medical diagnostics, quality control, etc.). Recently, promptable vision models have emerged as effective backbones for segmentation refinement frameworks. However, their performance not only hinges on prompt quality, they also must overcome noisy input masks and semantically ambiguous outputs from promptable models. Existing prompt-based refiners rely on fixed prompt rules, making them brittle to changing failure modes and new tasks or domains. We propose PromptMoE, a model-agnostic MoE-driven prompting refiner effective in segmentation refinement across tasks and domains. PromptMoE features three collaborative modules to refine an initial mask: our MoE-based Image-Informed Prompting framework (IIP) takes an image and coarse mask and produces a set of expert score maps to guide prompt generation, the Dynamic Expert Selector (DES) activates only the most relevant experts and fuses their maps to avoid dense evaluation and signal dilution, and the Prompt-Placement Explorer (PPE) explores the fused guidance map to place high-confidence spatially diverse point prompts. Across five benchmark datasets (BIG, VOC, DAVIS585, ECSSD, MSRA-B), PromptMoE achieves statistically significant gains over SOTA methods CascadePSP, SegRefiner, and SAMRefiner on semantic, instance, and salient tasks, with mean improvements of +6.24 IoU / +8.99 BIoU.
+    
+
+    
+
+    
+Related Material
+
+    
+
+    
+    
+
+[
+pdf
+]
+[
+supp
+]
+
+[
+bibtex
+]
+
+@InProceedings{Price_2026_CVPR,
+    author    = {Price, Stephen and Cote, Danielle L. and Rundensteiner, Elke A.},
+    title     = {PromptMoE: A Segmentation Refinement Framework Leveraging Mixture of Experts for Improved Prompting},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    month     = {June},
+    year      = {2026},
+    pages     = {6325-6335}
+}
+
+
+        
+
+
+
+

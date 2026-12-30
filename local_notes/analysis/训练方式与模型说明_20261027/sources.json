@@ -1,0 +1,59 @@
+[
+  {
+    "image": "paired_training.png",
+    "split": "train",
+    "training_step": 1,
+    "pair_slot": 0,
+    "source": {
+      "index": 52,
+      "image": "images/trainval/images/beijing_ms__L18_99312_215896__0_0.png",
+      "group": "L18_99312_215896",
+      "image_id": 621,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        369,
+        339,
+        256,
+        256
+      ]
+    },
+    "logged_pair": {
+      "patch_index": 52,
+      "variant": 0,
+      "flip_x": true,
+      "flip_y": false,
+      "input_order": [
+        "clean",
+        "dirty"
+      ],
+      "actual_changed_valid_pixels": 2966
+    },
+    "same_image": true,
+    "same_training_target": true,
+    "input_difference": "Original public roof annotation versus its synthetic shifted version",
+    "scope": "Exact replay of a pair from the actual training log; no attachment used as training target"
+  },
+  {
+    "image": "prediction_names.png",
+    "split": "validation",
+    "patch": 6,
+    "case": 70,
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    },
+    "prediction_files": [
+      "纠错/实验/roof_evidence_retrain_v1/rgb_evidence/validation_predictions.npz",
+      "纠错/实验/roof_evidence_retrain_v1/conditional_baseline/validation_predictions.npz"
+    ]
+  }
+]

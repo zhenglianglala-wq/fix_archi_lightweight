@@ -1,0 +1,30 @@
+{
+  "seed": 20261127,
+  "patch_size": 512,
+  "native_eval_size": 1024,
+  "rounds": 2,
+  "max_rounds_eval": 4,
+  "early_stop_tol": 0.001,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 4,
+  "workers_per_gpu": 2,
+  "precision": "bfloat16",
+  "epochs": 24,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "clean_every": 4,
+  "excluded_groups": ["L18_107040_219552"],
+  "loss_weights": {
+    "rgb_aux_weight": 0.5,
+    "proposal_weight": 1.0,
+    "accept_weight": 0.5,
+    "error_focus_weight": 3.0,
+    "clean_preserve_weight": 1.5
+  },
+  "default_accept_rule": {
+    "add_minimum": 0.65,
+    "erase_minimum": 0.65,
+    "margin": 0.08
+  }
+}

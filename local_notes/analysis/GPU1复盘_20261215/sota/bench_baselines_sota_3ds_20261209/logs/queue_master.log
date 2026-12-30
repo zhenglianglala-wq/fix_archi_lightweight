@@ -1,0 +1,3 @@
+=== [GPU1 BASELINES + SOTA 3DS QUEUE START] 2026年 12月 09日 星期三 10:47:26 CST ===
+>>> [START raw_vmamba_t_3ds] 2026年 12月 09日 星期三 10:47:26 CST
+/home/sxzx409/roof_correction/lightweight/bench_baselines_sota_3ds_20261209/code/run_queue_baselines_sota_gpu1.sh: 第 38 行： 3189463 已杀死                  "$pybin" "$SCRIPT" --work-root "$WORK_ROOT" --cache "$CACHE" --multi-data-manifest "$MANIFEST" --run-name "$name" --min-epochs 10 --patience 5 --max-epochs 60 --clean-min-calib 0.983 "$@" > "$WORK_ROOT/logs/${name}.log" 2>&1

@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-19",
+  "thread_id": "01a1f179-0b3f-7b31-aa32-705e26c1f956",
+  "target_scope_user_confirmed": "仅高层或指定目标屋顶；厂区非目标",
+  "evidence_level": "回传JSON计数及源码核验，不是全量预测像素重算",
+  "files": {
+    "纠错/迁移/edit_accept_20261118/calibrate_crop/accept_record.json": {
+      "bytes": 18087,
+      "sha256": "3fcf3fd3866e527756820b5b4e04a1395973af5070a8d9a8790d5cec6e40cdc8"
+    },
+    "纠错/迁移/edit_accept_20261118/calibrate_crop/metrics.json": {
+      "bytes": 5324242,
+      "sha256": "ab9c7e864b19a9c3c3784aa117cd033ff0687094db83ce7d51e2d13dcdb4ee2a"
+    },
+    "纠错/迁移/edit_accept_20261118/calibrate_crop/per_case.jsonl.###": {
+      "bytes": 16179200,
+      "sha256": "03c86e3231fdc08dc1d21f6971a47ac69195c755e22f6430d3faed0919a893f0"
+    }
+  },
+  "aggregate_rounds_checked": 225,
+  "partial_per_case_complete_records": 235,
+  "partial_per_case_expected_records": 1440,
+  "partial_per_case_errors": [
+    {
+      "line": 236,
+      "error": "Unterminated string starting at: line 1 column 52945 (char 52944)"
+    }
+  ],
+  "all_rounds_arithmetic_checked": 10800,
+  "code_binding_files": 75,
+  "code_binding_mismatches": [
+    {
+      "file": "纠错/代码/edit_accept/dependency_hashes.json",
+      "recorded": "3eb7c628c0b576db35b9e503b33a135ee1b29a8eaed8f747458d08719c0957b4",
+      "local": "946cc4bce510fc682ad0e1360cf0cb2aaf69f1fcbb1407f760792238e7e31d35"
+    },
+    {
+      "file": "纠错/代码/iterative_correction/objectives.py",
+      "recorded": "86f4b7045640f615df846b7bcbb4019e53113924425d9d21ea4d8d209f25e2aa",
+      "local": "0b4e0d048639925152a89206192f81d8e5c2d4995b84aeb960a88656dd6cb55d"
+    }
+  ],
+  "selected": null,
+  "rules": {
+    "head_0": {
+      "corrupted_first": 0.7087094523324979,
+      "corrupted_last": 0.710379882119836,
+      "clean_last": 0.9797614316011529,
+      "lock_quality_pass": false,
+      "clean_pass": false,
+      "damage_reduction": 0.7393866080985281,
+      "final_net_repaired": 18614701,
+      "final_net_damaged": 4968748,
+      "blocked_repair_events": 137,
+      "prevented_damage_events": 2040
+    },
+    "head_1": {
+      "corrupted_first": 0.6729510926500379,
+      "corrupted_last": 0.6747490333917561,
+      "clean_last": 0.9882273704936226,
+      "lock_quality_pass": false,
+      "clean_pass": false,
+      "damage_reduction": 0.872363168500726,
+      "final_net_repaired": 14562882,
+      "final_net_damaged": 2623632,
+      "blocked_repair_events": 154,
+      "prevented_damage_events": 6914
+    },
+    "head_2": {
+      "corrupted_first": 0.7063677510892877,
+      "corrupted_last": 0.7101675598499115,
+      "clean_last": 0.9822866243493552,
+      "lock_quality_pass": false,
+      "clean_pass": false,
+      "damage_reduction": 0.7873390192084341,
+      "final_net_repaired": 18034087,
+      "final_net_damaged": 4767496,
+      "blocked_repair_events": 69,
+      "prevented_damage_events": 1592
+    },
+    "head_3": {
+      "corrupted_first": 0.6708634062930615,
+      "corrupted_last": 0.675051391548785,
+      "clean_last": 0.9911592665621181,
+      "lock_quality_pass": false,
+      "clean_pass": true,
+      "damage_reduction": 0.9070271987774238,
+      "final_net_repaired": 13708666,
+      "final_net_damaged": 2134143,
+      "blocked_repair_events": 17,
+      "prevented_damage_events": 1438
+    },
+    "head_4": {
+      "corrupted_first": 0.593565370170911,
+      "corrupted_last": 0.5941136821343229,
+      "clean_last": 0.9955972241252167,
+      "lock_quality_pass": false,
+      "clean_pass": true,
+      "damage_reduction": 0.9731843823188778,
+      "final_net_repaired": 7099907,
+      "final_net_damaged": 648733,
+      "blocked_repair_events": 146,
+      "prevented_damage_events": 2562
+    },
+    "head_5": {
+      "corrupted_first": 0.6607733039104242,
+      "corrupted_last": 0.6653600966923469,
+      "clean_last": 0.9944762256915705,
+      "lock_quality_pass": false,
+      "clean_pass": true,
+      "damage_reduction": 0.9261198053163916,
+      "final_net_repaired": 11932592,
+      "final_net_damaged": 1794383,
+      "blocked_repair_events": 7,
+      "prevented_damage_events": 165
+    }
+  },
+  "native_1024": "仅截图，未找到原始metrics/accept_record",
+  "formal_training": "仅截图报告8epoch/best ep8，未找到history/metadata/权重，不能独立验证冻结与CUDA",
+  "attachments": [
+    {
+      "path": "thread_history/01a1f179-0b3f-7b31-aa32-705e26c1f956/attachments/codex-clipboard-126fc2f4-0f6a-4ac2-a062-e69b9be5173d.png",
+      "sha256": "0e03c5c1e060f4f05748a07e35c2d97097c64b5657af64d7b00fa8d162fa9adc",
+      "scope": "用户回传报告截图，仅追溯，不用于训练或像素计分"
+    },
+    {
+      "path": "thread_history/01a1f179-0b3f-7b31-aa32-705e26c1f956/attachments/codex-clipboard-bf1fb280-3425-4ab7-985a-b2a67c749335.png",
+      "sha256": "7bc6dbf1bacebb2b9973c57d461c149c580b133cffbe5c35fda4c5b657bdead5",
+      "scope": "用户回传报告截图，仅追溯，不用于训练或像素计分"
+    }
+  ],
+  "new_training_run": false
+}

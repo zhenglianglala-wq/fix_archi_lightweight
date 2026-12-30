@@ -1,0 +1,35 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [PureLite-P7] Warm-started from /home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/runs/p6_obj_gate_style_film/best.pt: {'loaded': 688, 'skipped': 0, 'total_target': 696}
+Traceback (most recent call last):
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 665, in <module>
+    main()
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 569, in main
+    best_s1 = _run_stage(
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_purelite.py", line 400, in _run_stage
+    for step_idx, batch in enumerate(loader, start=1):
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+    data = self._next_data()
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1344, in _next_data
+    return self._process_data(data)
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1370, in _process_data
+    data.reraise()
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/_utils.py", line 706, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 309, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 55, in fetch
+    return self.collate_fn(data)
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 299, in _collate_branch
+    out[k] = np.stack([it[k].numpy() for it in items])
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/numpy/core/shape_base.py", line 449, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+

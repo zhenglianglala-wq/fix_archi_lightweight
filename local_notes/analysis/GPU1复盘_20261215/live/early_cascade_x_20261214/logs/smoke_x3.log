@@ -1,0 +1,4 @@
+>>> [smoke_x3] variant=x3 params=11.84M (<20M OK) backbone=timm_hrnet_w18_early7ch(w32_sliced:1926/1926,exact:468) device=cuda:0
+[smoke_x3 ep 1/2] loss=3.8412 val1024_cor=36.08% clean=43.60% aux=62.01% score=0.1102 (1.8s)
+[smoke_x3 ep 2/2] loss=3.5208 val1024_cor=51.37% clean=75.06% aux=62.01% score=0.4607 (1.2s)
+>>> [DONE smoke_x3] params=11.84M best_ep=2 BONAI_dir=48.40%(cln=66.09%) BONAI_cal=66.68%(cln=97.68%) | 3DS_cal=73.42%

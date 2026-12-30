@@ -1,0 +1,86 @@
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+---------------- trying to import iGEMM implementation for large-kernel conv
+---------------- found no iGEMM. use original conv. follow https://github.com/AILab-CVC/UniRepLKNet to install it.
+>>> [raw_overlock_t_3ds] model=raw_overlock_t params=36.23M device=cuda:0
+[raw_overlock_t_3ds ep 1/60] n=4824 loss=0.9675 cor=71.59% clean=87.04% score=0.7022 (531.4s)
+[raw_overlock_t_3ds ep 2/60] n=4824 loss=0.7336 cor=75.56% clean=90.64% score=0.7590 (497.1s)
+[raw_overlock_t_3ds ep 3/60] n=4824 loss=0.5778 cor=76.71% clean=90.51% score=0.7666 (478.5s)
+[raw_overlock_t_3ds ep 4/60] n=4824 loss=0.4680 cor=77.67% clean=92.19% score=0.7864 (506.3s)
+[raw_overlock_t_3ds ep 5/60] n=4824 loss=0.3902 cor=77.81% clean=93.94% score=0.8006 (518.4s)
+[raw_overlock_t_3ds ep 6/60] n=4824 loss=0.3431 cor=78.00% clean=92.31% score=0.7899 (496.3s)
+[raw_overlock_t_3ds ep 7/60] n=4824 loss=0.3104 cor=77.78% clean=93.61% score=0.7980 (497.4s)
+[raw_overlock_t_3ds ep 8/60] n=4824 loss=0.2897 cor=78.76% clean=93.63% score=0.8054 (495.5s)
+[raw_overlock_t_3ds ep 9/60] n=4824 loss=0.2715 cor=78.77% clean=92.48% score=0.7969 (508.0s)
+[raw_overlock_t_3ds ep 10/60] n=4824 loss=0.2601 cor=78.47% clean=93.34% score=0.8011 (483.5s)
+[raw_overlock_t_3ds ep 11/60] n=4824 loss=0.2513 cor=78.45% clean=94.96% score=0.8131 (496.0s)
+[raw_overlock_t_3ds ep 12/60] n=4824 loss=0.2398 cor=79.14% clean=94.07% score=0.8116 (476.9s)
+[raw_overlock_t_3ds ep 13/60] n=4824 loss=0.2378 cor=78.94% clean=92.54% score=0.7986 (491.0s)
+[raw_overlock_t_3ds ep 14/60] n=4824 loss=0.2296 cor=79.92% clean=93.74% score=0.8150 (515.9s)
+[raw_overlock_t_3ds ep 15/60] n=4824 loss=0.2269 cor=79.66% clean=93.03% score=0.8077 (482.5s)
+[raw_overlock_t_3ds ep 16/60] n=4824 loss=0.2227 cor=80.03% clean=94.13% score=0.8187 (495.0s)
+[raw_overlock_t_3ds ep 17/60] n=4824 loss=0.2138 cor=79.97% clean=93.51% score=0.8136 (494.6s)
+[raw_overlock_t_3ds ep 18/60] n=4824 loss=0.2115 cor=80.18% clean=94.40% score=0.8219 (482.9s)
+[raw_overlock_t_3ds ep 19/60] n=4824 loss=0.2093 cor=80.29% clean=93.82% score=0.8184 (496.2s)
+[raw_overlock_t_3ds ep 20/60] n=4824 loss=0.2026 cor=79.77% clean=91.67% score=0.7983 (503.3s)
+[raw_overlock_t_3ds ep 21/60] n=4824 loss=0.1980 cor=80.01% clean=92.65% score=0.8075 (483.6s)
+[raw_overlock_t_3ds ep 22/60] n=4824 loss=0.1984 cor=80.62% clean=93.46% score=0.8181 (496.8s)
+[raw_overlock_t_3ds ep 23/60] n=4824 loss=0.1968 cor=80.71% clean=93.08% score=0.8159 (487.9s)
+>>> [raw_overlock_t_3ds] Early stopped at ep 23 (best ep=18, score=0.8219)
+>>> [DONE raw_overlock_t_3ds] params=36.23M best_ep=18 BONAI_direct=79.27%(cln=93.77%) BONAI_cal=79.55%(cln=97.45%) | 3DS_cal=0.00% (WHU=0.00%, Inria=0.00%)

@@ -1,0 +1,26 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [pure_bgpeel_solo_3ds] variant=pure_bgpeel_solo params=15.85M (<20M OK) device=cuda:0
+[pure_bgpeel_solo_3ds stage0_peel_rgb 1/6] loss=1.7892 (384.6s)
+[pure_bgpeel_solo_3ds stage0_peel_rgb 2/6] loss=1.4288 (387.4s)
+[pure_bgpeel_solo_3ds stage0_peel_rgb 3/6] loss=1.2882 (379.4s)
+[pure_bgpeel_solo_3ds stage0_peel_rgb 4/6] loss=1.2049 (378.7s)
+[pure_bgpeel_solo_3ds stage0_peel_rgb 5/6] loss=1.1519 (389.7s)
+[pure_bgpeel_solo_3ds stage0_peel_rgb 6/6] loss=1.1090 (389.4s)
+[pure_bgpeel_solo_3ds ep 1/60] loss=2.2337 val1024_cor=77.20% clean=99.19% rgb=56.40% score=0.8270 (620.9s)
+[pure_bgpeel_solo_3ds ep 2/60] loss=1.9713 val1024_cor=79.83% clean=96.06% rgb=56.10% score=0.8317 (617.7s)
+[pure_bgpeel_solo_3ds ep 3/60] loss=1.8448 val1024_cor=80.44% clean=93.78% rgb=56.48% score=0.8191 (616.0s)
+[pure_bgpeel_solo_3ds ep 4/60] loss=1.7737 val1024_cor=80.54% clean=93.62% rgb=56.09% score=0.8187 (616.0s)
+[pure_bgpeel_solo_3ds ep 5/60] loss=1.7094 val1024_cor=81.13% clean=95.43% rgb=56.59% score=0.8367 (612.9s)
+[pure_bgpeel_solo_3ds ep 6/60] loss=1.6823 val1024_cor=81.01% clean=93.54% rgb=57.34% score=0.8216 (612.7s)
+[pure_bgpeel_solo_3ds ep 7/60] loss=1.6361 val1024_cor=79.35% clean=91.11% rgb=57.83% score=0.7910 (615.5s)
+[pure_bgpeel_solo_3ds ep 8/60] loss=1.5999 val1024_cor=80.62% clean=94.30% rgb=57.14% score=0.8244 (614.7s)
+[pure_bgpeel_solo_3ds ep 9/60] loss=1.5918 val1024_cor=80.96% clean=95.18% rgb=57.70% score=0.8336 (613.2s)
+[pure_bgpeel_solo_3ds ep 10/60] loss=1.5573 val1024_cor=80.76% clean=94.61% rgb=56.40% score=0.8278 (640.9s)
+>>> [pure_bgpeel_solo_3ds] Early stopped at ep 10 (best ep=5, score=0.8367)
+>>> [DONE pure_bgpeel_solo_3ds] params=15.85M best_ep=5 BONAI_cal=77.81%(cln=98.84%,rgb=54.06%) | 3DS_cal=0.00% (WHU=0.00%, Inria=0.00%)

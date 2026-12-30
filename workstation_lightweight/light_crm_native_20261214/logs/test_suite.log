@@ -1,0 +1,7 @@
+...tmpwq23ub58 {"epoch": 1, "steps": 1, "loss": 2.9983725547790527, "lr": 0.0003, "quick_calibration": {"rules": {"test": {"add": 0.6, "keep": 0.4, "clean": 1.0, "iou": 0.0, "passed": true}}, "macro": 0.0, "min_clean": 1.0, "passed": true, "score": 0.0}, "stale": 0, "best_epoch": 1, "seconds": 0.7}
+tmpwq23ub58 {"epoch": 2, "steps": 2, "loss": 3.1152000427246094, "lr": 0.0002997072184669229, "quick_calibration": {"rules": {"test": {"add": 0.55, "keep": 0.4, "clean": 0.9993964996982498, "iou": 0.0012102037600248525, "passed": true}}, "macro": 0.0012102037600248525, "min_clean": 0.9993964996982498, "passed": true, "score": 0.0012102037600248525}, "stale": 1, "best_epoch": 1, "seconds": 0.3}
+.
+----------------------------------------------------------------------
+Ran 4 tests in 2.105s
+
+OK

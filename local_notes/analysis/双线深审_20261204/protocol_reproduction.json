@@ -1,0 +1,48 @@
+{
+  "accuracy_queue_missing_external_args": {
+    "actual_flags": [
+      "--work-root",
+      "--cache",
+      "--config",
+      "--run-name",
+      "--overlock-vendor-dir",
+      "--overlock-pretrained",
+      "--dino-weight"
+    ],
+    "parsed_whu_root": null,
+    "parsed_inria_root": null
+  },
+  "prepare_manifest_metadata_failure": {
+    "type": "UnidentifiedImageError",
+    "message": "cannot identify image file '/Volumes/zhengliangl/architecture/纠错/分析/双线深审_20261204/synthetic_protocol_fixture/WHU/val/Mask/._only_val.png'"
+  },
+  "cross_line_external_protocol_difference": {
+    "light_source": {
+      "dataset": "whu",
+      "image": "only_val.png",
+      "mode": "shift",
+      "severity": "severe"
+    },
+    "accuracy_source": {
+      "dataset": "whu",
+      "image": "only_test.png",
+      "city": "christchurch",
+      "mode": "shift",
+      "severity": "severe"
+    },
+    "light_instance_count": 1,
+    "accuracy_instance_count": 2
+  },
+  "explicit_checkpoint_overridden": {
+    "light": [
+      "REQUESTED_WEIGHTS",
+      "STALE_BEST_WEIGHTS"
+    ],
+    "accuracy": [
+      "REQUESTED_WEIGHTS",
+      "STALE_BEST_WEIGHTS"
+    ]
+  },
+  "mild85_single_instance_missing_input_iou": 0.0,
+  "ignored_region_pixel_and_boundary_counts_invariant": true
+}

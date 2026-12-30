@@ -1,0 +1,111 @@
+{
+  "searched_on": "2026-11-24",
+  "workflow": "multi-source-search",
+  "scope": "普通屋顶标注纠错；论文指标只描述各自协议，不与本项目直接排名",
+  "search_limits": [
+    "academic-search MCP工具未接入；OpenAlex备用脚本因本机CA证书校验失败退出，未关闭TLS校验",
+    "改用联网检索、arXiv全文、CVF/ICLR/期刊官方页面及作者仓库核验",
+    "部分CVF/出版商全文返回403；只对已读到的原文或官方表格报告数值",
+    "本次检索未找到与本项目BONAI地理划分、四类扰乱、clean保持和闭环验收完全相同的外部榜单；不是穷尽性系统综述"
+  ],
+  "papers": [
+    {
+      "id": "IUR-Net-2025",
+      "title": "IUR-Net: A Multi-Stage Framework for Label Refinement Tasks in Noisy Remote Sensing Samples",
+      "venue": "Remote Sensing 2025, 17(13), 2125",
+      "paper": "https://www.mdpi.com/2072-4292/17/13/2125",
+      "doi": "10.3390/rs17132125",
+      "code": "https://github.com/WHUXyb/IUR-Net",
+      "verified_result": "表2 WHU-LR 73.27→95.69% IoU；表3 ResNet-50 95.70±0.15%；EVLAB-LR建筑81.55→94.47%",
+      "metric_clarification": "表2 Noisy label列的模型对照使用同类影像特征提取网络；不宜把73.27直接解释为本项目式的原始扰乱输入成绩。95.70是完整模型输出IoU，不是未改坏输入组的保持成绩。",
+      "protocol": "影像+旧标注输入、更新参考监督；WHU-LR由WHU-CD构建，另有0~5像素偏移和对象增删；不是BONAI屋顶四类扰乱协议",
+      "module_to_borrow": "多尺度影像特征与标注嵌入的差分定位；先查错再接受修改",
+      "integration_status": "待验证设计，不是已经完成的融合或复现",
+      "code_caveat": "已读公开IURNet.py/attention_block.py/predict.py：依赖仓库未列出的models.HRNet、models.ResNet、dataset.data_load等；名为ResNet50的分支实际调用HRNetV2。不能宣称直接运行即可复现论文表格；仅借鉴明确模块思想，代码/权重对应关系需核验。"
+    },
+    {
+      "id": "SAMRefiner-2025",
+      "title": "SAMRefiner: Taming Segment Anything Model for Universal Mask Refinement",
+      "venue": "ICLR 2025",
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/90800f46f84381b7891e1378ee850013-Abstract-Conference.html",
+      "arxiv": "https://arxiv.org/html/2502.06756v1",
+      "code": "https://github.com/linyq2117/SAMRefiner",
+      "verified_result": "附录表9(a)，BIG、DeepLabV3+粗掩膜：89.4→93.9% IoU",
+      "module_to_borrow": "容错点/框/软掩膜提示，多对象拆分再合并",
+      "limits": "自然图像粗掩膜细化；不提供本项目clean≥99%保证。仅从已有对象提提示可能找不回整栋漏标；自动提示须来自输入/模型证据，不能由参考框/真实错误点生成。",
+      "priority": "候选替换的次序靠后；若接受头仍不能有效筛选，再单独测试，不与新接受头同时更换"
+    },
+    {
+      "id": "PromptMoE-2026",
+      "title": "PromptMoE: A Segmentation Refinement Framework Leveraging Mixture of Experts for Improved Prompting",
+      "venue": "CVPR 2026, 6325–6335（CVF官方条目已核验；仓库仍保留Submitted旧字样）",
+      "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.html",
+      "supplement": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Price_PromptMoE_A_Segmentation_CVPR_2026_supplemental.pdf",
+      "code": "https://github.com/sprice134/PromptMoE",
+      "verified_result": "作者五数据集评估平均相对未细化掩膜+6.24 IoU/+8.99 BIoU个百分点；不是相对SAMRefiner多6.24点，更不是屋顶绝对精度",
+      "module_to_borrow": "根据影像-掩膜选择少量互补提示，再产生空间分散的提示点",
+      "limits": "依赖SAM等预训练；预训练重叠、计算成本、roof/footprint及整栋漏标须独立验证；不可把路由器再叠入当前头当作必然提升"
+    },
+    {
+      "id": "SegRefiner-2024",
+      "title": "SegRefiner: Towards Model-Agnostic Segmentation Refinement with Discrete Diffusion Process",
+      "venue": "CVPR 2024；2023-12 arXiv首版",
+      "paper": "https://arxiv.org/html/2312.12425",
+      "code": "https://github.com/MengyuWang826/SegRefiner",
+      "verified_result": "BIG表1：DeepLabV3+粗掩膜89.42→94.86% IoU；FCN-8s 72.39→86.95%；不是一个通用固定精度",
+      "module_to_borrow": "训练与推理对应的条件去噪、状态转移及全局到局部细化",
+      "limits": "不能在现有±0.6纠错器外直接套用扩散公式；替换状态更新需要匹配训练，属于较大改动。作者跨域结果也不保证任意粗掩膜都改善。",
+      "priority": "保留为候选生成器替换路线，非本轮最小实验"
+    },
+    {
+      "id": "OBMv2-PolyFootNet",
+      "title": "OBMv2: Extracting polygonal footprints in off-nadir images with multi-level information system",
+      "venue": "arXiv:2408.08645v3；作者当前实现重命名为PolyFootNet",
+      "paper": "https://arxiv.org/html/2408.08645v3",
+      "code": "https://github.com/likaiucas/PolyFootNet",
+      "verified_result": "BONAI表1 R.IoU：OBM73.8%、屋顶提示重训OBM76.5%、OBMv2 mask77.7%；OBMv2 R.BIoU50.0%",
+      "protocol": "表1涉及提示模式，原文明确精确建筑框提示是性能上界；不是从扰乱掩膜自主纠错，更不是我们的语义像素四模式平均",
+      "module_to_borrow": "可研究SAM图像特征作为独立候选证据；不移植roof-to-footprint偏移任务作为屋顶错位修复",
+      "code_caveat": "作者仓库说明部分多边形代码未公开，推理需借OBM；不能视为完整现成替代系统"
+    },
+    {
+      "id": "BACNet-alignment-2026",
+      "title": "Automatic alignment- and correction-based building labeling method for intelligent dataset updating",
+      "venue": "Geo-spatial Information Science, online 2026-03-05",
+      "doi": "10.1080/10095020.2026.2628441",
+      "paper": "https://doi.org/10.1080/10095020.2026.2628441",
+      "verified_result": "本文未完整核实数值表，不报精度排名；勿与其他同名BACNet混淆",
+      "module_to_borrow": "实例匹配+空间变换，将几何错位与对象增删分开处理",
+      "limits": "作者指出roof/footprint视差限制；未核实可直接使用的官方完整代码。只作偏移修复后备思想，不与接受头同轮改。"
+    },
+    {
+      "id": "AIO2-2024",
+      "title": "AIO2: Online Correction of Object Labels for Deep Learning with Incomplete Annotation in Remote Sensing Image Segmentation",
+      "venue": "IEEE TGRS 2024",
+      "doi": "10.1109/TGRS.2024.3373908",
+      "paper": "https://arxiv.org/html/2403.01641v1",
+      "code": "https://github.com/zhu-xlab/AIO2",
+      "module_to_borrow": "对象级遗漏候选与EMA稳定监督",
+      "limits": "在线训练的footprint漏标鲁棒性，不是冻结屋顶纠错闭环；EMA教师不保证独立正确。此前已检索过，本次仅更新适用性，不重复作为新发现。"
+    },
+    {
+      "id": "CascadePSP-2020",
+      "title": "CascadePSP: Toward Class-Agnostic and Very High-Resolution Segmentation via Global and Local Refinement",
+      "venue": "CVPR 2020",
+      "paper": "https://arxiv.org/abs/2005.02551",
+      "code": "https://github.com/hkchengrex/CascadePSP",
+      "module_to_borrow": "全局一致性+原分辨率局部细化，可作为放大模块的匹配设计参照",
+      "limits": "本项目旧放大并未因此自动有效；先定位剩余边界错误，再设计新闭环中的单模块比较。"
+    },
+    {
+      "id": "ObliCity-DragRoof-2026",
+      "title": "ObliCity: A Benchmark and Baseline for Roof-to-Ground Projection Displacement Correction",
+      "venue": "arXiv:2607.25210v1 preprint，未据异常HTML Journal字段认定期刊录用",
+      "paper": "https://arxiv.org/html/2607.25210v1",
+      "code": "https://github.com/likaiucas/DragRoof",
+      "verified_result": "第5.3节报告对BONAI新增634、删除1320、修改11912条标注；属于作者的数据修订统计，不是自动屋顶纠错精度",
+      "limits": "主要任务是已定位屋顶到地基的投影偏移；不能拿其向量精度与本项目IoU排名。修订参考是否已完整公开、版本/roof语义/分组和当前文件差别待核；不覆盖本项目原参考，不改变验收数据。"
+    }
+  ],
+  "work_performed": "联网核验论文/模型，读取本项目源码，复算已有消融与逐轮汇总；未安装外部模型、下载大权重或启动新训练/推理"
+}

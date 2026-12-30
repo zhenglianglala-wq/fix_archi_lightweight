@@ -1,0 +1,28 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [PureLite-P5] Warm-started from /home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/runs/p1_peel_prompt_phys3d/best.pt: {'loaded': 558, 'skipped': 2, 'total_target': 679}
+[purelite_p5 stage1_proposal 1/18] n=8024 sz=512 loss=2.0277 corrupted=0.7853 clean=0.9824 rgb=0.5890 score=0.8345 (1198.1s)
+[purelite_p5 stage1_proposal 2/18] n=8024 sz=512 loss=1.6786 corrupted=0.7933 clean=0.9806 rgb=0.6017 score=0.8401 (1198.3s)
+[purelite_p5 stage1_proposal 3/18] n=8024 sz=512 loss=1.5993 corrupted=0.7979 clean=0.9747 rgb=0.6042 score=0.8414 (1186.7s)
+[purelite_p5 stage1_proposal 4/18] n=8024 sz=512 loss=1.5666 corrupted=0.8029 clean=0.9750 rgb=0.6041 score=0.8459 (1184.0s)
+[purelite_p5 stage1_proposal 5/18] n=8024 sz=512 loss=1.5155 corrupted=0.7992 clean=0.9851 rgb=0.6072 score=0.8456 (1184.1s)
+[purelite_p5 stage1_proposal 6/18] n=8024 sz=512 loss=1.5031 corrupted=0.7987 clean=0.9842 rgb=0.6070 score=0.8451 (1179.4s)
+[purelite_p5 stage1_proposal 7/18] n=8024 sz=512 loss=1.4461 corrupted=0.8128 clean=0.9801 rgb=0.6094 score=0.8546 (1168.2s)
+[purelite_p5 stage1_proposal 8/18] n=8024 sz=512 loss=1.4266 corrupted=0.8090 clean=0.9826 rgb=0.6084 score=0.8524 (1170.2s)
+[purelite_p5 stage1_proposal 9/18] n=8024 sz=512 loss=1.4232 corrupted=0.8084 clean=0.9818 rgb=0.6070 score=0.8517 (1169.0s)
+[purelite_p5 stage1_proposal 10/18] n=8024 sz=512 loss=1.4075 corrupted=0.8056 clean=0.9841 rgb=0.6141 score=0.8502 (1179.3s)
+[purelite_p5 stage1_proposal 11/18] n=8024 sz=512 loss=1.4087 corrupted=0.8063 clean=0.9833 rgb=0.6147 score=0.8506 (1169.7s)
+[purelite_p5 stage1_proposal 12/18] n=8024 sz=512 loss=1.3924 corrupted=0.8088 clean=0.9771 rgb=0.6140 score=0.8508 (1207.8s)
+[purelite_p5 stage1_proposal] 连续 5 轮未提升，触发早停。
+[purelite_p5 stage2_accept 1/6] n=8024 sz=512 loss=0.0376 corrupted=0.8194 clean=0.9741 rgb=0.6094 score=0.8563 (556.8s)
+[purelite_p5 stage2_accept 2/6] n=8024 sz=512 loss=0.0353 corrupted=0.8206 clean=0.9725 rgb=0.6094 score=0.8536 (563.2s)
+[purelite_p5 stage2_accept 3/6] n=8024 sz=512 loss=0.0355 corrupted=0.8180 clean=0.9772 rgb=0.6094 score=0.8578 (588.3s)
+[purelite_p5 stage2_accept 4/6] n=8024 sz=512 loss=0.0342 corrupted=0.8202 clean=0.9753 rgb=0.6094 score=0.8590 (568.7s)
+[purelite_p5 stage2_accept 5/6] n=8024 sz=512 loss=0.0347 corrupted=0.8193 clean=0.9766 rgb=0.6094 score=0.8586 (571.4s)
+[purelite_p5 stage2_accept 6/6] n=8024 sz=512 loss=0.0336 corrupted=0.8190 clean=0.9772 rgb=0.6094 score=0.8585 (567.6s)
+=== PureLite-P5 3DS Audit === {"run_name": "p5_dual_fft_shift_align", "params_m": 15.81, "bonai_init": 75.29, "bonai_gated": 80.29, "bonai_tta": 78.66, "bonai_clean": 97.9, "bonai_rgb": 56.05, "3ds_gated": 87.66, "r1_ms": 89.66, "oracle_99": {"iou_90": 24.3, "iou_95": 46.23, "iou_98": 73.67, "iou_99": 87.38}}

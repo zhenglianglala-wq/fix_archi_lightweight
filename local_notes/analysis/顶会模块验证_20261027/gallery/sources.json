@@ -1,0 +1,180 @@
+[
+  {
+    "figure": "case70_中文纠错对照.png",
+    "case": 70,
+    "selection": "fixed public case, shift or normal input",
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "case6_中文纠错对照.png",
+    "case": 6,
+    "selection": "fixed public case, shift or normal input",
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "全图点场与细化位置.png",
+    "case": 70,
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "size": [
+          32,
+          32
+        ],
+        "points": 1024,
+        "kind": "global_regular_seed"
+      },
+      {
+        "size": [
+          64,
+          64
+        ],
+        "points": 2048,
+        "kind": "uncertain_subdivision"
+      },
+      {
+        "size": [
+          128,
+          128
+        ],
+        "points": 2048,
+        "kind": "uncertain_subdivision"
+      },
+      {
+        "size": [
+          256,
+          256
+        ],
+        "points": 2048,
+        "kind": "uncertain_subdivision"
+      }
+    ],
+    "reference_used_for_point_selection": false
+  },
+  {
+    "figure": "失败_clean.png",
+    "case": 60,
+    "selection": "lowest point-head minus matched-control IoU per condition",
+    "source": {
+      "index": 60,
+      "image": "images/trainval/images/shanghai_arg__L18_107136_219504__0_0.png",
+      "group": "L18_107136_219504",
+      "image_id": 485,
+      "annotation": "bonai_shanghai_trainval.json",
+      "crop_xywh": [
+        768,
+        768,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "失败_shift.png",
+    "case": 113,
+    "selection": "lowest point-head minus matched-control IoU per condition",
+    "source": {
+      "index": 49,
+      "image": "images/trainval/images/shanghai_ms__L18_107008_219592__1024_1024.png",
+      "group": "L18_107008_219592",
+      "image_id": 1304,
+      "annotation": "bonai_shanghai_trainval.json",
+      "crop_xywh": [
+        357,
+        25,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "失败_partial.png",
+    "case": 137,
+    "selection": "lowest point-head minus matched-control IoU per condition",
+    "source": {
+      "index": 9,
+      "image": "images/trainval/images/beijing_ms__L18_99320_216040__0_1024.png",
+      "group": "L18_99320_216040",
+      "image_id": 642,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        0,
+        0,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "失败_missing.png",
+    "case": 205,
+    "selection": "lowest point-head minus matched-control IoU per condition",
+    "source": {
+      "index": 13,
+      "image": "images/trainval/images/beijing_ms__L18_99320_216040__0_1024.png",
+      "group": "L18_99320_216040",
+      "image_id": 642,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        594,
+        0,
+        256,
+        256
+      ]
+    }
+  },
+  {
+    "figure": "失败_mixed.png",
+    "case": 290,
+    "selection": "lowest point-head minus matched-control IoU per condition",
+    "source": {
+      "index": 34,
+      "image": "images/trainval/images/haerbin_arg__L18_93536_223304__1024_0.png",
+      "group": "L18_93536_223304",
+      "image_id": 67,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        658,
+        0,
+        256,
+        256
+      ]
+    }
+  }
+]

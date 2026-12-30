@@ -1,0 +1,15 @@
+请新建Sig事项，标题精确为“屋顶纠错精简与速度验证”，立即派发到deviceId=dev_dd91348c1529（sxzx409-Z790-D-DDR4），agent=pi，普通目录仓库agent（/home/sxzx409/.pi/agent），mode=write以使用bash。用户明确授权本次模型精简验证；不要再问批准，不要向旧空master仓库建worktree。
+已派发：thread t_01M86MJY9AEQ6VC4YPT8WGKNH4，worker w_01M86MJY9AAA58821W95AQ15KQ，已观察bash真实执行。后续补充仅可选V2_action_only：独立跳过RoofEditPolicy的未使用像素价值/停止/全局价值输出，先证明action_logits和闭环状态逐位等价，再独立计时，不与V2混合归因；不扩大到训练或全量评估。
+这是本项目任务，研究方案由本消息锁定。目标已改为数据集普通屋顶，非仅高层。仅新增实验副本/脚本和结果，不改旧源码、权重、数据、规则和原报告。不训练、不安装、不联网下载权重、不跑RL、不新增人工复核、不用人工数据/审核组调参、不启用停止头。完成后report.answer返回完整结果，不设延迟回看。
+远端原项目根须核实：/run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture；代码在convery/屋顶纠错迁移包_20261028_多轮训练版/architecture/纠错/代码。先读AGENTS/PROJECT_STATE/BRIEF；再读protection_ablation_20261119的启动脚本、运行日志、protection_record.json以及涉及的rollout。只查这几个项目目录，不扫整盘、不碰其他项目Git。
+先用findmnt/lsblk确认有效NVMe输出根，历史/home/sxzx409/roof_next_stage_20261118不存在不能沿用。Python现有/home/sxzx409/miniconda3/envs/cugmine/bin/python可作为候选，需实测torch/CUDA/BF16。原数据HDD只读。为本实验建新的NVMe子目录roof_prune_profile_20261124（如已存在则用后缀，不覆盖）；TMPDIR/cache也在其内。记录命令与硬件/依赖版本，无须打印env或凭据。
+现有已核对结论不重算全套：1024审核C_0=67.7884433%/clean99.5637527%；A/B/C全局近同，A/B有49条末轮计数差，C/B46条，最大逐例差0.7869pp。原接受头首轮67.3006899%/clean99.6051379%；后三轮+0.4877534pp。没有必要重跑288×5全部路线。接受头31,590参数依赖校验器decoder16通道；不能把“关闭保护”当“删除整个RegionChecker”。
+本轮只做精简原型的功能等价核验+有限CUDA计时，不再筛选阈值或宣称精度验收：
+V0=原真实C_0四轮（原接受头补/删0.7、margin0.1，保护进入roof0.99/bg0.995，解除按原记录冻结）。
+V1=原B四轮，无保护，但按旧实现仍算两张quality图，保留actual last_change。
+V2=精简B四轮：相同冻结纠错器/校验器encoder+decoder/旧接受头，省去不参与决策的两张quality输出及保护状态维护。history仍精确更新为after-current（概率差而非二值差），拒绝修改不写入history。可以新增独立head-only rollout，不动旧模块。必须保持RGB归一化、candidate、精度、阈值、head logits、逐轮probability、history与V1一致。旧FrozenCheckerFeatures=encoder→decoder→segmentation_head，精简仍保留encoder/decoder。若原源代码使quality确实仍被B引用，先报告并按最小安全变更执行，不硬删。
+V3=精简B固定单轮。它应逐位等于V2第一轮，属于轮数/计算对照，不是新停止机制。不能把四轮与单轮不同输出称为等价。
+输入选择：只用现有公共校准组，依固定排序取最前4个不同地理组各1张原生1024图×5模式=20输入（clean/shift/partial/missing/mixed），不要依据参考错误或分数挑图；保存组/图ID/输入掩膜/种子/模式/哈希。若现有接口自然每图5模式，就复用原生成器；原始参考仅离线计分，不进入任一rollout、保护或history。不可把20条当独立样本。可复用已有部署RGB/initial导出避免重建训练缓存；不要修改旧cache。
+两卡可分别处理固定分片，每卡batch1、不用DDP/梯度，不可同时在同卡计时两个模型；若另一卡繁忙，记录并用空闲卡，不杀别的任务。torch.inference_mode、冻结模型、eval，沿用BF16设置。先在GPU上各路线至少2次预热，再对同样输入各3次计时，轮换路线顺序降低偏差；CUDA同步包住核心计算，图像加载/JSON写盘另计。记录每卡median/p90、单图净计算ms、峰值allocated显存、各网前向次数。不要把调用次数减少直接当实测加速。总输入上限20、不扩大评测。
+必须功能检查：V1与V2每轮probability、history、接受结果完全一致（优先torch.equal；不一致报告最大误差/二值差并判精简失败）；V2首轮与V3相同；全部原权重前后摘要不变；reference交换/移除不影响部署结果；旧原件哈希不变。至少保存逐例计数与maxdiff。V0与V1允许不同，按四类/clean报告这个小样本的IoU和净修好/改坏，明确只是回归探针，正式效果仍引用已有全量结果，不从这20条改规则/接受线。
+新增脚本/配置/清单/结果只能写新实验目录；无源覆盖。最终输出：环境和NVMe根、真实执行命令/退出码；各变体等价PASS/FAIL、逐例差异和速度/显存表；能安全省掉什么、仍必须保留什么；失败如实报告。请把新增benchmark脚本及紧凑summary JSON/manifest通过report.answer回传（脚本过长则给完整文件路径/哈希+关键实现，不只说“已完成”）。

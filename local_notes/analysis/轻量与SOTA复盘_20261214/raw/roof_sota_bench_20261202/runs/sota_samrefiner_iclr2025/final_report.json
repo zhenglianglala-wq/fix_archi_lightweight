@@ -1,0 +1,52 @@
+{
+  "model": "SAMRefiner (ICLR 2025, zero-shot, vit_b, iters=3)",
+  "num_cases": 1440,
+  "elapsed_sec": 25491.5,
+  "final_corrupted_macro_iou": 0.450851,
+  "final_corrupted_boundary_f1_2px": 0.245341,
+  "clean_iou": 0.694231,
+  "corrupted_net_errors_removed": -35096110,
+  "corrupted_edit_precision": 0.223692,
+  "by_mode": {
+    "clean": {
+      "final_iou": 0.694231,
+      "boundary_f1_2px": 0.345995,
+      "repaired_pixels": 0,
+      "damaged_pixels": 21488519,
+      "net_errors_removed": -21488519,
+      "edit_precision": 0.0
+    },
+    "missing": {
+      "final_iou": 0.319346,
+      "boundary_f1_2px": 0.202688,
+      "repaired_pixels": 129543,
+      "damaged_pixels": 8664888,
+      "net_errors_removed": -8535345,
+      "edit_precision": 0.01473
+    },
+    "mixed": {
+      "final_iou": 0.451805,
+      "boundary_f1_2px": 0.246398,
+      "repaired_pixels": 3579683,
+      "damaged_pixels": 12222143,
+      "net_errors_removed": -8642460,
+      "edit_precision": 0.226536
+    },
+    "partial": {
+      "final_iou": 0.535744,
+      "boundary_f1_2px": 0.29823,
+      "repaired_pixels": 1686014,
+      "damaged_pixels": 14587075,
+      "net_errors_removed": -12901061,
+      "edit_precision": 0.103607
+    },
+    "shift": {
+      "final_iou": 0.49651,
+      "boundary_f1_2px": 0.234046,
+      "repaired_pixels": 8811195,
+      "damaged_pixels": 13828439,
+      "net_errors_removed": -5017244,
+      "edit_precision": 0.389193
+    }
+  }
+}

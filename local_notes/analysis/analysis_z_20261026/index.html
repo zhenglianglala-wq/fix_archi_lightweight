@@ -1,0 +1,195 @@
+<!doctype html><meta charset=utf-8><title>Z掉点排查与纠错基线文献</title><style>body{max-width:1550px;margin:28px auto;padding:20px;font:16px system-ui;color:#192633}pre{white-space:pre-wrap;line-height:1.65}img{max-width:100%}a{color:#095fa0}</style><h1>Z掉点排查与纠错基线文献</h1><p>固定权重、原图裁剪框和回写方式；公开BONAI开发集。首行固定首例，其余按各类最大掉点展示失败。红色是假阳性，青色是漏分。</p><img src=diagnostic_cases.png><h2>REPORT.txt</h2><pre>Z 掉点反推、放大倍数实测及纠错基线建议
+日期：2026-10-26
+
+结论
+当前 Z 的问题不能归结为放大倍数小。固定权重和原图 ROI，提高局部编码分辨率、最高从2倍升到4/8倍，错误输入上的 IoU 仍下降。实测主要表现为全局已经补出的屋顶被局部预测撤回，原错误先验重新主导结果。下一步应先建立专门的纠错方法对照，并修正全局—局部条件传递；不直接把“更大倍数”当作改进模块。
+
+实验范围与不变项
+- 仅公开 BONAI；40张训练影像、8张验证影像/8个地理组，64个原生256×256验证裁片。
+- 每片5种输入：正常、偏移、部分缺失、漏标、混合，共320案例。四种错误合并为错误组；正常/错误目标均为同一个公开屋顶参考H。
+- H是公开原始标注这一名义干净参考，没有新增人工重绘。本轮是已用于开发选参的验证集，不是独立测试、全图实验或SOTA证明。官方300张测试未使用。
+- 不改原始数据、既有模型、训练配置、错误银行或历史结果。全部推理不读取H；H只用于事后计分与错误归因。
+
+一、原结果重新分层
+输入类别       原输入IoU    B/control IoU    Z IoU     Z-B百分点
+正常             100.00        96.14         97.03       +0.89
+偏移              48.12        49.32         48.96       -0.36
+部分缺失          67.33        69.33         68.21       -1.12
+漏标              34.65        41.99         39.90       -2.09
+混合              51.48        54.26         53.50       -0.76
+四种错误合并      50.27        53.44         52.42       -1.02
+
+错误组像素变化（同一固定H，256个错误输入，重复H按输入次数计数）：
+B：TP 2,363,191；FP 531,926；FN 1,527,089。
+Z：TP 2,299,813；FP 497,127；FN 1,590,467。
+Z减少34,799个假阳性，却增加63,378个漏分像素。因此这里不是扩大预测面积导致掉点，而是有用的屋顶区域被删掉更多。
+
+Z将36,517个B错像素改对，但将65,096个B正确像素改错；净增28,579个错误。
+65,096个改坏像素中，64,261（98.72%）与错误输入A重新一致，835个的原输入A本来正确。该统计表示“撤回全局纠正”，并不单独证明网络复制先验的因果机制（二分类条件也影响这一比例），因此增加了下文局部输入干预。
+
+选区与空间分布：
+- 原有B错误只有29.64%落在被选ROI的并集中；ROI内85.27%的有效像素原本预测正确。后者受背景比例影响，不能直接判定选区无效，但说明“不确定/与A不一致”并不等于真实错误。
+- B错误有63.86%位于H边界3像素邻域之外；Z改坏像素有82.57%在该邻域之外。边界邻域定义：单像素内部轮廓，经3轮十字结构膨胀；是原图像素单位。
+- 错误组2像素容忍边界F1：B 56.23% → Z 56.55%。局部轮廓部分变好，但大片区域漏分更重；不能只报告边界F1或只说所有边界都变差。
+
+二、当前到底放大多少
+当前 SharedZoom：
+1. 原图128×128裁剪 → 128×128编码：1倍，仅重编码，未放大。
+2. 原图64×64裁剪 → 128×128编码：2倍。
+最大两轮、每轮一个ROI；320案例共635次观察，几乎全部执行两轮。
+全局B已接收原生256×256像素，未先把同一裁片缩小。因此此处放大是插值改变模型感受野/尺度，不是取得额外原始细节；与全图被缩小后再回原图补细节的情形不同。
+
+本轮控制实验：冻结B最佳权重、重放已有Z逐案例逐轮选区（不让更大输入重新选ROI），保持原始RGB/原脏先验、两轮顺序、回写方式与0.5阈值不变，只改局部编码输入大小。
+
+方案              轮1/轮2倍率    正常IoU    错误合并IoU   2px边界F1(错误)
+B，无局部重编码       无          96.14       53.44           56.23
+原Z，输入128          1/2         97.03       52.42           56.55
+输入256               2/4         97.41       51.95           56.78
+输入512               4/8         97.52       51.97           56.79
+
+原Z的重放掩膜与已保存320案例逐像素完全一致，证明分析复现了原算子。
+以8地理组为单位2000次配对重采样，错误IoU相对B的95%区间（百分点）：
+原Z -1.02 [-1.56,-0.45]；输入256 -1.49 [-2.37,-0.65]；输入512 -1.47 [-2.36,-0.62]。
+正常/错误各半的综合IoU差值区间均跨0。这些区间只描述已观察开发组，不是独立确认。
+
+只做第一轮时：输入128错误IoU53.18%，接第二轮后52.42%；说明1倍局部重编码本身已略有损伤，第二轮加重。提高倍率不是当前的补救办法。
+固定ROI保持了观察内容和上下文范围，但编码分辨率仍改变插值、原图尺度下的有效感受野与计算量；未做对应倍率训练，不能据此否定所有经过训练的放大方法。
+
+三、局部先验输入干预
+冻结同一B，重放相同ROI，局部输入128，其他算子不变：
+局部输入标注                         正常IoU    错误IoU    相对B改好/改坏像素(错误组)
+原始脏/正常A（当前Z）                  97.03      52.42       36,517 / 65,096
+本轮当前全局预测，硬掩膜               95.92      53.48        6,488 /  7,081
+本轮当前全局预测，软概率               95.48      53.65       23,778 / 24,966
+
+原实现每次裁局部时仍输入原A，局部输出又覆盖/融合到已经纠正的全局结果。换成当前预测后，脏组的大部分损伤消失，支持“局部重新受错误先验牵引、撤回全局纠正”的解释。
+但正常组损伤增加，正常/错误均衡指标均低于B；硬输入近似自保持，软输入也存在训练分布变化。本干预只是定位问题，不能宣称修复成功，也未采用为新模块。
+
+四、从机制推断的原因及证据边界
+已实测：
+1. Z主要损失出现在漏标/缺失恢复；相当多全局补出的前景被撤回。
+2. 仅提高倍数不能解决，局部先验条件的选择明显影响损伤。
+3. 两个扩展分支最佳均为step0。当前选中结果不是“训练400步后Z最佳”的结果；权重来自B，Z算子在step0已经启用。
+4. 400步末期control：正常89.99%、错误56.21%；Z：正常87.36%、错误55.60%。相同预算微调提高了脏组，但损伤正常组，且Z两组都低于匹配control；均衡选参仍选step0。不能简单说训练完全没学到纠错。
+
+有依据但尚未单独消融确认：
+1. 局部只看小裁片，缺少完整屋顶、建筑上下文及全局语义特征；当前只回写独立局部logits，没有学习全局/局部融合。
+2. 同一个全局U-Net承担局部重编码，局部与全局的尺度、BN统计、边缘截断分布不同；没有获得专门尺度匹配训练的有效检查点。
+3. 放大RGB同时放大错误先验。6–24原图像素错位在2倍视图相当于12–48编码像素，在8倍相当于48–192；这也改变了纠错难度，不能只把放大看成视觉信号变清晰。
+4. 当前启发式优先选与先验不一致区域，可能把模型本来做对的纠正当成需要重新处理的区域；需要以编辑收益而非单纯不一致设计选择器。
+
+五、纠错基线与下一步
+完整论文、骨干及对照核对见 LITERATURE_REVIEW.txt（含2026年CVPR/ECCV新作、NeurIPS、ICLR、ISPRS JPRS经典工作）。
+当前U-Net可以保留为直接条件纠错对照；之前只指定网络结构，还不等于建立了论文级专用纠错基线。
+建议下一轮先复现/评估SegRefiner作为可接收A/P的通用纠错强基线，MapRepair作为建筑增删/几何纠错任务对照，OMAF作为偏移专项对照。先测资源和屋顶域适配，不直接堆叠这些模块。
+后续Z只改变一个关键机制：局部继承全局纠正证据，并用尺度匹配的局部训练，明确回写如何保留已正确区域和恢复漏标。FocalClick/CascadePSP支持这一思路；FocalClick需要交互点，不能直接当自动纠错基线。
+先用未增加Z的论文级纠错器建立稳定结果，再按相同训练流、同一参考、同预算逐模块消融。将正常损伤、错位、部分缺失、整栋缺失、边界F1和面积误差一并报告。A→A&#x27;、冻结P→P&#x27;均需后续验证；当前合成A实验未完成这两个最终目标。
+
+文件与复现
+- diagnose.py：已保存结果分层 + 固定ROI倍率重放（MPS实测）。
+- probe_prior.py：局部先验硬/软干预，无新增训练。
+- finalize.py：边界F1、配对地理重采样、文件哈希。
+- saved_prediction_diagnosis.json：逐组像素归因、逐案例来源和IoU。
+- scale_probe.json / scale_predictions.npz：倍率协议、计时、所有预测。
+- prior_intervention.json / prior_intervention_predictions.npz：局部先验干预。
+- training_curves.json / additional_metrics.json：训练轨迹及补充指标。
+- diagnostic_cases.png / figure_sources.json：真实预测和失败例来源。
+图中首行固定为第一个偏移输入；其余每种错误选Z相对B掉点最大的案例（故意展示失败，不代表均值）。绿边是公开参考，粉边是输入/预测，红为FP、青为FN。两幅不同倍率使用相同原图ROI，无超分重建。
+</pre><h2>LITERATURE_REVIEW.txt</h2><pre>纠错、标注对齐与局部放大：任务和基线核对（检索日期 2026-10-26）
+
+检索方式
+采用 nature-academic-search 的 multi-source-search 流程。当前未挂载该技能所列 academic-search MCP；使用官方 arXiv/CVF/ICLR、作者项目页与官方代码，另用 CrossRef API 核对期刊/会议元数据。按标题和 arXiv/DOI 去重。二手解读只用于发现，不作为下述技术结论的依据。原文及下载状态、哈希见 literature/downloads.json。此为定向研究检索，不是系统综述或穷尽排行榜。
+
+必须区分：
+1. 骨干/网络结构：U-Net、ResNet、SegFormer、ViT 等。
+2. 纠错方法：如何使用不可靠标注、如何预测修改、如何融合及训练。
+3. 上游分割模型：产生被修正掩膜 P 的模型，不能误称为纠错器本身。
+当前 SMP U-Net/ResNet18 是自建的四通道直接条件纠错器，不是下列论文方法的复现。论文使用 U-Net，不等于使用了我们当前的训练和回写算法。
+
+一、与建筑错位、缺失直接相关
+
+[1] Revisiting the Necessity of Full Accuracy: Weakly Supervised Object-Level Offset Correction for Misaligned Building Labels (OMAF)
+作者：Junda Xu 等；CVPR 2026。
+论文：https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Revisiting_the_Necessity_of_Full_Accuracy_Weakly_Supervised_Object-Level_Offset_CVPR_2026_paper.pdf
+代码：https://github.com/dayunyan/OMAF-Building-Alignment
+方法/骨干：边缘与屋顶区域方差约束做多尺度实例平移对齐，少量人工偏移先验筛选，再以 DeepLabV3+ / ResNet-D-101 提取特征，RoIAlign + 实例偏移回归头预测 dx/dy。是针对纠错的任务设计。
+下游对照：DeepLabV3+、UNetFormer、SegFormer-B、FeedFormer-B、VWFormer-B、VMamba-B、SegMAN-B；分别用原标签/纠正标签训练。表2是自建 Islahiye/Antakya 的 mIoU，不是 BONAI 屋顶 IoU。
+适用：与少量干净标注纠正大量谷歌影像错位高度贴近。单纯平移不会生成整栋缺失的屋顶或恢复被删的轮廓片段。
+复现备注：原文3.3称人工先验来自训练集；公开 README 和 config 含 test 路径/先验分析步骤。按本项目固定独立参考约定，拟合先验与选参只能使用训练/校准集；需核实实际协议。官方代码固定快照 630bf76cf274bd6340a45f40bbafec3f43e8c2fb 已只读归档。
+
+[2] Align and Segment: Unsupervised Learning for Building Segmentation From Misaligned Labels (AnS)
+作者：Venkanna Babu Guthula 等；ECCV 2026。作者项目页及官方会议接收列表均可核对。
+论文：https://mosquito-risk.github.io/align-and-segment/static/pdfs/paper.pdf
+项目：https://mosquito-risk.github.io/align-and-segment/
+代码：https://github.com/venkanna37/align-and-segment
+方法/骨干：SNet 为 U-Net，编码器换成冻结的 DINOv3 ConvNeXt-Tiny；TNet 为 ViT-Small，输入预测掩膜和错位掩膜，预测整张裁片的平移/旋转。几何一致性约束和成对增强防止两个网络共同记住错位。
+任务对照：MapRepair、ACN（有监督），Map Alignment、AutoCorrect、Spatial Correction（不同弱/无监督设定）。同时报 IoUseg 与 IoUalign。DReBO 实验明确使用屋顶黄金参考。
+适用：值得参考纠错与分割协作、独立评估两个输出的设计。整片刚性变换不是逐建筑位移模型，不能直接覆盖同片不同偏移、整栋缺失。原文也说明有监督对照在部分设置更强，不能称其全面超过所有方法。
+
+[3] Map-Repair: Deep Cadastre Maps Alignment and Temporal Inconsistencies Fix in Satellite Images
+作者：Stefano Zorzi、Ksenia Bittner、Friedrich Fraundorfer；IGARSS 2020（不是 CVPR/顶刊；保留是因为任务很贴近）。
+论文：https://arxiv.org/html/2007.12470
+DOI：10.1109/IGARSS39084.2020.9323370
+方法/骨干：RGB+错误标注4通道输入，R2U-Net 产生实例相似变换图、缺失/过时建筑掩膜；STN 对齐已有实例，另一分支补新增并做轮廓正则化，再合并。
+适用：覆盖错位、删除过时建筑、补漏，适合作为建筑标注纠错的任务基线。训练也在公开参考上人工合成平移/旋转/缩放和增删。不能只把 U-Net 改成4通道就称复现 MapRepair。原任务是 cadastre/footprint，迁入 BONAI 时必须改用屋顶参考并明确为适配。
+
+[4] Correcting rural building annotations in OpenStreetMap using convolutional neural networks
+作者：John E. Vargas-Muñoz、Sylvain Lobry、Alexandre X. Falcão、Devis Tuia。
+ISPRS Journal of Photogrammetry and Remote Sensing, 147:283–293, 2019。
+DOI：https://doi.org/10.1016/j.isprsjprs.2018.11.010
+正文：https://arxiv.org/html/1901.08190
+方法/骨干：自建全卷积 CNN 的建筑概率图 + 邻域 MRF 对齐 + 错标删除 + 形状候选补漏；不是单一命名大骨干。对照有原始标签、仅相关匹配、按建筑/建筑组 MRF、直接语义分割及不同增删策略。
+适用：说明 RGB 独立证据和“移动/删除/新增”是不同操作。预设形状对复杂屋顶有限，属于经典基线，不作为今天的 SOTA。
+
+二、能够接收已有标注 A 或任意模型预测 P 的通用纠错
+
+[5] SegRefiner: Towards Model-Agnostic Segmentation Refinement with Discrete Diffusion Process
+作者：Mengyu Wang 等；NeurIPS 2023。
+正文：https://arxiv.org/html/2312.12425
+会议信息：https://papers.nips.cc/paper_files/paper/2023/hash/fc0cc55dca3d791c4a0bb2d8ddeefe4f-Abstract-Conference.html
+代码：https://github.com/MengyuWang826/SegRefiner
+方法/骨干：扩散式 U-Net，RGB+掩膜4通道，256×256，迭代预测细掩膜与状态转移概率；主干特征通道128，在stride16/32使用注意力。不是 SMP ResNet18 U-Net。
+对照：SegFix、MGMatting、CascadePSP、CRM；上游掩膜包括 FCN-8s、DeepLabV3+、PSPNet、RefineNet，实例任务包括 Mask R-CNN 等。
+适用：输入接口最接近 C(RGB,A/P)→纠正掩膜，可作为论文级通用强对照。缺失整栋是否能找回取决于全图视野、候选选择和训练分布，不能由论文细边界成绩推出。须单测漏标、正常损伤和本机开销。
+
+[6] SAMRefiner: Taming Segment Anything Model for Universal Mask Refinement
+作者：Yuqi Lin 等；ICLR 2025。
+正文：https://arxiv.org/html/2502.06756
+会议：https://proceedings.iclr.cc/paper_files/paper/2025/hash/90800f46f84381b7891e1378ee850013-Abstract-Conference.html
+方法/骨干：默认 SAM ViT-H，从粗掩膜产生抗噪点、弹性框与软掩膜提示；语义多目标用 split-then-merge。对照含 CascadePSP、SegRefiner、SegFix 等；被纠正模型包含 Mask R-CNN/PointRend。
+适用：自动纠错，不需逐次人工点选；但主模型较大。ROI/提示仍由已有掩膜产生，整栋无标注不能直接保证被发现。适合强对照，不优先作为当前本机轻量主线。
+
+[7] PromptMoE: A Segmentation Refinement Framework Leveraging Mixture of Experts for Improved Prompting
+作者：Stephen Price、Danielle L. Cote、Elke A. Rundensteiner；CVPR 2026。
+论文：https://openaccess.thecvf.com/content/CVPR2026/papers/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.pdf
+会议：https://openaccess.thecvf.com/content/CVPR2026/html/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.html
+方法/骨干：SAM ViT-H + 图像专家线索 + MLP 稀疏路由/自动提示。固定同一批上游预测再比较所有纠错器。上游语义模型为 DeepLabV3、FCN-R50、LR-ASPP-MobileNetV3；纠错对照为 CascadePSP、SegRefiner、DualSight、SAMRefiner。
+成绩口径：五个自然影像基准上平均 +6.24 IoU/+8.99 Boundary IoU 是相对未纠正输入的增益；相对 SAMRefiner 的平均增益为 +0.84/+0.73。不是 BONAI 或屋顶 SOTA。模型及部分专家较重，不应仅因更新而直接更换主线。
+
+三、局部放大模块设计
+
+[8] CascadePSP: Toward Class-Agnostic and Very High-Resolution Segmentation via Global and Local Refinement
+作者：Ho Kei Cheng、Jihoon Chung、Yu-Wing Tai、Chi-Keung Tang；CVPR 2020。
+正文：https://arxiv.org/html/2005.02551
+方法/骨干：PSPNet/ResNet50，RGB与多个尺度的粗掩膜输入；全局输出进入局部阶段，stride8/4/1多级输出，合成粗掩膜扰动训练。对照的上游分割包括 DeepLabV3+、PSPNet、FCN-8s、RefineNet。
+与 Z 区别：局部接收已经过全局处理的预测，网络被专门训练做多级纠错；不是把同一全局网络在原脏标注上重新运行就回写。参考其全局—局部条件传递；其高分辨率情景与当前已按原生256像素输入不同。
+
+[9] FocalClick: Towards Practical Interactive Image Segmentation
+作者：Xi Chen 等；CVPR 2022。
+正文：https://arxiv.org/html/2204.02574
+方法/骨干：SegFormer-B0/B3 或 HRNet+OCR 为 Segmentor，局部 Refiner 使用低层 Xception 卷积、全局 RoIAlign 特征及 logits。S1 全局128、局部256；S2 两者均256。消融基线 Naive-B0，逐步加 Target Crop、Focus Crop、Progressive Merge；对照 RITM、f-BRS 等。
+与 Z 区别：局部看 RGB，也接收全局语义；专门采样局部训练，回写区域由点击意图和连通差异区域决定。它需要用户点击，不能把其结果当作自动纠错成绩。可借鉴融合、局部训练与受约束更新；自动选区需另学，不能用参考 H 生成推理点击。
+
+[10] Learning to Segment from Noisy Annotations: A Spatial Correction Approach
+作者：Jiachen Yao 等；ICLR 2023。
+正文：https://arxiv.org/html/2308.02498
+方法/骨干：U-Net（部分任务3D U-Net）+ 空间相关噪声模型、少量干净验证参考估计边界偏差并迭代纠正。对照包括 GCE、SCE、CT+、ELR、QAM、CLE。
+适用：帮助设计轮廓扰动和少量干净监督对照，不能直接代替独立的 RGB+A/P 推理纠错模型；整栋漏标也不是其边界噪声设定的强项。
+
+对本项目的建议（待复现，不是已完成模型）
+1. 保留当前 U-Net 作为直接条件纠错的简明消融对照，名称写清，不称论文级专用纠错基线。
+2. 下一轮论文级通用纠错强基线优先 SegRefiner：可以统一接收 A 和冻结预测 P，适合评价纠错本身；先评估显存/算力与屋顶域适配成本，不能假设比当前模型轻。
+3. 建筑任务对照保留 MapRepair（同时处理偏移/新增/过时），偏移专项增加 OMAF；AnS用于纠错与分割共同优化的后续对照，明确各自监督和变换范围。
+4. Z 的下一版本以全局纠正结果/特征为条件，配合尺度匹配的局部训练与更新策略；先做这一个机制的匹配对照，再测试放大倍数。FocalClick 和 CascadePSP 给了直接设计依据。不能一次改骨干、损失、选区和回写然后把收益归给放大。
+5. 所有方法在同一 BONAI roof H、地理分组和扰动银行上重新评估；先报 A→A&#x27;、P→P&#x27;，随后再报纠正标注训练 S 的收益。保持独立校准与最终测试。论文不同数据/指标的高分不能设为本项目统一达标线。
+</pre>

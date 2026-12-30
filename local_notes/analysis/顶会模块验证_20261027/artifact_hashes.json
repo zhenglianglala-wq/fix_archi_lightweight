@@ -1,0 +1,18 @@
+{
+  "comparison.json": "f32dd4e3b4c4d20aa673f81be8aa865a30bba90723045746f9dce49a69ace170",
+  "verification.json": "d963285b19736bad482004fac90a455b42279d362d6e9ad91e4dff43411ab36b",
+  "报告.txt": "89b23dfdd522f7ad593bba59d72b6aa19aae2e943fa95d46a555686089d33c36",
+  "index.html": "31926d4e5ffc5514595530357c582166cad2012013cd65f07a74457672ff970f",
+  "结论.txt": "73559ecb1ecc37488ea44988da673d3254ac7f80574e60e23117bc866de2521f",
+  "gallery/case70_中文纠错对照.png": "18c9a8a58c9771ef6afe0fda85210bc145256cf92dc878f45b69021820ddd903",
+  "gallery/case6_中文纠错对照.png": "06cd69264b7f1f58b485eddff351ecc1bd4c47582061833dad758eb13e87b3cd",
+  "gallery/全图点场与细化位置.png": "8644e8418298b383999232f797c41f216fa4b27e265126f449accea6f0fc91c4",
+  "gallery/失败_clean.png": "31dc69c9e4c00deb45b702d42f05daa4c9bb4615948598febea1db0b105483d1",
+  "gallery/失败_shift.png": "7545ca4b8c934a5d79a7220a13c9bd090b66620894cb06662c1ae8b3d47f2d0b",
+  "gallery/失败_partial.png": "58ed2152f29299097b7f68ca52c956fb1800923a57546fd53b9b936e8e7501c6",
+  "gallery/失败_missing.png": "f659043d0960bf6d7f31e2da572b033630e35409ca84d6283499ad0c7b7ae173",
+  "gallery/失败_mixed.png": "9fc6cb7f6fa62e8b11b8a7d1b62f5b109063e769fe41626d4d0fa3bd797f3363",
+  "gallery/各类最差变化案例.png": "3532d441b23712ad312d66624aa62cc881dd5403f089772e04fe5a6fe9b73344",
+  "gallery/sources.json": "fee082fd46fe52136ae9862acfe8446ff1620c01ff11333838e64643b9df9029",
+  "source_snapshot/report_points.py": "276437b4b6cec1393f6a0eac2a7a03d285b62d2072ca9ec43ab519d1c0bad5e5"
+}

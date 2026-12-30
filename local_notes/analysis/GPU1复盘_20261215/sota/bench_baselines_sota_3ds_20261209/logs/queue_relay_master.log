@@ -1,0 +1,26 @@
+>>> [Baselines+SOTA Relay] Waiting for GPU1 master chain PID 3317560 to finish... (2026年 12月 09日 星期三 18:38:53 CST)
+>>> [Baselines+SOTA Relay] PID 3317560 exited at 2026年 12月 10日 星期四 20:14:40 CST, starting Baselines+SOTA queue!
+=== [GPU1 BASELINES + SOTA 3DS QUEUE START] 2026年 12月 10日 星期四 20:14:40 CST ===
+>>> [RESUME EVAL-ONLY raw_vmamba_t_3ds] found best.pt, skipping re-train (2026年 12月 10日 星期四 20:14:40 CST)
+>>> [START raw_vmamba_t_3ds] 2026年 12月 10日 星期四 20:14:40 CST
+/home/sxzx409/roof_correction/lightweight/bench_baselines_sota_3ds_20261209/code/run_queue_baselines_sota_gpu1.sh: 第 40 行： 4031445 已杀死                  "$pybin" "$SCRIPT" --work-root "$WORK_ROOT" --cache "$CACHE" --multi-data-manifest "$MANIFEST" --run-name "$name" --min-epochs 10 --patience 5 --max-epochs 60 --clean-min-calib 0.983 "${extra_eval[@]}" "$@" > "$WORK_ROOT/logs/${name}.log" 2>&1
+>>> [Baselines+SOTA Relay] Waiting for GPU1 master chain PID 19236 to finish... (2026年 12月 11日 星期五 14:47:42 CST)
+>>> [Baselines+SOTA Relay] PID 19236 exited at 2026年 12月 11日 星期五 15:26:13 CST, starting Baselines+SOTA queue!
+=== [GPU1 BASELINES + SOTA 3DS QUEUE START] 2026年 12月 11日 星期五 15:26:13 CST ===
+>>> [RESUME EVAL-ONLY raw_vmamba_t_3ds] found best.pt, skipping re-train (2026年 12月 11日 星期五 15:26:13 CST)
+>>> [START raw_vmamba_t_3ds] 2026年 12月 11日 星期五 15:26:13 CST
+>>> [Baselines+SOTA Relay] Waiting for GPU1 master chain PID 98790 to finish... (2026年 12月 11日 星期五 19:47:48 CST)
+>>> [Baselines+SOTA Relay] PID 98790 exited at 2026年 12月 13日 星期日 12:59:42 CST, starting Baselines+SOTA queue!
+=== [GPU1 BASELINES + SOTA 3DS QUEUE START] 2026年 12月 13日 星期日 12:59:42 CST ===
+>>> [RESUME EVAL-ONLY raw_vmamba_t_3ds] found best.pt, skipping re-train (2026年 12月 13日 星期日 12:59:42 CST)
+>>> [START raw_vmamba_t_3ds] 2026年 12月 13日 星期日 12:59:42 CST
+>>> [DONE raw_vmamba_t_3ds] 2026年 12月 13日 星期日 16:40:04 CST
+>>> [START raw_overlock_t_3ds] 2026年 12月 13日 星期日 16:40:04 CST
+>>> [DONE raw_overlock_t_3ds] 2026年 12月 13日 星期日 23:34:49 CST
+>>> [START sota_crm_cvpr2022_3ds] 2026年 12月 13日 星期日 23:34:49 CST
+>>> [DONE sota_crm_cvpr2022_3ds] 2026年 12月 14日 星期一 06:51:46 CST
+>>> [START sota_cascadepsp_cvpr2020_3ds] 2026年 12月 14日 星期一 06:51:46 CST
+>>> [DONE sota_cascadepsp_cvpr2020_3ds] 2026年 12月 14日 星期一 14:39:32 CST
+>>> [START sota_segrefiner_neurips2023_3ds] 2026年 12月 14日 星期一 14:39:32 CST
+>>> [DONE sota_segrefiner_neurips2023_3ds] 2026年 12月 15日 星期二 05:20:11 CST
+=== [GPU1 BASELINES + SOTA 3DS QUEUE ALL DONE] 2026年 12月 15日 星期二 05:20:11 CST ===

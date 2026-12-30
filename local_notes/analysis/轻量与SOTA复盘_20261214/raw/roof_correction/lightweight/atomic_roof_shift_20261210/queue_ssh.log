@@ -1,0 +1,4 @@
+Waiting for GPU1 predecessor 3317560 (2026-12-10T09:21:03+08:00)
+Waiting for GPU1 predecessor 3360787 (2026-12-10T20:15:04+08:00)
+Waiting for GPU1 to become idle (2026-12-10T23:47:42+08:00)
+Running native BF16 smoke check on GPU1 (2026-12-10T23:48:57+08:00)

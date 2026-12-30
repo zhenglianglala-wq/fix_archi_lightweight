@@ -1,0 +1,11 @@
+{
+  "calibration_groups": [
+    "L18_99112_216000"
+  ],
+  "audit_groups": [
+    "L18_99112_216000"
+  ],
+  "functional_overlap_only": true,
+  "seed": 20261104,
+  "scope": "已反复使用的公开开发验证集再分组，不是新的独立测试集"
+}

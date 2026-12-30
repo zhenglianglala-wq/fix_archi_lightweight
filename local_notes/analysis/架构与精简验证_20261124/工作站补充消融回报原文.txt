@@ -1,0 +1,36 @@
+✅ V2_action_only 消融完成：action_logits(200次)与四轮 probability/history 均逐位等于 V2（fp32/bf16…
+
+做了什么：
+- 新增 action_only_ablation.py（V2_action_only 独立消融：lean_policy_action + 逐步同构 episode，step1 logits→step2 四…
+- 新增 results/action_only_report.json、action_only_per_case.jsonl、logs/action_only.log
+- 更新 results/summary.json（queued.V2_action_only→executed:true 含计时与结论）、results/run_commands.json（含首跑 exi…
+- 测试通过（action_only_ablation.py exit=0；step1 200/200 logits 逐位一致、step2 全例四轮一致、权重与旧件哈希复验不变；首跑 autocast 调用…
+
+V2_action_only 补充消融完成（独立脚本，未混入 V2，旧源码/权重/数据零改动，无训练/新头/全量评估）。
+
+{
+"V2_action_only":{
+ "scope":"只跳过 RoofEditPolicy.forward 的 pooled_mean/pixel_value/stop_logit/episode_value；encoder→decoder→action segmentation_head 原调用顺序与归一化不变；等价与计时对照=V2(完整policy+精简quality)，收益只归因策略头省略",
+ "step1_action_logits_bitwise":"PASS: 20输入×(初始+4个真实逐轮态)×2精度=200次直接对比 完整forward vs lean_policy_action，torch.equal 全部成立",
+ "step2_episode_bitwise":"PASS: 四轮 after/history(=after−current)/gate_permitted/candidate + 最终probability，V2_action_only vs V2 逐位相等(fp32+bf16)，binary_diff=0",
+ "step3_timing_每集ms(median/p90,GPU1,同协议warmup2+3reps×20,顺序轮换)":{
+   "fp32":{"V2":181.29/181.43,"V2_action_only":180.49/180.63,"saving":"+0.80ms/0.44%"},
+   "bf16":{"V2":177.36/177.45,"V2_action_only":176.17/176.26,"saving":"+1.19ms/0.67%"}},
+ "honest_note":"提升微小(0.4–0.7%)；两组min/max接近但中位数稳定可分(pixel_value为16→1卷积@1024²×4轮为主，stop/episode为16维线性可忽略)；如视为噪声边界内亦不改变结论：策略头省略不构成有意义加速",
+ "frozen_weights_unchanged":true,"old_hashes_unchanged":true(16项复验),
+ "verdict":"等价成立；提速微小，如实记录"}
+}
+
+执行：/run/.../convery/architecture_correction/env/bin/python action_only_ablation.py --device-index 1 → exit=0（首跑 exit=1：autocast 实例误作工厂调用，sed 修正 with ctx: 后重跑；已记入 run_commands.json）。结果：results/action_only_report.json、action_only_per_case.jsonl、logs/action_only.log；脚本 action_only_ablation.py SHA256=c229cd0b5f264f1f2d61a53707369acf9a88bb9d250c570717aa9da42cf0c3ed；summary.json 的 queued.V2_action_only 已更新为 executed:true。核心实现（与 bench_prune.run_episode_lean 唯一差异处）：
+def lean_policy_action(policy, rgb, current):
+    observation = torch.cat([(rgb - policy.rgb_mean) / policy.rgb_std, current], dim=1)
+    decoded = policy.net.decoder(policy.net.encoder(observation))
+    return policy.net.segmentation_head(decoded)  # 省略 pooled/pixel_value/stop/episode_value
+
+汇总（两项消融合并口径，均为每集4轮@1024²、batch1、GPU1 RTX3090、20输入）：
+- 等价：V1≡V2、V2首轮≡V3、V2≡V2_action_only 全部逐位 PASS（fp32+bf16）。
+- 提速：quality省略 −2.27ms(fp32)/−3.32ms(bf16)；策略头省略再 −0.80ms/−1.19ms；合计 fp32 185.2→180.5ms、bf16 182.6→176.2ms（vs V0）；显存峰值 fp32 1260→约1118MB量级；轮数(V3=45.4ms)仍是唯一线性杠杆。大头在 encoder/decoder 本体，原型级省略无法带来数量级变化。
+
+需要你：遗留：两项原型省略合计仅约 1.7–2.8%每集时长；显著加速需另立项（编译/量化/轮数协议），不在本轮授权范围；20 输入探针不变更任何阈值/规则/接受线，正式效果仍引用既有全量结果
+
+Thread「屋顶纠错精简与速度验证」 · pi @ sxzx409-Z790-D-DDR4 · 引用回复可继续这个 Thread

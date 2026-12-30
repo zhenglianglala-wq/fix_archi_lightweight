@@ -1,0 +1,13 @@
+{
+  "/Volumes/zhengliangl/architecture/纠错/实验/adaptive_zoom_v2_smoke/dual_view_zoom/trace.json": "696a03c5ddc496f178b706738758ed02006a1b0d553a6be74083a1975ca38719",
+  "/Volumes/zhengliangl/architecture/纠错/实验/adaptive_zoom_v2_smoke/dual_view_zoom/predictions.npz": "ab89d5d53307f5cc3198803d122892df784e8283f8c31a0292fbdfa308849e77",
+  "/Volumes/zhengliangl/architecture/纠错/实验/adaptive_zoom_v2_smoke/dual_view_zoom/best.pt": "db510362e90f743fb508f6f72c23a71c11584fece213163e32b7984b34c97b27",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/matched_control/trace.json": "d6d325ec24bf365300febf1fe24f122ee5fde993f5a2dc3bd39cee5617c29171",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/matched_control/predictions.npz": "f9a6c2b7c919a4cbb0483ea107a6555f516cd6595895b74c626801eaad6545f3",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/matched_control/best.pt": "1534528d2dcee58c85373c0f532f8a5014764c24037b00ec1c30f02eecfc6015",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/object_structure/trace.json": "1aec4655f98a9d741d923f7eea6d8dc291c1009a43b93092d03f61d3ddf44a82",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/object_structure/predictions.npz": "5a9d614c6cccc36640f713d757ccfc0e43ca7147fe984edb160be438758a8161",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/object_structure/best.pt": "1bfd214de2502a2b5db3e3cddbf79c5f9404ae8372378e686245728a0d230812",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/gallery/index.html": "a0e11617ff8a3704bab375d32d7775223f28b9e60328c89584efbbc0129952b5",
+  "/Volumes/zhengliangl/architecture/纠错/实验/object_structure_v1/RUN_REPORT.txt": "ffaf67eb93b595c1866793f120c6ea0c36f33a6f372ed98fc4843e4b14c41c1a"
+}

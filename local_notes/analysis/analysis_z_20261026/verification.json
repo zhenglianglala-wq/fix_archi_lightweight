@@ -1,0 +1,11 @@
+{
+  "original_recorded_artifacts_hash_checked_unchanged": 41,
+  "source_arrays_and_error_bank_hash_verified": true,
+  "cases": 320,
+  "fixed_ROI_original_Z_mask_replay_exact": true,
+  "all_9_prediction_variants_bool_native_dimensions": true,
+  "no_changes_outside_recorded_ROI": true,
+  "pixel_error_transition_accounting_all_groups": true,
+  "reference_in_selector_or_model_input_as_extra_target": false,
+  "no_new_training_or_model_replacement": true
+}

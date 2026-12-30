@@ -1,0 +1,47 @@
+=== [GPU1 MASTER QUEUE: R0-R6 -> BRANCH A-E START] 2026年 12月 06日 星期日 10:47:05 CST ===
+>>> [TRAIN GPU1 C98] r1_v3_fast_base started at 2026年 12月 06日 星期日 10:47:05 CST
+>>> [DONE GPU1 C98] r1_v3_fast_base finished at 2026年 12月 06日 星期日 16:32:25 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (1 completed) ===
+>>> [TRAIN GPU1 C98] r2_plus_o3 started at 2026年 12月 06日 星期日 16:32:25 CST
+>>> [DONE GPU1 C98] r2_plus_o3 finished at 2026年 12月 06日 星期日 19:47:08 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (2 completed) ===
+>>> [AUTO-SELECT BASE] r3_plus_shiftwarp inherited from r2_plus_o3 (gated=82.76%)
+>>> [TRAIN GPU1 C98] r3_plus_shiftwarp started at 2026年 12月 06日 星期日 19:47:08 CST
+>>> [DONE GPU1 C98] r3_plus_shiftwarp finished at 2026年 12月 06日 星期日 23:55:34 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (3 completed) ===
+>>> [AUTO-SELECT BASE] r4_plus_o1v2 inherited from r3_plus_shiftwarp (gated=82.76%)
+>>> [TRAIN GPU1 C98] r4_plus_o1v2 started at 2026年 12月 06日 星期日 23:55:34 CST
+>>> [DONE GPU1 C98] r4_plus_o1v2 finished at 2026年 12月 07日 星期一 04:11:24 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (4 completed) ===
+>>> [AUTO-SELECT BASE] r5_plus_o2fg inherited from r3_plus_shiftwarp (gated=82.76%)
+>>> [TRAIN GPU1 C98] r5_plus_o2fg started at 2026年 12月 07日 星期一 04:11:24 CST
+>>> [DONE GPU1 C98] r5_plus_o2fg finished at 2026年 12月 07日 星期一 08:16:10 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (5 completed) ===
+>>> [AUTO-SELECT BASE] r6_plus_o4_dysample inherited from r5_plus_o2fg (gated=82.76%)
+>>> [TRAIN GPU1 C98] r6_plus_o4_dysample started at 2026年 12月 07日 星期一 08:16:10 CST
+>>> [DONE GPU1 C98] r6_plus_o4_dysample finished at 2026年 12月 07日 星期一 12:40:45 CST
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (6 completed) ===
+>>> [R Champion 3-DS Eval] r5_plus_o2fg...
+=== UPDATED R0-R6 + BRANCH A-E SUMMARY (7 completed) ===
+>>> [Branch A] Instance Rigid Reg + FrameField started at 2026年 12月 07日 星期一 13:37:59 CST
+=== [GPU1 OPTIMIZED BRANCH V2 QUEUE START: A-v2 -> B-v2 -> D-v2 -> E-v2 (Branch C dropped)] 2026年 12月 07日 星期一 15:58:22 CST ===
+>>> [Branch A-v2] s4 Instance Rigid Reg (Explicit Shift GT) + FrameField + R6 Base started at 2026年 12月 07日 星期一 15:58:22 CST
+=== [GPU1 3DS JOINT-TRAIN (~76% IoU) QUEUE START: R6-3DS -> A-v2 -> B-v2 -> D-v2 -> E-v2] 2026年 12月 07日 星期一 16:15:44 CST ===
+>>> [0/4 R6-3DS] R6 Champion 3-Dataset Joint Training started at 2026年 12月 07日 星期一 16:15:44 CST
+>>> [DONE R6-3DS] finished at 2026年 12月 07日 星期一 20:37:09 CST
+=== UPDATED 3DS JOINT-TRAIN + BRANCH V2 SUMMARY (7 completed) ===
+>>> [1/4 Branch A-v2 3DS] Instance Rigid Reg (Explicit Shift GT) + FrameField started at 2026年 12月 07日 星期一 20:37:09 CST
+>>> [DONE Branch A-v2 3DS] finished at 2026年 12月 08日 星期二 00:48:39 CST
+=== UPDATED 3DS JOINT-TRAIN + BRANCH V2 SUMMARY (8 completed) ===
+>>> [2/4 Branch B-v2 3DS] Prompt-SAM TwoWay + SAM ViT-B Distill started at 2026年 12月 08日 星期二 00:48:39 CST
+>>> [DONE Branch B-v2 3DS] finished at 2026年 12月 08日 星期二 06:41:58 CST
+=== UPDATED 3DS JOINT-TRAIN + BRANCH V2 SUMMARY (9 completed) ===
+>>> [Prep Branch D-v2] Building BONAI 3D offset & facade cache...
+>>> [Prep Branch D-v2] Exporting accuracy teacher soft probs (/home/sxzx409/roof_correction/accuracy/roof_overlock_dino_mid76_20261203/runs/e6_o4_accept/best.pt)...
+>>> [3/4 Branch D-v2 3DS] 3D Offset Physics + e6 Distill + 3DS Joint Train started at 2026年 12月 08日 星期二 06:51:49 CST
+>>> [DONE Branch D-v2 3DS] finished at 2026年 12月 08日 星期二 11:48:07 CST
+=== UPDATED 3DS JOINT-TRAIN + BRANCH V2 SUMMARY (10 completed) ===
+>>> [4/4 Branch E-v2 3DS] 3DS SparseROI2xRefiner + Orthogonal Ensemble + 99% Curve started at 2026年 12月 08日 星期二 11:48:07 CST
+>>> [DONE Branch E-v2 3DS] finished at 2026年 12月 08日 星期二 14:04:53 CST
+=== UPDATED 3DS JOINT-TRAIN + BRANCH V2 SUMMARY (11 completed) ===
+=== [GPU1 3DS JOINT-TRAIN + BRANCH V2 QUEUE ALL DONE] 2026年 12月 08日 星期二 14:04:53 CST ===

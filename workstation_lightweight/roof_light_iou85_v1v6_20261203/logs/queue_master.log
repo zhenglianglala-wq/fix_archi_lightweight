@@ -1,0 +1,7 @@
+=== [GPU1 PURE-85% 3-DATASET QUEUE START] 2026年 12月 03日 星期四 18:46:42 CST ===
+>>> [Step 0/6] Reused verified V0 3-dataset mild85 & latency reference
+=== UPDATED PURE-85% 3-DATASET QUEUE SUMMARY === 1 completed
+>>> [TRAIN GPU1 PURE-85%] v1_lite_neck started at 2026年 12月 03日 星期四 18:46:42 CST
+=== [SWITCH TO BONAI-ONLY GPU1 QUEUE] 2026年 12月 03日 星期四 21:05:07 CST ===
+>>> [BONAI-ONLY EVAL-ONLY] v1_lite_neck (from best.pt) started at 2026年 12月 03日 星期四 21:05:07 CST
+已终止                  "$PY" "$BASE/code/light_correction/train_lite.py" --work-root "$BASE" --cache "$CACHE" --config "$BASE/code/light_correction/configs/v1_lite_neck.json" --checkpoint "$BASE/runs/v1_lite_neck/best.pt" --input-mode mild85 --run-name v1_lite_neck --eval-only >> "$BASE/logs/v1_lite_neck.log" 2>&1

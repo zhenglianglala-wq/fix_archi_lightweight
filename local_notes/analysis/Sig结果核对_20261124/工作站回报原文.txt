@@ -1,0 +1,46 @@
+✅ 复核完成：文件完好（1440/1440/1440/1440/80，0坏行）；1024 C_0 仍全过、512 C_2 只差 clean；shadow_first_…
+
+做了什么：
+- 测试通过（只读复核：五份 metrics/per_case 全量读取、5840行JSON解析0坏行、34240整数交叉核对、best/last权重比对一致；无新增训练/推理）
+
+复核完成，未写/未删/未改任何项目文件，未启动训练/推理，未读 NPZ/权重数据文件（仅用 torch 只读解开 best.pt/last.pt 元数据核对 best 轮次）。工作目录 /home/sxzx409/.pi/agent（普通目录，未动 Git），项目命令均显式 cd /run/media/sxzx409/c35499f3-7119-4995-a32d-8e552317e8ee/sxzx/zl/fix_architecture。
+
+【1 环境｜已验证】hostname=sxzx409-Z790-D-DDR4；pi --version=1.6.0（退出码0）；nvidia-smi 查询退出码0：0/1 两张 NVIDIA GeForce RTX 3090 各 24576 MiB，利用率 1%/0%（复测 3%/0%），两张 3090 核对无误。
+
+【2 文档与路径｜已验证】三文档均在迁移包：convery/屋顶纠错迁移包_20261028_多轮训练版/architecture/{AGENTS.md(11行), handoff/PROJECT_STATE.txt(54行), handoff/CORRECTION_BRIEF.txt(8行)}，已读全文（无更多行，"offset=12"为空）。要点：入口=纠错/代码/iterative_correction；WORK_ROOT 须在 NVMe；参考只进损失不进推理；2412/588 划分、官方300测试不参与。代码根：architecture/纠错/代码/（iterative_correction、region_guard、edit_accept 按绑定哈希存在）。Python 入口：iterative_correction/{train,infer,prepare,preflight,evaluate_checkpoint}.py；edit_accept/{train_accept,infer_accept,evaluate_accept,manual_accept,preflight_accept,check_examples,verify_package}.py+run.sh；region_guard/{train_guard,calibrate_guard,evaluate_guard,infer_guard,prepare_probe}.py；architecture 根有 run_python.sh、启动双3090训练.sh、迁移后检查.py、训练启动说明.txt。原 NVMe WORK_ROOT（roof_next_stage_20261118/workstation.env 第5行）=/home/sxzx409/roof_next_stage_20261118——已不存在（ls 报 No such file，退出码经管道为0）；按目录定位：/home/sxzx409/roof_next_v1 与 /home/sxzx409/region_gate_v1 存在（各含 cache/tmp/logs 等）；本轮全部结果实物在 HDD 项目目录 edit_accept_20261118/ 与 protection_ablation_20261119/（内含 cache/、tmp/、logs/）。未发现其它 AGENTS/PROJECT_STATE/CORRECTION_BRIEF。
+
+【3 edit_accept_20261118 训练｜已验证】runs/accept_head/history.jsonl 共8行=8个完整 epoch（每 epoch ~603 updates、~675s，末轮 updates 4824），train exit 0。best=第8轮：验证 selection_loss 逐轮 0.29174/0.27946/0.27129/0.26666/0.26838/0.26692/0.26381/0.26373，最小在第8轮；best.pt 内 next_epoch=8、best_loss=0.26373，best.pt 与 last.pt 权重逐张量比对完全相同（哈希不同仅为序列化/rng差异）。冻结摘要：8轮 frozen_state_unchanged 全 True；preflight original_quality_bitwise_equal=true、frozen_state_unchanged=true、可训练参数 31590、路由 shadow/protected/old_gate/head。其后无正式训练：全项目（除 cache/tmp）最新 .pt/history.jsonl/metadata.json 即 2026-11-19 00:48 的 accept_head；protection_ablation_20261119 无 runs/，纯评估；最新文件 mtime 2026-11-19 14:07。
+
+【4 protection_ablation_20261119 文件核对｜已验证】五份 metrics.json 与 per_case.jsonl 全部在、有效、无坏行（原 JSON 未缺失，故未做内存重算汇总、未写回）：
+- calibrate_crop：metrics.json 6,363,022B sha256=da7f2cc7e63fcf2472016cdb43331b567423b1935f0702ea12c2c2257575fc68；per_case.jsonl 76,014,533B sha256=78aaa9d16264977133191d698ba769bcb3e7b05014c9bc060209acc5cedf2cdb，1440行/0坏行
+- audit_crop：metrics.json 337,352B sha256=8a175f80162421d49c6ecbd8fb5ecd443a535a55175b9eea782c389c5786dac0；per_case.jsonl 65,965,675B sha256=e4fe600d9381f872db7693b7f35a86ae19263d492f34fcb44bec2203ca4f20ad，1440/0
+- calibrate_native：metrics.json 6,424,045B sha256=c0d2300e6a50e763c508c08fb9fbf9d53aebafdc3948ff7e03e9143dac5decb4；per_case.jsonl 79,239,545B sha256=658c4c9b6ed291b8f9d5680572859decaf9eb1418cc09c434fbf739db0ed08ab，1440/0
+- audit_native：metrics.json 340,053B sha256=c60df15f2afe993ae3deda9a9bad7543730eb84ef414b8838fa36cd399593d58；per_case.jsonl 68,841,868B sha256=bd3dba65b07922e61aaff3e70fdc3ff31c33549c68a7f290f8e81a1ffd23e2ee，1440/0
+- manual_holdout：metrics.json 3,368,638B sha256=b0503b4d3476c06a590897c315d3e886e34811be2bb646ed1d93dd1bfe379fc1；per_case.jsonl 3,834,714B sha256=b3b0bea4bba74b421b5c6b74160016953b878412f41c2034e42406cf175e51fd，80/0
+行数与预期一致（校准1440/审核1440/人工80）；同批 24+24 地理组在 calibrate/audit 间复用，非独立样本。附带：两个 *_incomplete_*crash 目录为残留（calibrate 版 per_case 与成品同尺寸，manual 版 0B），未动。
+
+【5 公开审核与四类 macro｜已验证】
+- 公开1024（audit_native，native_full_images=True、patch_size=1024）C_0（=roof 0.99/bg 0.995，calibrate_native 选中）：gains/stable/clean/damage_reduction/fewer_edits/lock_quality 全 True，passes_acceptance_check=true、audit_passed=true → 仍全部通过。
+- 512（audit_crop，patch_size=512）C_2（=roof 0.995/bg 0.995，calibrate_crop 选中）：仅 clean_pass=false（clean_end 0.986709<0.99），其余全 True → 确认只差 clean。
+- 四类 macro（per_case 逐案例 IoU 均值，各 288 例；输入→无保护首轮→新接受头末轮）：native C_0：shift .5312→.6013→.6695；partial .6969→.7295→.8246；missing .3964→.5608→.5679；mixed .5321→.5808→.6241。crop C_2：shift .5225→.6051→.6647；partial .6851→.7324→.8140；missing .3830→.5746→.5505（末轮低于无保护首轮）；mixed .5257→.5993→.6258。路由级汇总 corrupted_macro_by_round 末轮：native .6779（输入.5421）、crop .6720（输入.5327）；与逐案例均值差 ~0.5-0.6pp（口径差异：路由级为另一聚合，非 bug 结论）。无保护 4 轮末轮崩塌至 native .4273/crop .4321，clean IoU 崩至 ~0.425。
+- 未改坏保持（C 末轮不低于输入的 corrupted 案例占比）：native 1134/1152=98.44%；crop 1105/1152=95.92%。保护精度/误锁：native C_0 protected_precision 0.99574（roof 0.99132/背景 0.99662），误锁占当前错误 0.03197（roof 0.04466）；crop C_2 精度 0.99404，误锁 0.03697。均守住 99% 锁精度与 5% 误锁线；clean 保持 native 0.99564 过、crop 0.98671 不过。
+- 补/删（corrupted 四轮执行，修/坏）：native C_0 补 32,394,559/6,654,055、删 9,363,013/1,405,161；crop C_2 补 9,293,394/1,964,929、删 2,717,514/420,291。
+- 末轮相对初始（修好/改坏，初始错误）：native C_0 shift 14,507,850/2,312,977（初 33,190,727）、partial 8,287,109/1,336,311（16,612,344）、missing 11,729,003/2,983,448（33,704,134）、mixed 6,920,016/1,112,886（28,084,177）；crop C_2 shift 4,167,234/672,627（9,399,087）、partial 2,370,786/408,282（4,789,096）、missing 3,161,193/760,866（9,520,974）、mixed 2,196,851/428,601（7,933,151）。
+- 跨轮事件（与末轮相对初始分开）：native C_0 末轮轮间转换 修/坏 shift 40,822/27,811、partial 86,131/75,086、missing 190,922/111,911、mixed 68,482/32,172；repaired_then_damaged=17,517；拦截 blocked_changes 946（防损 943、误挡修 3）。crop C_2 转换 11,565/7,291、21,535/19,584、60,408/27,968、18,233/9,031；repaired_then_damaged=5,334；拦截 110。
+
+【6 修正统计口径｜已验证，重点】原 shadow_first_damage 确系误存无保护4轮累计：数值等式验证 stored==shadow 四轮 executed_damage 总和（audit_native 404,600,434==404,600,434；audit_crop 105,401,056==105,401,056；calibrate_native 399,200,230；calibrate_crop 104,555,139；manual_holdout 无该字段，实测首轮 2,889,232）。正确分母（shadow 首轮 m≠clean executed_damage 之和）/分子（C 路线四轮）/修正降幅：
+- audit_native C_0：原分母 404,600,434（虚高 4.00 倍）→ 正确 101,214,576；分子 8,059,216；修正降幅 92.04%（原口径 98.01%）。
+- audit_crop C_2：原 105,401,056（4.01 倍）→ 正确 26,243,544；分子 2,385,220；修正降幅 90.91%（原 97.74%）。
+- calibrate_native C_0：原 399,200,230→正确 96,809,251，分子 8,579,835，修正 91.14%；calibrate_crop C_2：原 104,555,139→正确 24,441,503，分子 2,272,702，修正 90.70%；manual C_locked：首轮 2,889,232，四轮 103,637，96.41%。
+修正后仍全部高于原 25% 损坏降幅线。修改事件分母重算（shadow 首轮 repair+damage）：audit_native 196,104,259（原 stored 667,534,434 亦为 4 轮累计，验证相等）；audit_crop 52,669,238（原 173,591,971）；C 四轮修改事件 native 49,816,788（约为首轮 25.4%）、crop 14,396,128（约 27.3%）。结论：98% 是错误口径，不得复用；正确表述为"损坏降幅约 91-92%"；99% 保持/99% 锁精度/5% 误锁线未放宽，native C_0 三线全过、crop C_2 仅 clean 0.98671 未过。
+
+【7 人工留出 C_locked vs old_gate｜已验证】manual_holdout：16 图/80 案例/4 站点/2 地理分量（SH-HK-0001、SH-HK-0003；SH-HK-0004/0005 目录缺失如实登记）；locked_rule=C_0（roof 0.99/bg 0.995）、accept_rule_fixed 补/删 0.7、margin 0.1——人工环节未训练、未选阈值（规则预先固定）。四类末轮净修好/净改坏（修/坏/净）：
+- C_locked：shift 13,182/25,327/−12,145；partial 23,836/39,653/−15,817；missing 5,565/16,812/−11,247；mixed 13,154/21,709/−8,555；合计 55,737/103,501/净−47,764。
+- old_gate：shift 7,168/8,297/−1,129；partial 7,571/9,861/−2,290；missing 828/2,857/−2,029；mixed 4,178/5,823/−1,645；合计 19,745/26,838/净−7,093。
+clean 末轮：C_locked TP 339,614/FP 47,231/FN 0（IoU 0.8779，FP 逐轮 0→36,145→41,484→45,041→47,231）；old_gate TP 339,392/FP 16,344/FN 222（IoU 0.9535）。明显误补：是——C_locked 相对人工参考 clean 多标约 4.7 万像素（约 old_gate 2.9 倍），corrupted macro 基本不动（0.4516→0.4534）；地理分量 image-mean：C_locked clean 0001=0.8715/0003=0.9146，old_gate 0.9521/0.9778。解释边界（推断，非新结论）：FP 为相对人工参考的像素多标；最终目标仅高层/指定建筑，人工参考未覆盖的建筑也会计为 FP，故不能把全部 FP 当建筑识别错、也不能都当真建筑，归因需后续人工复核（本轮未做）；两路由在人工留出上均为净改坏，公开集增益未在人工真值复现。
+
+【命令与退出码】hostname(0)；pi --version(0)；nvidia-smi --query-gpu(0)；find/ls/grep/tail/wc/sha256sum(0)；read 文档(成功)；python3 只读统计脚本×3(0)；用户指定 stdlib 脚本原样执行(SCRIPT_EXIT=0)；/home/sxzx409/miniconda3/envs/cugmine/bin/python 只读加载 best.pt/last.pt 比对(0)。未 source env、未输出密钥、未扫描 datasets 大树、未动 Git。区分：以上除【7】末段解释边界与 missing 模式 crop 末轮低于无保护首轮的归因外，均为文件实测的已验证事实。本轮到此停止，下一实验待用户决定。
+
+需要你：遗留：manual_holdout 的 FP 归因（高层/指定目标 vs 识别错）需人工复核，本轮按约束未做；audit_crop C_2 clean 0.98671<0.99 未过保持线，属既有未决问题；路由级 corrupted_macro 与逐…
+
+Thread「屋顶纠错现有结果复核」 · pi @ sxzx409-Z790-D-DDR4 · 引用回复可继续这个 Thread

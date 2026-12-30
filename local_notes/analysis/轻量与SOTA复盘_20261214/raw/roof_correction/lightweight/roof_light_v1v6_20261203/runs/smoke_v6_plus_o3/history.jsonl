@@ -1,0 +1,2 @@
+{"stage": "stage1_proposal", "epoch": 1, "train_loss": 2.24122, "corrupted_iou": 0.497605, "clean_iou": 0.891413, "rgb_only_iou": 0.121902, "selection_score": 0.694509, "elapsed_sec": 1.44}
+{"stage": "stage2_accept", "epoch": 1, "train_loss": 1.31957, "corrupted_iou": 0.539667, "clean_iou": 0.993228, "rgb_only_iou": 0.121902, "selection_score": 0.766447, "elapsed_sec": 0.78}

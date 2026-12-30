@@ -1,0 +1,17 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Branch A (branch_a_inst_poly) initialized: 15.569M params ===
+[branch_a stage1_proposal 1/30] loss=1.0509 corrupted=0.7739 clean=0.9870 rgb=0.4536 score=0.8271 (864.7s)
+[branch_a stage1_proposal 2/30] loss=0.8117 corrupted=0.7893 clean=0.9835 rgb=0.4990 score=0.8378 (858.4s)
+[branch_a stage1_proposal 3/30] loss=0.7346 corrupted=0.8008 clean=0.9811 rgb=0.5300 score=0.8458 (846.4s)
+[branch_a stage1_proposal 4/30] loss=0.6852 corrupted=0.7921 clean=0.9929 rgb=0.5266 score=0.8423 (840.2s)
+[branch_a stage1_proposal 5/30] loss=0.6594 corrupted=0.8070 clean=0.9786 rgb=0.5551 score=0.8499 (839.6s)
+[branch_a stage1_proposal 6/30] loss=0.6312 corrupted=0.8069 clean=0.9894 rgb=0.5663 score=0.8526 (842.5s)
+[branch_a stage1_proposal 7/30] loss=0.6153 corrupted=0.8136 clean=0.9832 rgb=0.5735 score=0.8560 (851.3s)
+[branch_a stage1_proposal 8/30] loss=0.6030 corrupted=0.8173 clean=0.9801 rgb=0.5757 score=0.8580 (837.8s)
+[branch_a stage1_proposal 9/30] loss=0.5909 corrupted=0.8015 clean=0.9912 rgb=0.5768 score=0.8489 (834.4s)

@@ -1,0 +1,17 @@
+{
+  "probability_contract": {
+    "sigmoid_candidate_logit": 0.5170387625694275,
+    "candidate": 0.2559342682361603,
+    "hard_decisions_disagree": true,
+    "max_abs_error": 0.26110443472862244
+  },
+  "frozen_stage_train_mode": {
+    "rgb_encoder_training": true,
+    "prototype_training": true,
+    "frozen_rgb_max_abs_repeated_output_difference": 0.40127167105674744
+  },
+  "empty_pretrained_accepted": {
+    "loaded_tensors": 0,
+    "total_lite_params": 15272448
+  }
+}

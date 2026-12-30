@@ -1,0 +1,131 @@
+{
+  "case": 6,
+  "source": {
+    "index": 6,
+    "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+    "group": "L18_99304_215968",
+    "image_id": 158,
+    "annotation": "bonai_beijing_trainval.json",
+    "crop_xywh": [
+      315,
+      631,
+      256,
+      256
+    ]
+  },
+  "statistics": {
+    "input_A": {
+      "roof_pixels": 9213,
+      "enclosed_hole_pixels": 0,
+      "enclosed_hole_components": 0
+    },
+    "public_H": {
+      "roof_pixels": 9213,
+      "enclosed_hole_pixels": 0,
+      "enclosed_hole_components": 0
+    },
+    "recognition_control": {
+      "roof_pixels": 9524,
+      "enclosed_hole_pixels": 0,
+      "enclosed_hole_components": 0
+    },
+    "dual_view_zoom": {
+      "roof_pixels": 9525,
+      "enclosed_hole_pixels": 0,
+      "enclosed_hole_components": 0
+    }
+  },
+  "events": [
+    {
+      "batch": 2,
+      "slot": 0,
+      "level": 0,
+      "scale": 2,
+      "local_box": [
+        55,
+        105,
+        119,
+        169
+      ],
+      "anchor_box": [
+        45,
+        72,
+        250,
+        189
+      ],
+      "source": "original_native_rgb",
+      "input_size": 128,
+      "uncertainty_after": 0.723373532295227,
+      "stop_reason": "continue_uncertain",
+      "candidate_kind": "connected_roof_region",
+      "truncated_by_input": false,
+      "frequency": false,
+      "fft_backend": "mps",
+      "attention": false,
+      "original_anchor_is_soft_condition": true,
+      "case_index": 6
+    },
+    {
+      "batch": 2,
+      "slot": 0,
+      "level": 1,
+      "scale": 4,
+      "local_box": [
+        71,
+        121,
+        103,
+        153
+      ],
+      "anchor_box": [
+        45,
+        72,
+        250,
+        189
+      ],
+      "source": "original_native_rgb",
+      "input_size": 128,
+      "uncertainty_after": 0.7478224098682403,
+      "stop_reason": "continue_uncertain",
+      "candidate_kind": "connected_roof_region",
+      "truncated_by_input": false,
+      "frequency": false,
+      "fft_backend": "mps",
+      "attention": false,
+      "original_anchor_is_soft_condition": true,
+      "case_index": 6
+    },
+    {
+      "batch": 2,
+      "slot": 0,
+      "level": 2,
+      "scale": 8,
+      "local_box": [
+        79,
+        129,
+        95,
+        145
+      ],
+      "anchor_box": [
+        45,
+        72,
+        250,
+        189
+      ],
+      "source": "original_native_rgb",
+      "input_size": 128,
+      "uncertainty_after": 0.7749176621437073,
+      "stop_reason": "budget_exhausted",
+      "candidate_kind": "connected_roof_region",
+      "truncated_by_input": false,
+      "frequency": false,
+      "fft_backend": "mps",
+      "attention": false,
+      "original_anchor_is_soft_condition": true,
+      "case_index": 6
+    }
+  ],
+  "old_panel_semantics": "Magenta outlines were input A, not new predictions. Edge extraction after cropping created rectangular ROI-border outlines.",
+  "new_panel_semantics": "Edges extracted in original coordinates before crop; cyan is actual saved model output.",
+  "feedback": "User red outer contour is qualitative feedback; internal dark roof structures may belong to roof. Public H may have boundary errors.",
+  "user_screenshots_used_for_training_or_quantitative_reference": false
+}

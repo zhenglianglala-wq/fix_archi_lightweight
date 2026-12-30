@@ -1,0 +1,139 @@
+{
+  "retrieved": "2026-10-26",
+  "sources": [
+    {
+      "file": "ans.pdf",
+      "url": "https://mosquito-risk.github.io/align-and-segment/static/pdfs/paper.pdf",
+      "resolved_url": "https://mosquito-risk.github.io/align-and-segment/static/pdfs/paper.pdf",
+      "bytes": 8148890,
+      "sha256": "bf7d082e719aad9e20717c660e76a9bef5952bb93377fd36095132af3634696d",
+      "status": "ok"
+    },
+    {
+      "file": "ans_page.html",
+      "url": "https://mosquito-risk.github.io/align-and-segment/",
+      "resolved_url": "https://mosquito-risk.github.io/align-and-segment/",
+      "bytes": 20580,
+      "sha256": "9aa02b6ee30cf45dbfaa3baaff58409804674fec88680682df4125f107eb3b4a",
+      "status": "ok"
+    },
+    {
+      "file": "omaf.pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Revisiting_the_Necessity_of_Full_Accuracy_Weakly_Supervised_Object-Level_Offset_CVPR_2026_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Revisiting_the_Necessity_of_Full_Accuracy_Weakly_Supervised_Object-Level_Offset_CVPR_2026_paper.pdf",
+      "bytes": 5724519,
+      "sha256": "c8e7d11b078e0d5de8c480b0e58c00a222d30752b4d93a0ff7e56d6fc28430f8",
+      "status": "ok"
+    },
+    {
+      "file": "omaf_readme.txt",
+      "url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/README.md",
+      "bytes": 6501,
+      "sha256": "5fac82b5a9c606fa06b1ab5cf9954635470f43abc0450e9336080c098378e065",
+      "status": "ok"
+    },
+    {
+      "file": "omaf_config.txt",
+      "url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/config/teq/instance_offset.py",
+      "resolved_url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/config/teq/instance_offset.py",
+      "bytes": 3825,
+      "sha256": "64e1906471ab222715fba34b6f6bc7cd6ee946c77068917fcd8a0dfcf542a32a",
+      "status": "ok"
+    },
+    {
+      "file": "omaf_network.txt",
+      "url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/geoseg/models/InstanceOffsetNet.py",
+      "resolved_url": "https://raw.githubusercontent.com/dayunyan/OMAF-Building-Alignment/630bf76cf274bd6340a45f40bbafec3f43e8c2fb/geoseg/models/InstanceOffsetNet.py",
+      "bytes": 5559,
+      "sha256": "b70d8843f8f5f77f2bddd5afb0ff930d025909473b7d0a908e37e2a452e3076c",
+      "status": "ok"
+    },
+    {
+      "file": "maprepair.html",
+      "url": "https://arxiv.org/html/2007.12470",
+      "resolved_url": "https://arxiv.org/html/2007.12470",
+      "bytes": 94728,
+      "sha256": "309234197bb4f21eb76eb00f7c3a20fbe7f8c02d5812a579a2cb5de7262fea46",
+      "status": "ok"
+    },
+    {
+      "file": "segrefiner.html",
+      "url": "https://arxiv.org/html/2312.12425",
+      "resolved_url": "https://arxiv.org/html/2312.12425",
+      "bytes": 404301,
+      "sha256": "fafeca4ce3f732faa29b2967f0aadb74524007f391cfb0d2e13058ed2b78409b",
+      "status": "ok"
+    },
+    {
+      "file": "cascadepsp.html",
+      "url": "https://arxiv.org/html/2005.02551",
+      "resolved_url": "https://arxiv.org/html/2005.02551",
+      "bytes": 188064,
+      "sha256": "19197e8ac57d349668a91d5d42165c4baf950b76a32157b2cf3f2b3a6e766791",
+      "status": "ok"
+    },
+    {
+      "file": "focalclick.html",
+      "url": "https://arxiv.org/html/2204.02574",
+      "resolved_url": "https://arxiv.org/html/2204.02574",
+      "bytes": 257428,
+      "sha256": "05b20b19b40eca4c8bd6fc162be1f76fb8418ef2d30e8536e426d83bc472a809",
+      "status": "ok"
+    },
+    {
+      "file": "samrefiner.html",
+      "url": "https://arxiv.org/html/2502.06756",
+      "resolved_url": "https://arxiv.org/html/2502.06756",
+      "bytes": 342618,
+      "sha256": "28861daa68d1dc5a54f0514bb341f8cba40781245ead98a5766f0eaa4ace7d63",
+      "status": "ok"
+    },
+    {
+      "file": "promptmoe.html",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.html",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.html",
+      "bytes": 6492,
+      "sha256": "1b58ed8ae7d99700c961524f872fd0c7221e4acd70d3cc0c2d4da7e65cf02c63",
+      "status": "ok"
+    },
+    {
+      "file": "promptmoe.pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.pdf",
+      "resolved_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Price_PromptMoE_A_Segmentation_Refinement_Framework_Leveraging_Mixture_of_Experts_for_CVPR_2026_paper.pdf",
+      "bytes": 6082260,
+      "sha256": "cd93d05dd8a61063306421acb820f5b7ffc5a48fda8fa0675bb990ad61d6129e",
+      "status": "ok"
+    },
+    {
+      "file": "spatialcorrection.pdf",
+      "url": "https://openreview.net/pdf?id=Qc_OopMEBnC",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "rural_correction.html",
+      "url": "https://arxiv.org/html/1901.08190",
+      "resolved_url": "https://arxiv.org/html/1901.08190",
+      "bytes": 215240,
+      "sha256": "781e956d0f7b4a972ed69f9aa5ef7cc1ba26b88b79393baf16ff2eac52eb74ff",
+      "status": "ok"
+    },
+    {
+      "file": "crossref_rural.json",
+      "url": "https://api.crossref.org/works?rows=2&query.title=Correcting%20rural%20building%20annotations%20in%20OpenStreetMap%20using%20convolutional%20neural%20networks",
+      "resolved_url": "https://api.crossref.org/works?rows=2&query.title=Correcting%20rural%20building%20annotations%20in%20OpenStreetMap%20using%20convolutional%20neural%20networks",
+      "bytes": 18751,
+      "sha256": "c46325aed0d2bd42f1ea085e05cb539faa2e5d9e34909feaec53656079c89973",
+      "status": "ok"
+    },
+    {
+      "file": "crossref_maprepair.json",
+      "url": "https://api.crossref.org/works?rows=2&query.title=Map-Repair%3A%20Deep%20Cadastre%20Maps%20Alignment%20and%20Temporal%20Inconsistencies%20Fix%20in%20Satellite%20Images",
+      "resolved_url": "https://api.crossref.org/works?rows=2&query.title=Map-Repair%3A%20Deep%20Cadastre%20Maps%20Alignment%20and%20Temporal%20Inconsistencies%20Fix%20in%20Satellite%20Images",
+      "bytes": 34756,
+      "sha256": "d5c93393aca653245f838f9c4e798824339a27141f69b62a67a5724618652cb8",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Branch A (branch_a_inst_poly_v2) initialized: 15.572M params ===
+Traceback (most recent call last):
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 999, in <module>
+    main()
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 995, in main
+    _train_branch_abcd(args.branch, model, args, config, settings, partition, run_dir, device, multi_manifest)
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 584, in _train_branch_abcd
+    best_s1 = _run_stage('stage1_proposal', 1 if args.functional_test else int(config.get('proposal_epochs', 30)), float(config['learning_rate']), False)
+  File "/home/sxzx409/roof_correction/lightweight/roof_light_iou76_r1r6_c98_20261205/code/light_correction/train_branches.py", line 488, in _run_stage
+    gate_l = (F.binary_cross_entropy(pg, sa_gt, reduction='none') * sw_gt).sum() / sw_gt.sum().clamp_min(1.0)
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/nn/functional.py", line 3172, in binary_cross_entropy
+    return torch._C._nn.binary_cross_entropy(input, target, weight, reduction_enum)
+RuntimeError: torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.
+Many models use a sigmoid layer right before the binary cross entropy layer.
+In this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits
+or torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are
+safe to autocast.

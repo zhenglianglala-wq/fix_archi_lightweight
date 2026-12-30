@@ -1,0 +1,106 @@
+{
+  "device": "mps",
+  "protocol": "Frozen B; original selected Z ROIs and 128 input fixed. Local input changed from original prior to current corrected global hard/soft mask; RGB/paste/scales unchanged. No H in inference. Inference distribution changes, no claim of trained module improvement.",
+  "results": {
+    "global_hard": {
+      "clean": {
+        "tp": 966475,
+        "fp": 35030,
+        "fn": 6095,
+        "iou": 0.959185192536721,
+        "fixed": 135,
+        "damaged": 2467
+      },
+      "shift": {
+        "tp": 636631,
+        "fp": 317416,
+        "fn": 335939,
+        "iou": 0.4935177591074632,
+        "fixed": 1580,
+        "damaged": 1813
+      },
+      "partial": {
+        "tp": 697500,
+        "fp": 34241,
+        "fn": 275070,
+        "iou": 0.6927814654388956,
+        "fixed": 1122,
+        "damaged": 2063
+      },
+      "missing": {
+        "tp": 426303,
+        "fp": 40167,
+        "fn": 546267,
+        "iou": 0.42094146851551784,
+        "fixed": 1839,
+        "damaged": 1425
+      },
+      "mixed": {
+        "tp": 607153,
+        "fp": 145091,
+        "fn": 365417,
+        "iou": 0.5432353817481329,
+        "fixed": 1947,
+        "damaged": 1780
+      },
+      "dirty": {
+        "tp": 2367587,
+        "fp": 536915,
+        "fn": 1522693,
+        "iou": 0.5347826332474626,
+        "fixed": 6488,
+        "damaged": 7081
+      }
+    },
+    "global_soft": {
+      "clean": {
+        "tp": 966471,
+        "fp": 39647,
+        "fn": 6099,
+        "iou": 0.9548061334674284,
+        "fixed": 175,
+        "damaged": 7128
+      },
+      "shift": {
+        "tp": 639762,
+        "fp": 321076,
+        "fn": 332808,
+        "iou": 0.494541783455443,
+        "fixed": 4788,
+        "damaged": 5550
+      },
+      "partial": {
+        "tp": 701203,
+        "fp": 38340,
+        "fn": 271367,
+        "iou": 0.6936354373782038,
+        "fixed": 4795,
+        "damaged": 6132
+      },
+      "missing": {
+        "tp": 433681,
+        "fp": 46266,
+        "fn": 538889,
+        "iou": 0.42566320781754863,
+        "fixed": 9144,
+        "damaged": 7451
+      },
+      "mixed": {
+        "tp": 610351,
+        "fp": 149238,
+        "fn": 362219,
+        "iou": 0.5440779527334446,
+        "fixed": 5051,
+        "damaged": 5833
+      },
+      "dirty": {
+        "tp": 2384997,
+        "fp": 554920,
+        "fn": 1505283,
+        "iou": 0.536533114370557,
+        "fixed": 23778,
+        "damaged": 24966
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# System & macOS ExFAT metadata
+._*
+.DS_Store
+Thumbs.db
+
+# Python caches & envs
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Model weights, checkpoints & large binary artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.zip
+
+# Caches, datasets & runtime locks
+phys3d_cache/
+prepared/
+cache/
+*.lock
+*.pid

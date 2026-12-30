@@ -1,0 +1,31 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+=== Branch A (branch_a_inst_poly_v2_3ds) initialized: 15.572M params ===
+[branch_a stage1_proposal 1/30] loss=1.2180 corrupted=0.7654 clean=0.9813 rgb=0.4668 score=0.8194 (572.0s)
+[branch_a stage1_proposal 2/30] loss=0.9159 corrupted=0.7806 clean=0.9852 rgb=0.5092 score=0.8317 (585.5s)
+[branch_a stage1_proposal 3/30] loss=0.8199 corrupted=0.7868 clean=0.9774 rgb=0.5442 score=0.8345 (573.9s)
+[branch_a stage1_proposal 4/30] loss=0.7643 corrupted=0.7875 clean=0.9787 rgb=0.5443 score=0.8353 (580.7s)
+[branch_a stage1_proposal 5/30] loss=0.7258 corrupted=0.7894 clean=0.9789 rgb=0.5608 score=0.8368 (580.5s)
+[branch_a stage1_proposal 6/30] loss=0.6956 corrupted=0.7951 clean=0.9777 rgb=0.5599 score=0.8407 (574.9s)
+[branch_a stage1_proposal 7/30] loss=0.6783 corrupted=0.7990 clean=0.9849 rgb=0.5716 score=0.8455 (574.9s)
+[branch_a stage1_proposal 8/30] loss=0.6648 corrupted=0.8023 clean=0.9825 rgb=0.5754 score=0.8473 (580.9s)
+[branch_a stage1_proposal 9/30] loss=0.6505 corrupted=0.8071 clean=0.9804 rgb=0.5841 score=0.8504 (601.4s)
+[branch_a stage1_proposal 10/30] loss=0.6368 corrupted=0.8044 clean=0.9453 rgb=0.5906 score=0.7803 (579.6s)
+[branch_a stage1_proposal 11/30] loss=0.6274 corrupted=0.8040 clean=0.9822 rgb=0.5842 score=0.8486 (576.6s)
+[branch_a stage1_proposal 12/30] loss=0.6154 corrupted=0.8108 clean=0.9665 rgb=0.5861 score=0.8328 (587.8s)
+[branch_a stage1_proposal 13/30] loss=0.6031 corrupted=0.8193 clean=0.9713 rgb=0.5932 score=0.8499 (578.5s)
+[branch_a stage1_proposal 14/30] loss=0.6042 corrupted=0.8142 clean=0.9640 rgb=0.6027 score=0.8296 (577.1s)
+[branch_a stage1_proposal 15/30] loss=0.5905 corrupted=0.8075 clean=0.9571 rgb=0.5995 score=0.8092 (578.3s)
+[branch_a stage1_proposal] 连续 6 轮未提升，触发早停。
+[branch_a stage2_accept 1/6] loss=0.0162 corrupted=0.8034 clean=0.9848 rgb=0.5841 score=0.8488 (331.4s)
+[branch_a stage2_accept 2/6] loss=0.0153 corrupted=0.8023 clean=0.9865 rgb=0.5841 score=0.8483 (320.1s)
+[branch_a stage2_accept 3/6] loss=0.0148 corrupted=0.8041 clean=0.9856 rgb=0.5841 score=0.8494 (321.5s)
+[branch_a stage2_accept 4/6] loss=0.0147 corrupted=0.8029 clean=0.9867 rgb=0.5841 score=0.8489 (320.1s)
+[branch_a stage2_accept 5/6] loss=0.0143 corrupted=0.8034 clean=0.9861 rgb=0.5841 score=0.8491 (324.1s)
+[branch_a stage2_accept 6/6] loss=0.0141 corrupted=0.8037 clean=0.9859 rgb=0.5841 score=0.8493 (326.0s)
+=== Branch A Audit & 99% Curve === {"run_name": "branch_a_inst_poly_v2_3ds", "params_m": 15.57, "gated": 0.801644, "clean": 0.983909, "oracle_99": {"iou_90": 26.83, "iou_95": 50.29, "iou_98": 79.26, "iou_99": 89.63}}

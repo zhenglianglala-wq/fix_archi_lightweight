@@ -1,0 +1,180 @@
+{
+  "image": "images/trainval/images/beijing_arg__L18_99112_216000__0_0.png",
+  "group": "L18_99112_216000",
+  "image_sha256": "4cd31c02508f4deb187d25d9799548256c5d7aa3991ab69fa268dbba1e5ea1f2",
+  "cache_sha256": "a90bfb63d67ef453b0170b626e169618814ae4778e90d7735b9282c85d30cab3",
+  "checkpoint_sha256": "d5d3df77dd79a2499bf1858a368e2873b57c6e8c7f08483805cee0af4fbb9177",
+  "rule": {
+    "add_minimum": 0.45,
+    "erase_minimum": 0.75,
+    "margin": 0.08
+  },
+  "precision": "CPU-FP32",
+  "size": [
+    1024,
+    1024
+  ],
+  "split": "calibration",
+  "cases": {
+    "shift": {
+      "prior_iou": 0.8285085052425514,
+      "pred_iou": 0.8293390084385057,
+      "repaired": 112,
+      "damaged": 0,
+      "unrepaired": 23015,
+      "seed": 29261980,
+      "first_round": {
+        "bce_candidate_hard_disagreement_pixels": 6013,
+        "proposal_repaired": 197,
+        "proposal_damaged": 142,
+        "accepted_repaired": 112,
+        "accepted_damaged": 0
+      },
+      "events": [
+        {
+          "instance": 2,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 3,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 5,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 6,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 9,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 10,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 13,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 16,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 19,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 20,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 27,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 28,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        },
+        {
+          "instance": 29,
+          "action": "shift",
+          "dx": 9,
+          "dy": 7
+        }
+      ]
+    },
+    "missing": {
+      "prior_iou": 0.7153289978591914,
+      "pred_iou": 0.8192160087719298,
+      "repaired": 19039,
+      "damaged": 7543,
+      "unrepaired": 16199,
+      "seed": 29262182,
+      "first_round": {
+        "bce_candidate_hard_disagreement_pixels": 25010,
+        "proposal_repaired": 21086,
+        "proposal_damaged": 9631,
+        "accepted_repaired": 19039,
+        "accepted_damaged": 7543
+      },
+      "events": [
+        {
+          "instance": 1,
+          "action": "missing"
+        },
+        {
+          "instance": 3,
+          "action": "missing"
+        },
+        {
+          "instance": 4,
+          "action": "missing"
+        },
+        {
+          "instance": 6,
+          "action": "missing"
+        },
+        {
+          "instance": 11,
+          "action": "missing"
+        },
+        {
+          "instance": 12,
+          "action": "missing"
+        },
+        {
+          "instance": 14,
+          "action": "missing"
+        },
+        {
+          "instance": 19,
+          "action": "missing"
+        },
+        {
+          "instance": 20,
+          "action": "missing"
+        },
+        {
+          "instance": 26,
+          "action": "missing"
+        },
+        {
+          "instance": 30,
+          "action": "missing"
+        },
+        {
+          "instance": 32,
+          "action": "missing"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "seed": 20261128,
+  "patch_size": 512,
+  "native_eval_size": 1024,
+  "train_crops_per_image": 2,
+  "rounds": 2,
+  "max_rounds_eval": 2,
+  "early_stop_tol": 0.001,
+  "batch_per_gpu": 4,
+  "gradient_accumulation": 4,
+  "workers_per_gpu": 4,
+  "precision": "bfloat16",
+  "proposal_epochs": 12,
+  "accept_epochs": 4,
+  "learning_rate": 0.0003,
+  "accept_learning_rate": 0.00015,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "clean_every": 4,
+  "excluded_groups": ["L18_107040_219552"],
+  "model": {
+    "encoder_name": "resnet18",
+    "use_warp": false,
+    "use_aspp": true,
+    "use_highfreq": false,
+    "use_conflict_fusion": false,
+    "use_logit_residual": true,
+    "logit_scale": 8.0,
+    "detach_accept_inputs": true
+  },
+  "loss_weights": {
+    "rgb_aux_weight": 0.5,
+    "proposal_weight": 1.0,
+    "accept_weight": 0.5,
+    "error_focus_weight": 3.0,
+    "clean_preserve_weight": 0.5,
+    "boundary_weight": 1.0,
+    "flow_smooth_weight": 0.0
+  },
+  "default_accept_rule": {
+    "add_minimum": 0.55,
+    "erase_minimum": 0.55,
+    "margin": 0.05
+  }
+}

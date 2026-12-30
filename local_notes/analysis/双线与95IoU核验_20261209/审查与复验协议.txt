@@ -1,0 +1,51 @@
+屋顶标注纠错双线审查与 95% IoU 复验协议
+2026-12-09，上海时间。工作站只读核验。
+
+一、证据和验收状态
+
+工作站报告摘录.json 保存 P5、P6、R6、F3、F6 原始报告字段及 P6、S0 实跑配置。工作站状态.txt 保存清单摘要、全量 Inria 图像尺寸计数、运行记录。P6 改错 IoU 是四种错标各自汇总 TP/FP/FN 后的等权平均，三库宏平均再对数据集等权。Clean 是原标注完全正确时输出对参考的屋顶 IoU。
+
+P6 15.831M。原生审核 BONAI/WHU/Inria 81.0805%/94.5723%/89.2126%，clean 97.6228%/99.9219%/98.7687%。三库宏 88.2885%，clean 宏值 98.7711%。BONAI 校准 clean 98.4521%，审核较校准低 0.8293pp。P6 实跑 patch_size=512，早停下限 8。R6 三库宏 87.6789%，BONAI clean 98.1394%，可作为历史候选起点。
+
+原 Q 入口 train_v3.py:398 使用 Phys3DAndTeacherBONAIDataset 不接受的关键字。直接调用 _build_native_multisize_loaders 得到 TypeError，合成模型单测另有 3 项通过。正在运行的 Q1 Fixed V2 已修正此入口，16.12M，第 5 轮 BONAI 校准子集 78.06%/clean 93.77%，第 4 轮 79.42%/96.60%。训练脚本两端 SHA-256 一致。基线队列的 raw VMamba 训练早停后进程被杀，无最终审核报告，具体杀进程原因待系统日志确认。Q 系列和新基线在本次检查时均无正式审核结论。
+
+二、优先处理的 P1
+
+1. 轻量化 Fixed V2 正在用 512 的 Inria 做标记为 1024 的训练。队列 run_gpu1_master_chain_20261209.sh:20 使用旧清单，实际检查到 2049/2049 张 Inria 训练影像均为 512×512，292/292 张审核影像为 1024×1024。train_v3_fixed.py:296 将旧清单传给 ImageMaskRoofEpisodes。multi_dataset.py:209 的 side 逻辑只裁比 side 更大的样本，所以这些 512 保持 512。当前队列的 BGPeel、PhysAero、HRNet/PolySDF 复用同一个清单。旧 Inria train/val 按文件名复核为 155/25 个原图 ID，交集为空，仍应按已冻结地理组核对候选的新 1024 清单。
+
+2. Q Fixed V2 train_v3_fixed.py:474 只在 BONAI 校准。WHU/Inria 仅提供审核 loader。working_prior 已含 RAFT 搬移，残差门控可把新位置按已存在前景保护。合成 32×64 复现中，屋顶移动 20px，目标像素概率 0.92，远区阈值 0.94，working_prior 锚点接受新位置 64 像素，initial 锚点接受 0，新旧两侧可相互脱钩。这个结果证明锚点语义差异。逐栋接受整笔平移并允许 no-op，可直接解决此契约。Fixed V2 已保留组件上限外的小建筑。其搬移仍采用浮点双线性采样，需单测面积、裁边、目标相撞和逐实例落地前后的一致性。
+
+3. 精度 S0 的 rgb_only 指标看到了受扰掩膜。model_s.py:238 将 current_mask 和距离图输入图像编码器。modules_s.py:125 在首层把 prior_stem 与 RGB 特征相加，同一组特征传入 RGB 头。train_s.py:382 用正常带先验的推理结果计 rgb_only。第 7 轮 92.1594% 应称为带先验屋顶头 IoU。独立 RGB 对照需要从编码入口禁用 prior_stem，并对同一 RGB 换 clean、错标、空先验复验输出一致性。S0 的 91.7276% 是校准子集的纠后值，BONAI/WHU/Inria 为 86.1358%/95.6037%/93.4432%，原输入约 77.75%，实跑总参数 66.681M。train_s.py:425 和 :460 用 clean 三库均值判校准，建议每库单独检查 98%。
+
+4. 对标脚本 benchmark_3ds_baselines_sota.py:663,698 仍用 512 训练和早停，后段才用原生审核。第一轮队列日志显示 raw VMamba 的 best epoch 为 11，校准裁片 79.60%/clean 95.04%，后续评估处未生成结果。缓存函数逐例累积全图概率和掩膜，应复用流式阈值计数并实测 RSS。CRM、CascadePSP、SegRefiner 需要与项目模型共用三库原生训练与同一扰乱种子，才可比较效益。
+
+历史精度对照。F3 为 66.961M，512 协议下三库宏 90.18%，BONAI/WHU/Inria 为 83.32%/96.52%/90.72%。F6 双模型总参数约 133.59M，旧协议下无门控 90.5681%，门控后 76.3203%，输入 76.3196%，clean 100%。train_f.py:407 把最后一轮针对中间掩膜的接受 logits 用来裁决原始掩膜到最终候选的累计编辑，训练和用法不匹配。应按同一 current/candidate 对校准接受头，并报告匹配实际改动的接受率。F4/F5 的文件是用户跳过记录。
+
+三、误差预算
+
+P6 对 BONAI 四模式修复 23243606 像素、改坏 11607382 像素，编辑精确率 66.6943%。R2 相对 R1 +0.0041pp。SHIFT 77.7768% 由 74.9520% 起步，编辑精确率 63.9152%。即便只把 SHIFT 理想修至 100%，BONAI 等权宏仍为 86.6363%，三库为 90.1404%。BONAI 停在 81.0805% 时，即便两外库都满分，三库上限也只有 93.6935%。BONAI 目标是否取 95%，和三库宏目标是否取 95%，应同时透明报告。
+
+对固定参考前景面积 G，任一模式 E=FP+FN 有 E/G≥1−IoU，达到 IoU=0.95 必须 E/G≤(1/0.95)−1。分别将模式推到 95% 时，P6 当前剩余错误至少再净减 shift 76.3%、partial 67.4%、missing 71.3%、mixed 72.2%。该下界不要求知道现有 FP/FN 拆分。撤回现有坏编辑的计算也可做乐观界。假定相同审核图和有效区，clean 损坏像素及 IoU 给出 G≥55359419，将各模式已知坏编辑全撤且保持已修部分，shift/partial/missing/mixed 的 IoU 乐观上界分别约 84.67%/90.69%/88.71%/88.02%。
+
+四、下一轮最小可判别实验
+
+A. 建立新目录和锁定的三库原生 manifest。启动前逐条检查 RGB、mask、valid 和真实批张量尺寸，以及原图地理组、重复样本和类别口径。Inria 可用已核验的 1024 训练瓦片作候选来源，先与原审核 ID 交叉比对。固定 corruption seed、输入 IoU、有效区域、样本数量和同一选模规则。统一训练下限 10 轮、耐心 5、持续到早停。轻量线 <20M，精度线 ≤80M，零蒸馏和教师模型。对校准无可行阈值的检查点标记失败。两线都用每库 clean≥98% 为硬门，审核只做冻结验证。
+
+B. 对相同基线做三项独立对照。第一项复用 Q1 的轮廓特征，以实例 ROI 局部代价体生成位移备选和零位移。使用 mild85 事件给逐栋位移训练监督，推理比较完整原掩膜与搬移候选并一次性接受或拒绝，保持整数平移、像素面积和其他实例所有权。测对象位移终点误差、误移率、碰撞、原位和新位的净修复，再看 SHIFT 和 MIXED。第二项复用 Q3 对象提议，使用公开真值构造整栋擦除及难背景，按对象衡量净贡献和匹配 IoU，对背景低证据目标保留 no-op。测整栋找回率、误建栋数和 clean 远区 FP。第三项用 Q2 或 HRNet/PolySDF 中单一高分支做 1–4px 轮廓精修，限定在已接受对象周围。在相同面积偏差下对比 Boundary IoU、分面积小屋顶 IoU 和越界误增。
+
+C. 先在校准集计算对象候选 oracle，单次用参考只做诊断，统计候选可恢复误差和实际错拒、错接。若 oracle 不足 95%，优先提高候选覆盖。若 oracle 超过 95% 而实际落后，优先校准对象收益。每一步导出按图像与地理组可追溯的 RGB、输入、参考、最终预测、修复及坏改。列出最好、最差、clean 误伤和小屋顶案例，并同时量化 512/1024 的延迟与峰值显存。当前 P6 原始逐图预测未随报告读到，12-04 的 V3 实图仅支持历史失败例。
+
+五、论文与取舍
+
+OMAF，CVPR 2026。优先借实例级位移与边缘匹配。项目可直接用训练期合成位移事件监督。https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Revisiting_the_Necessity_of_Full_Accuracy_Weakly_Supervised_Object-Level_Offset_CVPR_2026_paper.pdf
+
+MP-Former，CVPR 2023。借带噪掩膜训练对象 query，重点覆盖整个漏标、粘连、背景硬负例。https://arxiv.org/abs/2303.07336
+
+FreqFusion，TPAMI，2024 年预印本。先测一次 s4→s2 可学习重采样及高频边缘增强。DySample 可作为轻量上采样对照。https://arxiv.org/abs/2408.12879
+https://arxiv.org/abs/2308.15085
+
+Pix2Poly，WACV 2025。借局部顶点和拓扑约束做已匹配实例的可选精修，栅格和对象 IoU 仍按项目原生参考评测。https://openaccess.thecvf.com/content/WACV2025/papers/Adimoolam_Pix2Poly_A_Sequence_Prediction_Method_for_End-to-End_Polygonal_Building_Footprint_WACV_2025_paper.pdf
+
+CRM，CVPR 2022，作为坐标对齐和窄边带精修参照。SegRefiner，NeurIPS 2023，作为通用掩膜精修参考。当前项目尚无可比的原生审核结果。
+https://openaccess.thecvf.com/content/CVPR2022/papers/Shen_High_Quality_Segmentation_for_Ultra_High-Resolution_Images_CVPR_2022_paper.pdf
+https://proceedings.neurips.cc/paper_files/paper/2023/hash/fc0cc55dca3d791c4a0bb2d8ddeefe4f-Abstract-Conference.html

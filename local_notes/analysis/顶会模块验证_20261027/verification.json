@@ -1,0 +1,103 @@
+{
+  "score_recomputation": {
+    "匹配U-Net对照": true,
+    "点头直接接收原A": true,
+    "点头继承粗纠错结果": true
+  },
+  "same_initial_state_and_sample_stream": true,
+  "geography_disjoint": true,
+  "native_no_H_replays": [
+    {
+      "model": "匹配U-Net对照",
+      "case": 6,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "匹配U-Net对照",
+      "case": 70,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "匹配U-Net对照",
+      "case": 134,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "匹配U-Net对照",
+      "case": 198,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "匹配U-Net对照",
+      "case": 262,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头直接接收原A",
+      "case": 6,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头直接接收原A",
+      "case": 70,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头直接接收原A",
+      "case": 134,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头直接接收原A",
+      "case": 198,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头直接接收原A",
+      "case": 262,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头继承粗纠错结果",
+      "case": 6,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头继承粗纠错结果",
+      "case": 70,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头继承粗纠错结果",
+      "case": 134,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头继承粗纠错结果",
+      "case": 198,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    },
+    {
+      "model": "点头继承粗纠错结果",
+      "case": 262,
+      "cpu_vs_mps_mask_difference_pixels": 0,
+      "reference_supplied": false
+    }
+  ],
+  "functional_tests": 7,
+  "new_model_parameters": 14018
+}

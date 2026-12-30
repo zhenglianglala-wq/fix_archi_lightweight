@@ -1,0 +1,32 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [q3_incontext_query_inst] variant=q3_incontext_query params=16.23M (<20M OK) device=cuda:0
+[q3_incontext_query_inst ep 1/60] loss=2.5739 val1024_cor=75.23% clean=92.39% rgb=39.75% score=0.7696 (1527.1s)
+[q3_incontext_query_inst ep 2/60] loss=1.9823 val1024_cor=77.78% clean=96.32% rgb=46.63% score=0.8182 (1538.1s)
+[q3_incontext_query_inst ep 3/60] loss=1.7011 val1024_cor=76.96% clean=94.81% rgb=48.32% score=0.8008 (1527.5s)
+[q3_incontext_query_inst ep 4/60] loss=1.5952 val1024_cor=78.52% clean=95.90% rgb=49.13% score=0.8206 (1539.7s)
+[q3_incontext_query_inst ep 5/60] loss=1.4986 val1024_cor=76.55% clean=94.75% rgb=53.02% score=0.7973 (1532.2s)
+[q3_incontext_query_inst ep 6/60] loss=1.4309 val1024_cor=78.72% clean=95.20% rgb=53.81% score=0.8170 (1503.1s)
+[q3_incontext_query_inst ep 7/60] loss=1.3844 val1024_cor=72.32% clean=87.74% rgb=55.03% score=0.7130 (1491.5s)
+[q3_incontext_query_inst ep 8/60] loss=1.3393 val1024_cor=78.09% clean=96.27% rgb=55.67% score=0.8202 (1495.6s)
+[q3_incontext_query_inst ep 9/60] loss=1.3172 val1024_cor=78.41% clean=97.57% rgb=56.21% score=0.8320 (1495.5s)
+[q3_incontext_query_inst ep 10/60] loss=1.2703 val1024_cor=80.33% clean=98.55% rgb=57.19% score=0.8488 (1495.9s)
+[q3_incontext_query_inst ep 11/60] loss=1.2462 val1024_cor=80.69% clean=96.20% rgb=57.38% score=0.8392 (1509.0s)
+[q3_incontext_query_inst ep 12/60] loss=1.2175 val1024_cor=79.70% clean=97.19% rgb=57.56% score=0.8392 (1513.7s)
+[q3_incontext_query_inst ep 13/60] loss=1.1989 val1024_cor=80.96% clean=97.72% rgb=57.63% score=0.8515 (1507.4s)
+[q3_incontext_query_inst ep 14/60] loss=1.1779 val1024_cor=79.55% clean=96.67% rgb=58.79% score=0.8341 (1486.4s)
+[q3_incontext_query_inst ep 15/60] loss=1.1625 val1024_cor=80.88% clean=98.68% rgb=58.72% score=0.8533 (1495.2s)
+[q3_incontext_query_inst ep 16/60] loss=1.1377 val1024_cor=79.62% clean=96.96% rgb=59.45% score=0.8369 (1504.1s)
+[q3_incontext_query_inst ep 17/60] loss=1.1243 val1024_cor=81.95% clean=98.51% rgb=59.11% score=0.8609 (1490.0s)
+[q3_incontext_query_inst ep 18/60] loss=1.1123 val1024_cor=77.56% clean=94.66% rgb=59.24% score=0.8041 (1452.3s)
+[q3_incontext_query_inst ep 19/60] loss=1.1097 val1024_cor=78.92% clean=96.91% rgb=59.73% score=0.8312 (1480.3s)
+[q3_incontext_query_inst ep 20/60] loss=1.0745 val1024_cor=80.49% clean=97.01% rgb=59.65% score=0.8438 (1483.7s)
+[q3_incontext_query_inst ep 21/60] loss=1.0642 val1024_cor=79.84% clean=97.32% rgb=59.93% score=0.8412 (1459.3s)
+[q3_incontext_query_inst ep 22/60] loss=1.0575 val1024_cor=81.48% clean=96.39% rgb=59.72% score=0.8465 (1455.2s)
+>>> [q3_incontext_query_inst] Early stopped at ep 22 (best ep=17, score=0.8609)
+>>> [DONE q3_incontext_query_inst] params=16.23M best_ep=17 BONAI_cal=79.76%(cln=98.17%,rgb=55.28%) | 3DS_cal=87.32% | vis=35 panels

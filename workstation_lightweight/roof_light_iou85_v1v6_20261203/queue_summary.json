@@ -1,0 +1,26 @@
+[
+  {
+    "run_name": "v0_vmamba_heavy_3ds_ref",
+    "params_m": 42.27,
+    "r1_ms": 72.18,
+    "r2_ms": 116.2,
+    "vram_mib": 1880.8,
+    "bonai_init": 84.68,
+    "bonai_nogate": 84.22,
+    "bonai_gated": 84.83,
+    "bonai_clean": 98.62,
+    "bonai_rgb": 57.04,
+    "bonai_shift": 82.6,
+    "bonai_partial": 87.27,
+    "bonai_missing": 84.72,
+    "bonai_mixed": 84.71,
+    "whu_init": 83.75,
+    "whu_gated": 85.79,
+    "inria_init": 85.53,
+    "inria_gated": 85.95,
+    "3ds_m85_init": 84.65,
+    "3ds_m85_gated": 85.52,
+    "3ds_clean": 99.21,
+    "3ds_rgb": 63.29
+  }
+]

@@ -1,0 +1,24 @@
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:13: UserWarning: Can not import selective_scan_cuda_oflex. This affects speed.
+  warnings.warn("Can not import selective_scan_cuda_oflex. This affects speed.")
+Can not import selective_scan_cuda_oflex. This affects speed.
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:74: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, oflex=True, backend=None):
+/home/sxzx409/roof_backbone2025_20261202/vendor/vmamba_src/models/csms6s.py:91: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+>>> [_smoke_q4] variant=q4_trinity_20m params=16.67M (<20M OK) device=cuda:0
+Traceback (most recent call last):
+  File "/home/sxzx409/roof_correction/lightweight/nextgen_chain_20261209/code/light_v3_fixed/train_v3_fixed.py", line 567, in <module>
+    main()
+  File "/home/sxzx409/roof_correction/lightweight/nextgen_chain_20261209/code/light_v3_fixed/train_v3_fixed.py", line 452, in main
+    avg_loss = _run_mixed_epoch(s0_ep + epoch - 1, optimizer, scheduler, rgb_only_stage=False)
+  File "/home/sxzx409/roof_correction/lightweight/nextgen_chain_20261209/code/light_v3_fixed/train_v3_fixed.py", line 417, in _run_mixed_epoch
+    loss = compute_v3_fixed_loss(out, ini, ref, val, st_s4, sa_s4, sw_s4, phys_off, phys_fac, has_phys, rgb_only_stage)
+  File "/home/sxzx409/roof_correction/lightweight/nextgen_chain_20261209/code/light_v3_fixed/train_v3_fixed.py", line 112, in compute_v3_fixed_loss
+    loss_geom = loss_geom + 0.35 * ((F.binary_cross_entropy(r3d, t, reduction='none') * m).sum() / m.sum().clamp_min(1.0))
+  File "/home/sxzx409/miniconda3/envs/cugmine/lib/python3.10/site-packages/torch/nn/functional.py", line 3172, in binary_cross_entropy
+    return torch._C._nn.binary_cross_entropy(input, target, weight, reduction_enum)
+RuntimeError: torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.
+Many models use a sigmoid layer right before the binary cross entropy layer.
+In this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits
+or torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are
+safe to autocast.

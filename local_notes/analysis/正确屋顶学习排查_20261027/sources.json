@@ -1,0 +1,115 @@
+[
+  {
+    "title": "此前关注的弯曲屋顶",
+    "image": "case_1.png",
+    "case": 70,
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    },
+    "mode": "shift",
+    "rgb_iou": 0.40203357004519047,
+    "conditional_iou": 0.7687954729183508,
+    "selection": "Fixed historical example, metric worst, or metric best; qualitative selection not aggregate evidence"
+  },
+  {
+    "title": "影像学习器的验证失败例",
+    "image": "case_2.png",
+    "case": 123,
+    "source": {
+      "index": 59,
+      "image": "images/trainval/images/shanghai_arg__L18_107136_219504__0_0.png",
+      "group": "L18_107136_219504",
+      "image_id": 485,
+      "annotation": "bonai_shanghai_trainval.json",
+      "crop_xywh": [
+        451,
+        99,
+        256,
+        256
+      ]
+    },
+    "mode": "shift",
+    "rgb_iou": 0.029397306066266837,
+    "conditional_iou": 0.6364526233359437,
+    "selection": "Fixed historical example, metric worst, or metric best; qualitative selection not aggregate evidence"
+  },
+  {
+    "title": "条件纠错的验证失败例",
+    "image": "case_3.png",
+    "case": 217,
+    "source": {
+      "index": 25,
+      "image": "images/trainval/images/haerbin_ms__L18_93504_223256__0_1024.png",
+      "group": "L18_93504_223256",
+      "image_id": 206,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        0,
+        768,
+        256,
+        256
+      ]
+    },
+    "mode": "missing",
+    "rgb_iou": 0.04433887569279493,
+    "conditional_iou": 0.0,
+    "selection": "Fixed historical example, metric worst, or metric best; qualitative selection not aggregate evidence"
+  },
+  {
+    "title": "影像学习器的验证较好例",
+    "image": "case_4.png",
+    "case": 98,
+    "source": {
+      "index": 34,
+      "image": "images/trainval/images/haerbin_arg__L18_93536_223304__1024_0.png",
+      "group": "L18_93536_223304",
+      "image_id": 67,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        658,
+        0,
+        256,
+        256
+      ]
+    },
+    "mode": "shift",
+    "rgb_iou": 0.6394972882770129,
+    "conditional_iou": 0.3709186610741015,
+    "selection": "Fixed historical example, metric worst, or metric best; qualitative selection not aggregate evidence"
+  },
+  {
+    "title": "同一屋顶的优化排查预测",
+    "image": "learning_probe_case.png",
+    "source": {
+      "index": 6,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        315,
+        631,
+        256,
+        256
+      ]
+    },
+    "patch": 6,
+    "models": [
+      "rgb_evidence",
+      "same_lr",
+      "lower_lr"
+    ],
+    "input": "RGB only",
+    "selection": "Same fixed historical public validation patch, not selected by extra success"
+  }
+]

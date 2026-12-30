@@ -1,0 +1,169 @@
+{
+  "parameters": 8563524,
+  "bonai": "acbc3071b08d73a85b2ed9e62532cea694a35aa8cde85a787b92424b97eedc70",
+  "external": "95a7b600b43e2ca76de2dcce77ea8c0db3ca23f5338c0c7d510f20a23907eed0",
+  "sources": {
+    "check.py": "1a8dd0d4c1a3bb08805f65b909c045aea348207aabda551e69fea8fe94736714",
+    "model.py": "5f40f705d1c9d14e8295fd1ea72f1a5a4ae64301210b4b81e30fe2121f21b4d6",
+    "native.py": "dc4e53c957abad8f5cc0a6421e7f1094a12e2ce4f2d746483e3405d8b8308662",
+    "partition.json": "a9ba5ffdc944201044577e984c642de5a3cebe19f965c2751fbfd0ca776951f7",
+    "protocol.py": "e8f238e3f3aa1c8fd1dccbb0b5a245d732729e665a4d77343d6470324d0cc38f",
+    "queue_gpu1.sh": "289ec3c1d23f65ea1a8747f9d1a7a3b59a633e39f80116cc13b86d6aa8ec7dfa",
+    "runtime.sh": "19ccc9379de8143cd6289ac7b486a1a676bfdda5148e41dfc69f9148761eeb25",
+    "scoring.py": "df7c473325ad863824fb87fc5313b8e3d5b65ca2fa789e01aea408fcfba9ca72",
+    "test_suite.py": "e35faeb22eb6a84bd532f6ed2cc232e60a5afdeeba0dbd131c96f09e0bbf0eb7",
+    "train.py": "ec7d29dc9fc1220dfdf1cce55274667fc236ffdb963553740488e37972b6fdc7"
+  },
+  "splits": {
+    "train": {
+      "bonai": {
+        "pool": 2412,
+        "episodes": 2412,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      },
+      "whu": {
+        "pool": 4701,
+        "episodes": 1600,
+        "batch": [
+          4,
+          3,
+          512,
+          512
+        ],
+        "flow": [
+          4,
+          3,
+          128,
+          128
+        ]
+      },
+      "inria": {
+        "pool": 2085,
+        "episodes": 800,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      }
+    },
+    "calib": {
+      "bonai": {
+        "pool": 288,
+        "episodes": 1440,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      },
+      "whu": {
+        "pool": 120,
+        "episodes": 600,
+        "batch": [
+          4,
+          3,
+          512,
+          512
+        ],
+        "flow": [
+          4,
+          3,
+          128,
+          128
+        ]
+      },
+      "inria": {
+        "pool": 139,
+        "episodes": 695,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      }
+    },
+    "audit": {
+      "bonai": {
+        "pool": 288,
+        "episodes": 1440,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      },
+      "whu": {
+        "pool": 300,
+        "episodes": 1500,
+        "batch": [
+          4,
+          3,
+          512,
+          512
+        ],
+        "flow": [
+          4,
+          3,
+          128,
+          128
+        ]
+      },
+      "inria": {
+        "pool": 292,
+        "episodes": 1460,
+        "batch": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "flow": [
+          1,
+          3,
+          256,
+          256
+        ]
+      }
+    }
+  }
+}

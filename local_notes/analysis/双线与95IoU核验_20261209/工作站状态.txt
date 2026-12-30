@@ -1,0 +1,19 @@
+2026-12-09 18:42:04 CST
+5e9f765c36daa5ecfd3f4342c572b390f4596ace3e49bdc1f4ccfeb3a2877763  /home/sxzx409/roof_datasets_20261202/prepared_whu_inria_train_eval/whu_inria_train_eval_manifest.json
+955db0bfbac6bf295dc0975f4009bd088e009d4890094e67c43d5088b3c50f4a  lightweight/nextgen_chain_v2_20261209/code/light_v3_fixed/train_v3_fixed.py
+febe3874a335cd033f7e9a381fd63a2345b908ac87a508a10a7c0e7988afa080  accuracy/roof_s0s5_3ds_20261207/code/overlock_dino_s/train_s.py
+inria_train
+   2049 512 x 512
+inria_val
+    292 1024 x 1024
+=== [GPU1 BASELINES + SOTA 3DS QUEUE START] 2026年 12月 09日 星期三 10:47:26 CST ===
+>>> [START raw_vmamba_t_3ds] 2026年 12月 09日 星期三 10:47:26 CST
+/home/sxzx409/roof_correction/lightweight/bench_baselines_sota_3ds_20261209/code/run_queue_baselines_sota_gpu1.sh: 第 38 行： 3189463 已杀死                  "$pybin" "$SCRIPT" --work-root "$WORK_ROOT" --cache "$CACHE" --multi-data-manifest "$MANIFEST" --run-name "$name" --min-epochs 10 --patience 5 --max-epochs 60 --clean-min-calib 0.983 "$@" > "$WORK_ROOT/logs/${name}.log" 2>&1
+{"epoch": 1, "loss": 5.10059, "val1024_cor_iou": 0.748734, "val1024_clean_iou": 0.901326, "val1024_rgb_iou": 0.419208, "score": 0.750045, "seconds": 1339.7}
+{"epoch": 2, "loss": 3.79715, "val1024_cor_iou": 0.77135, "val1024_clean_iou": 0.932766, "val1024_rgb_iou": 0.451994, "score": 0.790587, "seconds": 1322.9}
+{"epoch": 3, "loss": 3.50503, "val1024_cor_iou": 0.787408, "val1024_clean_iou": 0.972226, "val1024_rgb_iou": 0.501044, "score": 0.832226, "seconds": 1330.4}
+{"epoch": 4, "loss": 3.2745, "val1024_cor_iou": 0.794158, "val1024_clean_iou": 0.966026, "val1024_rgb_iou": 0.518703, "score": 0.832638, "seconds": 1326.2}
+{"epoch": 5, "loss": 3.08884, "val1024_cor_iou": 0.78058, "val1024_clean_iou": 0.937713, "val1024_rgb_iou": 0.521854, "score": 0.80122, "seconds": 1298.8}
+{"stage": "stage1_operators", "epoch": 5, "train_loss": 0.22582, "corrupted_iou_3ds": 0.913523, "gain_pp_3ds": 13.6002, "clean_iou_3ds": 0.987944, "rgb_only_iou_3ds": 0.916686, "bonai_iou": 0.857946, "whu_iou": 0.95591, "inria_iou": 0.926712, "shift_iou": 0.887405, "partial_iou": 0.939622, "missing_iou": 0.921037, "boundary_f1_2px": 0.874175, "selection_score": 0.950734, "elapsed_sec": 3484.54}
+{"stage": "stage1_operators", "epoch": 6, "train_loss": 0.21368, "corrupted_iou_3ds": 0.916292, "gain_pp_3ds": 13.8772, "clean_iou_3ds": 0.996483, "rgb_only_iou_3ds": 0.92065, "bonai_iou": 0.859937, "whu_iou": 0.957258, "inria_iou": 0.931681, "shift_iou": 0.893424, "partial_iou": 0.942363, "missing_iou": 0.922367, "boundary_f1_2px": 0.879275, "selection_score": 0.956388, "elapsed_sec": 3573.32}
+{"stage": "stage1_operators", "epoch": 7, "train_loss": 0.21188, "corrupted_iou_3ds": 0.917276, "gain_pp_3ds": 13.9755, "clean_iou_3ds": 0.994479, "rgb_only_iou_3ds": 0.921594, "bonai_iou": 0.861358, "whu_iou": 0.956037, "inria_iou": 0.934432, "shift_iou": 0.895386, "partial_iou": 0.942249, "missing_iou": 0.923807, "boundary_f1_2px": 0.882414, "selection_score": 0.955877, "elapsed_sec": 3628.69}

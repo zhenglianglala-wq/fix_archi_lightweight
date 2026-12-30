@@ -1,0 +1,262 @@
+[
+  {
+    "case": 64,
+    "mode": "shift",
+    "selection": "fixed first shift case",
+    "source": {
+      "index": 0,
+      "image": "images/trainval/images/beijing_arg__L18_99304_215968__0_1024.png",
+      "group": "L18_99304_215968",
+      "image_id": 158,
+      "annotation": "bonai_beijing_trainval.json",
+      "crop_xywh": [
+        705,
+        70,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "batch": 0,
+        "slot": 0,
+        "box": [
+          22,
+          128,
+          150,
+          256
+        ],
+        "score": 0.5419076085090637,
+        "round": 0,
+        "scale": 1.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 64
+      },
+      {
+        "batch": 0,
+        "slot": 0,
+        "box": [
+          54,
+          182,
+          118,
+          246
+        ],
+        "score": 0.5299574732780457,
+        "round": 1,
+        "scale": 2.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 64
+      }
+    ]
+  },
+  {
+    "case": 91,
+    "mode": "shift",
+    "selection": "largest Z vs B IoU decrease within this dirty mode",
+    "source": {
+      "index": 27,
+      "image": "images/trainval/images/haerbin_ms__L18_93504_223256__0_1024.png",
+      "group": "L18_93504_223256",
+      "image_id": 206,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        711,
+        249,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "batch": 3,
+        "slot": 0,
+        "box": [
+          14,
+          60,
+          142,
+          188
+        ],
+        "score": 0.5507622361183167,
+        "round": 0,
+        "scale": 1.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 91
+      },
+      {
+        "batch": 3,
+        "slot": 0,
+        "box": [
+          46,
+          92,
+          110,
+          156
+        ],
+        "score": 0.5498659610748291,
+        "round": 1,
+        "scale": 2.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 91
+      }
+    ]
+  },
+  {
+    "case": 160,
+    "mode": "partial",
+    "selection": "largest Z vs B IoU decrease within this dirty mode",
+    "source": {
+      "index": 32,
+      "image": "images/trainval/images/haerbin_arg__L18_93536_223304__1024_0.png",
+      "group": "L18_93536_223304",
+      "image_id": 67,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        384,
+        142,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "batch": 0,
+        "slot": 0,
+        "box": [
+          60,
+          28,
+          188,
+          156
+        ],
+        "score": 0.5327261090278625,
+        "round": 0,
+        "scale": 1.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 160
+      },
+      {
+        "batch": 0,
+        "slot": 0,
+        "box": [
+          91,
+          57,
+          155,
+          121
+        ],
+        "score": 0.4970194399356842,
+        "round": 1,
+        "scale": 2.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 160
+      }
+    ]
+  },
+  {
+    "case": 230,
+    "mode": "missing",
+    "selection": "largest Z vs B IoU decrease within this dirty mode",
+    "source": {
+      "index": 38,
+      "image": "images/trainval/images/haerbin_arg__L18_93536_223304__1024_0.png",
+      "group": "L18_93536_223304",
+      "image_id": 67,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        147,
+        98,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "batch": 2,
+        "slot": 0,
+        "box": [
+          100,
+          62,
+          228,
+          190
+        ],
+        "score": 0.4496872127056122,
+        "round": 0,
+        "scale": 1.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 230
+      },
+      {
+        "batch": 2,
+        "slot": 0,
+        "box": [
+          134,
+          94,
+          198,
+          158
+        ],
+        "score": 0.44634756445884705,
+        "round": 1,
+        "scale": 2.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 230
+      }
+    ]
+  },
+  {
+    "case": 290,
+    "mode": "mixed",
+    "selection": "largest Z vs B IoU decrease within this dirty mode",
+    "source": {
+      "index": 34,
+      "image": "images/trainval/images/haerbin_arg__L18_93536_223304__1024_0.png",
+      "group": "L18_93536_223304",
+      "image_id": 67,
+      "annotation": "bonai_haerbin_trainval.json",
+      "crop_xywh": [
+        658,
+        0,
+        256,
+        256
+      ]
+    },
+    "trace": [
+      {
+        "batch": 2,
+        "slot": 0,
+        "box": [
+          79,
+          104,
+          207,
+          232
+        ],
+        "score": 0.5048950910568237,
+        "round": 0,
+        "scale": 1.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 290
+      },
+      {
+        "batch": 2,
+        "slot": 0,
+        "box": [
+          123,
+          136,
+          187,
+          200
+        ],
+        "score": 0.49484625458717346,
+        "round": 1,
+        "scale": 2.0,
+        "source": "original_rgb",
+        "base_trainable": true,
+        "case_index": 290
+      }
+    ]
+  }
+]
